@@ -25,6 +25,12 @@ const existingStartingLetters = [...new Set(componentsDetails.map((component) =>
           data-feedback-id="componentSearchFeedback"
           inputmode="search"
         />
+        <button id="removeFilterButton" class="btn btn-minimal btn-icon" type="button">
+          <svg aria-hidden="true">
+            <use xlink:href="/orange/docs/1.5/assets/img/ouds-web-sprite.svg#heart-empty"/>
+          </svg>
+          <span class="visually-hidden">Remove filter</span>
+        </button>
       </div>
       <p id="usernameFeedback" class="error-text">Alphabetical characters only.</p>
     </div>
@@ -62,8 +68,9 @@ const existingStartingLetters = [...new Set(componentsDetails.map((component) =>
       if (!searchForm) return
       const finderInput = searchForm.elements.namedItem('componentFinderInput') as HTMLInputElement
       const finderAlpha = searchForm.elements.namedItem('componentFinderAlpha') as RadioNodeList
+      const removeFilterButton = this.querySelector('#removeFilterButton')
       const alphaFieldset = this.querySelector('[data-alpha-filter]')
-      if (!finderInput || !alphaFieldset || !finderAlpha) return
+      if (!finderInput || !alphaFieldset || !finderAlpha || !removeFilterButton) return
 
       finderInput.addEventListener('input', () => {
         this.resetList()
@@ -82,6 +89,12 @@ const existingStartingLetters = [...new Set(componentsDetails.map((component) =>
             elt.classList.add('d-none')
           )
         }
+      })
+
+      removeFilterButton.addEventListener('click', () => {
+        this.resetList()
+        this.resetAlphaFinder()
+        finderInput.value = ''
       })
     }
 
