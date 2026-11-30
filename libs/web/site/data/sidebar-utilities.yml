@@ -1,0 +1,30 @@
+- title: Utilities
+  icon: multi-tool-repair
+  icon_color: body-color
+  pages:
+    - title: Introduction
+    - title: API
+    - title: Aspect ratio
+    - title: Background
+    - title: Border
+    - title: Color
+    - title: Display
+    - title: Flex
+    - title: Float
+    - title: Icons sizing
+    - title: Interaction
+    - title: Object fit
+    - title: Opacity
+    - title: Overflow
+    - title: Position
+    - title: Shadow
+    - title: Sizing
+    - title: Spacing
+    - title: Stack
+    - title: Stretched link
+    - title: Text
+    - title: Text truncation
+    - title: Vertical align
+    - title: Visibility
+    - title: Visually hidden
+    - title: Z-index
