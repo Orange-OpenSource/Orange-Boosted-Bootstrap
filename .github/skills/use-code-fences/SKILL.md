@@ -77,7 +77,7 @@ ${getData('theme-colors').map((themeColor) => `<button type="button" class="btn 
 - The `slot` argument can be safely used in the metadata of the code fence, just like any other JSX argument.
 - buttonLabel value should never begin with a capital letter except when it is a proper noun or acronym like Bootstrap, Boosted or OUDS
 - When `showMarkup={false}` is used, the buttonLabel can be omitted safely.
-- Content of the code fence should not have backticks (`), replace them with quotes (") except for template literals.
+- Content of the code fence should not have backticks (`), we must escape them (\`), except for template literals.
 
 ---
 
