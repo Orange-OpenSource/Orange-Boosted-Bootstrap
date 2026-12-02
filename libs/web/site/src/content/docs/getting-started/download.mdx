@@ -40,7 +40,7 @@ yarn add @ouds/web-common@[[config:current_version]] @ouds/web-[[config:brand]]@
 
 <Callout type="warning">
   **Yarn 2+ (aka Yarn Berry) doesn’t support the `node_modules` directory by default**: using the Bootstrap [Sass & JS example](https://github.com/twbs/examples/tree/main/sass-js) needs some adjustments:
-  ```sh
+  ```sh buttonLabel="Yarn 2+ adjustments" markupOnly
   yarn config set nodeLinker node-modules # Use the node_modules linker
   touch yarn.lock # Create an empty yarn.lock file
   yarn install # Install the dependencies
