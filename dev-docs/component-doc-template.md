@@ -1,7 +1,14 @@
 # Component documentation template
 
+## Rules
 
---------- For single components ----------
+- Use code fences for examples
+- Separate each components in examples with a carriage return
+- Do not use backticks in code fences
+
+## For single components
+
+```md
 ## Overview
 Describe here :
 - key concepts
@@ -23,9 +30,12 @@ Describe here :
 - how to use utilities to display components aside or in block, how they should behave
 ## Javascript
 If there are JS usage
+```
 
 
----------------- For groups --------------
+## For groups
+
+````md
 ## Overview
 ### Component types
 cards leading to each types
@@ -68,3 +78,4 @@ Describe here :
 - how to use utilities to display components aside or in block, how they should behave
 ### JavaScript
 If there are JS usage
+```
