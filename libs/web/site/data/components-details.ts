@@ -20,6 +20,24 @@ export const componentsDetails: ComponentCardData[] = [
       </details>`
   },
   {
+    name: 'Accordion faq',
+    slug: 'accordion-faq',
+    link: 'accordions#accordion-faq',
+    category: 'Content display',
+    snippet: `
+      <div class="item-list item-accordion-faq w-75">
+        <details class="item item-accordion">
+          <summary class="item-container item-interactive">
+            <span class="item-content">
+              <span class="item-text-container">
+                <span class="item-label">Label</span>
+              </span>
+            </span>
+          </summary>
+        </details>
+      </div>`
+  },
+  {
     name: 'Accordion list item',
     slug: 'accordion-list-item',
     link: 'accordions#accordion-list-item',
