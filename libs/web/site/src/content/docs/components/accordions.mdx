@@ -23,7 +23,7 @@ import { getTokenValue } from '@libs/sass-variables'
 ### Component types
 
 <ul class="list-unstyled grid gap-medium mb-medium">
-  <li class="g-col-6">
+  <li class="g-col-12 md:g-col-4">
     <div class="card position-relative h-100">
       <div class="card-top bg-secondary">
         <div class="d-flex align-items-center justify-content-center ratio-16x9" inert>
@@ -41,7 +41,7 @@ import { getTokenValue } from '@libs/sass-variables'
       <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#accordion-card-item">Accordion card item</a> is a UI element shaped like a self-contained card that reveals or hides related content within the current context.</div>
     </div>
   </li>
-  <li class="g-col-6">
+  <li class="g-col-12 md:g-col-4">
     <div class="card position-relative h-100">
       <div class="card-top bg-secondary">
         <div class="d-flex align-items-center justify-content-center ratio-16x9" inert>
@@ -70,7 +70,7 @@ import { getTokenValue } from '@libs/sass-variables'
       <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#accordion-faq">Accordion faq</a> is a UI element designed as a row that accommodates a question-and-answer format, used to reveal or hide an answer within the current context.</div>
     </div>
   </li>
-  <li class="g-col-6">
+  <li class="g-col-12 md:g-col-4">
     <div class="card position-relative h-100">
       <div class="card-top bg-secondary">
         <div class="d-flex align-items-center justify-content-center ratio-16x9" inert>
@@ -101,13 +101,11 @@ import { getTokenValue } from '@libs/sass-variables'
   </li>
 </ul>
 
-{/* Extra label, alignment et tokens et size pour le faq */}
-
-Our accordions are based on our [items]([[docsref:/components/items]]). This is why they share the same structure, classes, and variants as items, with the addition of the interactive summary and expandable content specific to accordions.
+Accordions build on the [items components]([[docsref:/components/items]]), sharing their structure, classes, and variants while adding an interactive summary and expandable content.
 
 ### Approach
 
-Accordions use native HTML `<details>` and `<summary>` elements. Activating the summary opens or closes the content without requiring the Collapse JavaScript plugin.
+Accordions use native HTML `<details>` and `<summary>` elements, leveraging the `[name]` attribute to create exclusive accordions where only one item can be open at a time. This approach requires no JavaScript for core functionality and is fully accessible by default.
 
 The accordions are based on our [items]([[docsref:/components/items]]) and follow a similar structure. The basic structure includes:
 
@@ -118,10 +116,10 @@ The accordions are based on our [items]([[docsref:/components/items]]) and follo
 * `.item-accordion-body` as a direct child of `<details>` for the expandable content. This is a slot where everything can be set as needed.
 
 <Callout type="info">
-  Our accordion items are based on a future proof architecture. For now it's missing:
-  * some animations for the expand and collapse transitions on some browsers.
-  * icons don't change when the accordion is expanded or collapsed on some browsers.
-  * the grouping doesn't work properly on the older browsers.
+  Some accordion behaviors are not yet supported consistently across browsers:
+  * Expand and collapse animations may be unavailable. [See support for transitionable content visibility](https://caniuse.com/mdn-css_properties_transition-behavior_transitionable_content-visibility).
+  * The icon may not reflect whether the accordion is expanded or collapsed. [See support for the `:open` pseudo-class](https://caniuse.com/wf-open-pseudo).
+  * Grouping may not work correctly in older browsers. [See support for the `[name]` attribute on `<details>`](https://caniuse.com/mdn-html_elements_details_name).
 </Callout>
 
 ### Accessibility
@@ -135,7 +133,7 @@ Use a clear, descriptive label in the `<summary>` so users can understand what c
 <Callout type="info" name="distance-in-components" />
 
 <Callout type="danger" title="Interactive elements inside summary">
-  Even if `<button>` or `<a>` or any interactive element is valid HTML inside `<details>`, it must not be used as child of `<summary>`. It's not valid from a functional point of view.
+  Even if `<button>` or `<a>` is valid HTML inside `<details>`, it must not be used as child of `<summary>`. It's not valid since interactive controls should not be nested.
 </Callout>
 
 ## [[comp]] Accordion card item
@@ -144,20 +142,22 @@ An accordion card item is a UI element shaped like a self-contained card that re
 
 The accordion card item is used when a more prominent visual grouping is needed compared to an accordion list item. The card can be displayed on its own or as part of a card-based accordion collection, and may feature a distinct background, outline, or rounded corners.
 
-Add `.item-accordion` to the `.item` `<details>` element and `.item-interactive` to its `<summary>` element. The available options are described in the [common variants section](#common-variants).
+Add `.item-accordion` to the `<details class="item">` element and `.item-interactive` to its `<summary class="item-container">` element. The available options are described in the [common variants section](#common-variants).
 
-<Example buttonLabel="accordion card item" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+```html buttonLabel="accordion card item"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p> <!-- TODO: Or maybe it should be <p class="item-accordion-body"> ? Knowing that the slot must be <div> -->
-    </div>
-  </details>`} />
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p> <!-- TODO: Or maybe it should be <p class="item-accordion-body"> ? -->
+  </div>
+</details>
+```
 
 ## [[comp]] Accordion faq
 
@@ -167,41 +167,43 @@ Accordion faq are used to organize frequently asked questions into a compact, ea
 
 Use `.item-list.item-accordion-faq` as the surrounding container and `.item-accordion` on each expandable item. The available options are described in the [common variants section](#common-variants).
 
-<Callout type="info" title="Restricted options">
-  Please note that the following options aren't suitable for [accordion faq](#accordion-faq):
-  * Only the [leading icon](#icon) without size is allowed. It's the only option suitable for the leading container.
-  * The [extra label](#text-container) and the [slot - label](#text-container) shouldn't be used in this context.
-  * Only the [trailing text](#text) is allowed. It's the only option suitable for the trailing container.
-  * [Outlined](#outlined) and [Rounded corners](#rounded-corners) shouldn't be used since the faq is considered to be always a list.
-  * The [small size](#sizes) isn't suitable in this context.
+<Callout type="info" title="Restricted variants and options">
+  Accordion faq has the following usage constraints:
+  * Use the [leading icon](#icon) only without a size modifier.
+  * Do not use the [extra label](#text-container) or [slot - label](#text-container).
+  * Use [trailing text](#text) only in the trailing container.
+  * Do not use [outlined](#outlined) or [rounded corners](#rounded-corners); accordion faq are always presented as a list.
+  * Do not use the [small size](#sizes).
 </Callout>
 
-<Example buttonLabel="accordion faq" code={`<div class="item-list item-accordion-faq">
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+```html buttonLabel="accordion faq"
+<div class="item-list item-accordion-faq">
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
-  </div>`} />
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
+</div>
+```
 
 ## [[comp]] Accordion list item
 
@@ -211,33 +213,56 @@ Accordion items are typically stacked vertically, allowing users to scan section
 
 Use `.item-list` as the surrounding container and `.item-accordion` on each expandable item. The available options are described in the [common variants section](#common-variants).
 
-<Example buttonLabel="accordion list item" code={`<div class="item-list">
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+```html buttonLabel="accordion list item"
+<div class="item-list">
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
 
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
+      </span>
+    </summary>
+    <div class="item-accordion-body"><ul class="item-list">
+
+    <li class="item item-navigation">
+      <div class="item-container">
+        <div class="item-content">
+          <div class="item-text-container">
+            <a href="#" class="item-label item-interactive">Label</a>
+          </div>
+        </div>
       </div>
-    </details>
-  </div>`} />
+    </li>
+
+    <li class="item item-navigation">
+      <div class="item-container">
+        <div class="item-content">
+          <div class="item-text-container">
+            <a href="#" class="item-label item-interactive">Label</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+  </ul>
+    </div>
+  </details>
+</div>
+```
 
 ## Common variants
 
@@ -254,8 +279,8 @@ The main container `.item-content` of an accordion item can contain up to 3 elem
 
 Use `.item-leading-container` to add content before the summary text, such as an icon or image.
 
-<Callout type="warning" title="Small item">
-  Please note that the sizes below shouldn't be used in a [small accordion item](#sizes) or in an [accordion faq](#accordion-faq), only the assets without sizing class should be used in small accordion items. The slot shouldn't be used as well in this size.
+<Callout type="warning" title="Small accordion item and accordion faq restrictions">
+  Please note that the leading container size modifiers demonstrated here shouldn't be used in a [small accordion item](#sizes) or in an [accordion faq](#accordion-faq). The slot shouldn't be used as well in this size.
 </Callout>
 
 <AssetsNavTab id="leading">
@@ -266,59 +291,57 @@ Use `.item-leading-container` to add content before the summary text, such as an
 
     For status icons, add `.item-icon` with one of these classes: `.item-status-positive`, `.item-status-warning`, `.item-status-info`, or `.item-status-negative`.
 
-    <Callout type="info">
-  Please note that even if it's not recommended, we can have an image which is an icon, but it requires `.icon` class on it to behave correctly.
-    </Callout>
-
-    <Example buttonLabel="accordion items with leading icon" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-leading-container item-leading-large">
-          <svg class="w-100 h-100" aria-hidden="true">
-            <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-          </svg>
-        </span>
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+    ```html buttonLabel="accordion items with leading icon" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-leading-container item-leading-large">
+        <svg class="w-100 h-100" aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
-
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-leading-container">
-          <span class="item-icon item-status-negative"><span class="visually-hidden">Danger</span></span>
-        </span>
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <details class="item item-small item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-leading-container">
-          <img alt="" src="${getVersionedDocsPath('/assets/img/parcel.png')}" class="w-100 icon" />
-        </span>
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-leading-container">
+        <span class="item-icon item-status-negative"><span class="visually-hidden">Danger</span></span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<details class="item item-small item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-leading-container">
+        <img alt="" src="${getVersionedDocsPath('/assets/img/parcel.png')}" class="w-100 icon" />
+      </span>
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
 
   <AssetsTab name="Image">
@@ -334,21 +357,23 @@ Use `.item-leading-container` to add content before the summary text, such as an
 
     All these classes can be combined as needed and placed on `.item-leading-container`.
 
-    <Example buttonLabel="accordion item with leading image" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-leading-container item-leading-xlarge item-leading-rounded ratio-16x9">
-          <img alt="" src="https://placecats.com/500/500" class="w-100 h-100 object-fit-cover" />
-        </span>
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+    ```html buttonLabel="accordion item with leading image" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-leading-container item-leading-xlarge item-leading-rounded ratio-16x9">
+        <img alt="" src="https://placecats.com/500/500" class="w-100 h-100 object-fit-cover" />
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
 
   <AssetsTab name="Slot">
@@ -365,107 +390,110 @@ Use `.item-leading-container` to add content before the summary text, such as an
       The slot shouldn't contain any interactive element, since the `<summary>` itself is interactive.
     </Callout>
 
-    <Example buttonLabel="accordion item with leading slot" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-leading-container item-slot">
-          <span class="tag">Slot</span>
-        </span>
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+    ```html buttonLabel="accordion item with leading slot" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-leading-container item-slot">
+        <span class="tag">Slot</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
 </AssetsNavTab>
 
 #### Text container
 
-There are 4 text elements that are meant to be used in the `.item-text-container`.
+The `.item-text-container` supports up to four text elements, in this order:
 
-They always appear in the following order:
-1. Overline (optional) using `.item-overline` (only if not [small accordion item](#sizes))
-2. Label (required) using `.item-label`, that can optionally be bold (using `.fw-bold`)
-3. Extra label (optional) using `.item-extra-label` (only if not [small accordion item](#sizes) or [accordion faq](#accordion-faq))
-4. Description using (optional) `.item-description`
+1. Overline (optional), using `.item-overline`. Not available for [small accordion items](#sizes).
+2. Label (required), using `.item-label`. Add `.fw-bold` to make it bold.
+3. Extra label (optional), using `.item-extra-label`. Not available for [small accordion items](#sizes) or [accordion FAQs](#accordion-faq).
+4. Description (optional), using `.item-description`.
 
-Optionally, a slot can be added at the end of the text container using `.item-slot` and/or in place of the `.item-label` (only if not in an [accordion faq](#accordion-faq)) if it replaces it.
+You can add a slot with `.item-slot` at the end of the text container or use it in place of `.item-label` when it serves as the label. The label slot is not available for [accordion FAQs](#accordion-faq).
 
 <Callout type="info">
-  Please note that you might want to apply one of our [color utility]([[docsref:/utilities/color]]) to the text elements (except the `.item-label`), to match the badge for example. Be sure not to convey information only through color.
+  You can apply a [color utility]([[docsref:/utilities/color]]) to the text elements other than `.item-label`, this can be used for example to match the badge's color. Do not rely on color alone to convey information.
 </Callout>
 
-<Example buttonLabel="accordion items with text content" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-overline">Overline</span>
-          <span class="item-label">Label</span>
-          <span class="item-extra-label">Extra label</span>
-          <span class="item-description">Description</span>
-        </span>
+```html buttonLabel="accordion items with text content" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-overline">Overline</span>
+        <span class="item-label">Label</span>
+        <span class="item-extra-label">Extra label</span>
+        <span class="item-description">Description</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <!-- Label bold -->
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-overline">Overline</span>
-          <span class="item-label fw-bold">Label</span>
-          <span class="item-extra-label">Extra label</span>
-          <span class="item-description">Description</span>
-        </span>
+<!-- Label bold -->
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-overline">Overline</span>
+        <span class="item-label fw-bold">Label</span>
+        <span class="item-extra-label">Extra label</span>
+        <span class="item-description">Description</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <!-- Slot instead of label -->
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-overline">Overline</span>
-          <span class="item-slot"><span class="tag">Slot - Label</span></span>
-          <span class="item-extra-label">Extra label</span>
-          <span class="item-description">Description</span>
-        </span>
+<!-- Slot instead of label -->
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-overline">Overline</span>
+        <span class="item-slot"><span class="tag">Slot - Label</span></span>
+        <span class="item-extra-label">Extra label</span>
+        <span class="item-description">Description</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <!-- Additional slot at the end of the text container -->
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-overline">Overline</span>
-          <span class="item-label fw-bold">Label</span>
-          <span class="item-extra-label">Extra label</span>
-          <span class="item-description">Description</span>
-          <span class="item-slot"><span class="tag">Slot</span></span>
-        </span>
+<!-- Additional slot at the end of the text container -->
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-overline">Overline</span>
+        <span class="item-label fw-bold">Label</span>
+        <span class="item-extra-label">Extra label</span>
+        <span class="item-description">Description</span>
+        <span class="item-slot"><span class="tag">Slot</span></span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+```
 
 #### Trailing container
 
@@ -476,7 +504,7 @@ Here is a list of the different assets that we support in the trailing container
 You can navigate through the different assets using the tabs below.
 
 <Callout type="warning" title="Small accordion item">
-  Please note that the sizes below shouldn't be used in a [small accordion item](#sizes). The slot shouldn't be used as well in this size.
+  Please note that the trailing container size modifiers demonstrated here shouldn't be used in a [small accordion item](#sizes). The slot shouldn't be used as well in this size.
 </Callout>
 
 <Callout type="warning" title="Accordion faq">
@@ -489,121 +517,119 @@ You can navigate through the different assets using the tabs below.
 
     Text should use `.item-label`. Optionally you can use it with either `.item-extra-label` (only if not [small accordion item](#sizes)), `.text-muted`, or `.fw-bold`.
 
-    <Example buttonLabel="accordion items with trailing text" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <span class="item-label">Label</span>
-          <span class="item-extra-label">Extra label</span>
-        </span>
+    ```html buttonLabel="accordion items with trailing text" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+      <span class="item-trailing-container">
+        <span class="item-label">Label</span>
+        <span class="item-extra-label">Extra label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <span class="item-label fw-bold">Label</span>
-        </span>
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+      <span class="item-trailing-container">
+        <span class="item-label fw-bold">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <span class="item-label text-muted">Label</span>
-        </span>
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+      <span class="item-trailing-container">
+        <span class="item-label text-muted">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
 
   <AssetsTab name="Badge">
     ##### Badge
 
-    All variants of [Badge]([[docsref:/components/badge#badge]]) and [Badge - count]([[docsref:/components/badge#badge---count]]) are allowed.
+    All variants of [badge]([[docsref:/components/badge#badge]]) and [badge - count]([[docsref:/components/badge#badge---count]]) are allowed.
 
-    <Callout type="warning" title="Accordion faq">
-      Please note that only the [trailing text](#text) is allowed in an [accordion faq](#accordion-faq).
-    </Callout>
-
-    <Example buttonLabel="accordion items with trailing badge" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <span class="badge badge-count">12<span class="visually-hidden">errors</span></span>
-        </span>
+    ```html buttonLabel="accordion items with trailing badge" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
-
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <span class="badge badge-large"></span>
-        </span>
+      <span class="item-trailing-container">
+        <span class="badge badge-count">12<span class="visually-hidden">errors</span></span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+      <span class="item-trailing-container">
+        <span class="badge badge-large"></span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
   <AssetsTab name="Tag">
     ##### Tag
 
     All variants of [tags]([[docsref:/components/tag#tag]]) are allowed.
 
-    <Callout type="warning" title="Accordion faq">
-      Please note that only the [trailing text](#text) is allowed in an [accordion faq](#accordion-faq).
-    </Callout>
-
-    <Example buttonLabel="accordion items with trailing tag" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <span class="tag">Tag</span>
-        </span>
+    ```html buttonLabel="accordion items with trailing tag" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+      <span class="item-trailing-container">
+        <span class="tag">Tag</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
   <AssetsTab name="Icon">
     ##### Icon
@@ -612,63 +638,57 @@ You can navigate through the different assets using the tabs below.
 
     For status icons, add `.item-icon` with one of these classes: `.item-status-positive`, `.item-status-warning`, `.item-status-info`, or `.item-status-negative`.
 
-    <Callout type="info">
-  Please note that even if it's not recommended, we can have an image which is an icon, but it requires `.icon` class on it to behave correctly.
-    </Callout>
-
-    <Callout type="warning" title="Accordion faq">
-      Please note that only the [trailing text](#text) is allowed in an [accordion faq](#accordion-faq).
-    </Callout>
-
-    <Example buttonLabel="accordion items with trailing icon" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container item-trailing-large">
-          <svg class="w-100 h-100" aria-hidden="true">
-            <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-          </svg>
-        </span>
+    ```html buttonLabel="accordion items with trailing icon" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
-
-  <details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <span class="item-icon item-status-warning"><span class="visually-hidden">Warning</span></span>
-        </span>
+      <span class="item-trailing-container item-trailing-large">
+        <svg class="w-100 h-100" aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <details class="item item-small item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container">
-          <img alt="" src="${getVersionedDocsPath('/assets/img/parcel.png')}" class="w-100 icon" />
-        </span>
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+      <span class="item-trailing-container">
+        <span class="item-icon item-status-warning"><span class="visually-hidden">Warning</span></span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<details class="item item-small item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+      <span class="item-trailing-container">
+        <img alt="" src="${getVersionedDocsPath('/assets/img/parcel.png')}" class="w-100 icon" />
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
   <AssetsTab name="Image">
     ##### Image
@@ -679,25 +699,23 @@ You can navigate through the different assets using the tabs below.
 
     All these classes can be combined as needed and placed on `.item-trailing-container`.
 
-    <Callout type="warning" title="Accordion faq">
-      Please note that only the [trailing text](#text) is allowed in an [accordion faq](#accordion-faq).
-    </Callout>
-
-    <Example buttonLabel="accordion items with trailing image" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label fw-bold">Label</span>
-        </span>
-        <span class="item-trailing-container item-trailing-xlarge ratio-16x9 item-trailing-rounded">
-          <img alt="" src="https://placecats.com/500/500" class="w-100 h-100 object-fit-cover" />
-        </span>
+    ```html buttonLabel="accordion items with trailing image" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label fw-bold">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+      <span class="item-trailing-container item-trailing-xlarge ratio-16x9 item-trailing-rounded">
+        <img alt="" src="https://placecats.com/500/500" class="w-100 h-100 object-fit-cover" />
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
   <AssetsTab name="Slot">
     ##### Slot
@@ -710,36 +728,39 @@ You can navigate through the different assets using the tabs below.
       The slot shouldn't contain any interactive element, since the `<summary>` itself is interactive.
     </Callout>
 
-    <Callout type="warning" title="Accordion faq">
-      Please note that only the [trailing text](#text) is allowed in an [accordion faq](#accordion-faq).
-    </Callout>
-
-    <Example buttonLabel="accordion item with trailing slot" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
-        <span class="item-trailing-container item-slot">
-          <span class="alert alert-info">
-            <span class="alert-icon"><span class="visually-hidden">Information: </span></span>
-            <span class="alert-label">Label</span>
-          </span>
+    ```html buttonLabel="accordion item with trailing slot" class="d-flex flex-column gap-medium"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+      <span class="item-trailing-container item-slot">
+        <span class="alert alert-info">
+          <span class="alert-icon"><span class="visually-hidden">Information: </span></span>
+          <span class="alert-label">Label</span>
         </span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+    ```
   </AssetsTab>
 </AssetsNavTab>
 
 #### Slots
 
-All the slots are optional, but if one is used, it should be indicated via `.item-slot` on the slot container.
+Use slots for custom content that isn’t covered by the component’s standard elements. Slots should be indicated via `.item-slot` on the slot container when used.
 
-This component can contain many slots that can be used to add custom content. The main slots are located in the [leading container](#leading-container), the [text container](#text-container), and the [trailing container](#trailing-container). The slots are intended to be used for custom content that is not covered by the other elements of the component. We can add another slot outside of the `.item-content` container as well.
+Accordion items support these slots located in:
+
+* [Leading container](#leading-container)
+* [Text container](#text-container)
+* [Trailing container](#trailing-container)
+* A slot outside of the `.item-content` container, direct child of `.item-container`
 
 <Callout type="warning" title="Slot">
   The slot shouldn't contain any interactive element, since the `<summary>` itself is interactive.
@@ -749,40 +770,37 @@ This component can contain many slots that can be used to add custom content. Th
   The slots shouldn't be used in a [small accordion item](#sizes).
 </Callout>
 
-Here is a small summary of the slots that can be used in an accordion item:
-* [Leading container](#leading-container) using `.item-slot`
-* [Text container](#text-container) using `.item-slot`
-* [Trailing container](#trailing-container) using `.item-slot`
-* A slot outside of the `.item-content` container, direct child of `.item-container` using `.item-slot`
-
-<Example buttonLabel="accordion items with slots" code={`<details class="item item-accordion">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+```html buttonLabel="accordion items with slots"
+<details class="item item-accordion">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-      <span class="item-slot">
-        <span class="alert alert-message alert-negative">
-          <span class="alert-icon"><span class="visually-hidden">Negative alert</span></span>
-          <span class="alert-container">
-            <span class="alert-text-container">
-              <span class="alert-label">Alert message</span>
-            </span>
+    </span>
+    <span class="item-slot">
+      <span class="alert alert-message alert-negative">
+        <span class="alert-icon"><span class="visually-hidden">Negative alert</span></span>
+        <span class="alert-container">
+          <span class="alert-text-container">
+            <span class="alert-label">Alert message</span>
           </span>
         </span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+```
 
 #### Alternative icon
 
-Use `.item-accordion-alt` on the `.item` to replace the default accordion icon with another one.
+Use `.item-accordion-alt` on the `.item` to replace the default accordion icon with the alternative expand/collapse icon. Do not mix different icons on the same accordion list.
 
-<Example buttonLabel="accordion items with custom icon" code={`<details class="item item-accordion item-accordion-alt">
+```html buttonLabel="accordion items with custom icon"
+<details class="item item-accordion item-accordion-alt">
   <summary class="item-container item-interactive">
     <span class="item-content">
       <span class="item-text-container">
@@ -793,14 +811,32 @@ Use `.item-accordion-alt` on the `.item` to replace the default accordion icon w
   <div class="item-accordion-body">
     <p class="mb-none">Accordion content</p>
   </div>
-</details>`} />
+</details>
+```
 
 ### Background
 
-By default, [accordion card items](#accordion-card-item) have a background-color, while [accordion list items](#accordion-list-item) don't. This behavior can be modified by using `.item-no-bg` or `.item-bg` on the `.item` or `.item-list` container. These modifiers only modify the no interaction background of the items.
+By default, [accordion card items](#accordion-card-item) have a background-color, while [accordion list items](#accordion-list-item) don't. This behavior can be modified by using `.item-no-bg` or `.item-bg` on the `.item` or `.item-list` container. These modifiers only modify the default background of the items.
 
-<Example buttonLabel="accordion items with background modifications" class="d-flex flex-column gap-medium" code={`<!-- Card -->
+```html buttonLabel="accordion items with background modifications" class="d-flex flex-column gap-medium"
+<!-- Card -->
 <details class="item item-accordion item-no-bg">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<!-- List -->
+<div class="item-list item-bg">
+
+  <details class="item item-accordion">
     <summary class="item-container item-interactive">
       <span class="item-content">
         <span class="item-text-container">
@@ -813,43 +849,45 @@ By default, [accordion card items](#accordion-card-item) have a background-color
     </div>
   </details>
 
-  <!-- List -->
-  <div class="item-list item-bg">
-
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
 
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
-        </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
-
-  </div>`} />
+</div>
+```
 
 ### Divider
 
 Use `.item-no-divider` on the `.item` or `.item-list` container to remove the divider.
 
-<Example buttonLabel="accordion items with no divider" class="d-flex flex-column gap-medium" code={`<!-- Card -->
+```html buttonLabel="accordion items with no divider" class="d-flex flex-column gap-medium"
+<!-- Card -->
 <details class="item item-accordion item-no-divider">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<!-- List -->
+<div class="item-list item-no-divider">
+
+  <details class="item item-accordion">
     <summary class="item-container item-interactive">
       <span class="item-content">
         <span class="item-text-container">
@@ -862,70 +900,57 @@ Use `.item-no-divider` on the `.item` or `.item-list` container to remove the di
     </div>
   </details>
 
-  <!-- List -->
-  <div class="item-list item-no-divider">
-
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
 
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
-        </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
-
-  </div>`} />
+</div>
+```
 
 ### Outlined
 
 <Callout type="warning" title="Accordion card item only" action="Accordion card item" actionHref="#accordion-card-item">
-  Since the [accordion list items](#accordion-list-item) are sticked, this variant should only be used on [accordion card items](#accordion-card-item).
+  Since the [accordion list items](#accordion-list-item) are sticked together, this variant should only be used on [accordion card items](#accordion-card-item).
 </Callout>
 
 By default every accordion item comes with a divider. The divider may be removed or transformed into an outline using `.item-outlined` and/or `.item-no-outline` on the `.item` element or any ancestors. `.item-no-divider` can also be applied for another rendering.
 
-<Example buttonLabel="outlined accordion items" class="d-flex flex-column gap-medium" code={`<details class="item item-accordion item-outlined">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+```html buttonLabel="outlined accordion items" class="d-flex flex-column gap-medium"
+<details class="item item-accordion item-outlined">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
 
-  <details class="item item-accordion item-outlined item-no-divider">
-    <summary class="item-container item-interactive">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+<details class="item item-accordion item-outlined item-no-divider">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+```
 
 <ThemeSpecific theme={['orange', 'orange-compact']}>
 ### Rounded corners
@@ -941,67 +966,14 @@ Rounded corners items is a project-wide option therefore all your items should e
 </Callout>
 
 <Callout type="info">
-  [Items in a list](#list-items) won't have rounded corners even using this class.
+  [Items in a list](#accordion-list-item) won't have rounded corners even using this class.
 </Callout>
 
-<Example buttonLabel="rounded accordion items" code={`<div class="d-flex flex-column gap-medium use-rounded-corner-items">
+```html buttonLabel="rounded accordion items"
+<div class="d-flex flex-column gap-medium use-rounded-corner-items">
 
-    <!-- Card -->
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
-        </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
-
-    <!-- List -->
-    <div class="item-list">
-
-      <details class="item item-accordion">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
-          </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
-
-      <details class="item item-accordion">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
-          </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
-
-    </div>
-
-  </div>`} />
-</ThemeSpecific>
-
-### States
-
-#### Expanded
-
-Add the `open` attribute to `<details>` to display the expandable content initially. The browser updates this attribute as the user opens or closes the accordion.
-
-<Example buttonLabel="expanded accordions" code={`<!-- Card -->
-<details class="item item-accordion" open>
+  <!-- Card -->
+  <details class="item item-accordion">
     <summary class="item-container item-interactive">
       <span class="item-content">
         <span class="item-text-container">
@@ -1030,7 +1002,7 @@ Add the `open` attribute to `<details>` to display the expandable content initia
       </div>
     </details>
 
-    <details class="item item-accordion" open>
+    <details class="item item-accordion">
       <summary class="item-container item-interactive">
         <span class="item-content">
           <span class="item-text-container">
@@ -1043,7 +1015,64 @@ Add the `open` attribute to `<details>` to display the expandable content initia
       </div>
     </details>
 
-  </div>`} />
+  </div>
+
+</div>
+```
+</ThemeSpecific>
+
+### States
+
+#### Expanded
+
+Add the `open` attribute to `<details>` to display the expandable content initially. The browser updates this attribute as the user opens or closes the accordion.
+
+```html buttonLabel="expanded accordions"
+<!-- Card -->
+<details class="item item-accordion" open>
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<!-- List -->
+<div class="item-list">
+
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
+        </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
+
+  <details class="item item-accordion" open>
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
+        </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
+
+</div>
+```
 
 #### Disabled
 
@@ -1057,56 +1086,28 @@ You may handle on your own the [slots](#slots) regarding accessibility and desig
   Don't forget to add `[tabindex="-1"]` to the summary of disabled accordion items.
 </Callout>
 
-<Example buttonLabel="disabled accordion items" code={`<details class="item item-accordion" aria-disabled="true">
-    <summary class="item-container item-interactive" tabindex="-1">
-      <span class="item-content">
-        <span class="item-text-container">
-          <span class="item-label">Label</span>
-        </span>
+```html buttonLabel="disabled accordion items"
+<details class="item item-accordion" aria-disabled="true">
+  <summary class="item-container item-interactive" tabindex="-1">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
       </span>
-    </summary>
-    <div class="item-accordion-body">
-      <p class="mb-none">Accordion content</p>
-    </div>
-  </details>`} />
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+```
 
 #### Skeleton
 
 <SkeletonRedirect component="accordion item" />
 
-<Example buttonLabel="accordion item skeleton" code={`<div aria-busy="true" inert><!-- Card -->
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
-        </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
-  </div>`} />
-
-### Sizes
-
-By default every accordion item comes with a default size. The size can be adapted using `.item-small` on the `.item` or `.item-list` element.
-
-<Callout type="warning">
-  The small size comes with some restrictions:
-
-  * The assets within the [leading container](#leading-container) and the [trailing container](#trailing-container) apart tags and badges mustn't use any size classes
-  * There mustn't be any [slot](#slots) in the accordion item
-  * The [text container](#text-container) must only have the label, and/or description inside and not the overline, or extra label
-</Callout>
-
-<Callout type="warning" title="Accordion faq">
-  The small size isn't suitable for [accordion faq](#accordion-faq).
-</Callout>
-
-<Example buttonLabel="accordion sizes" class="d-flex flex-column gap-medium" code={`<!-- Card -->
-  <details class="item item-accordion item-small">
+```html buttonLabel="accordion item skeleton"
+<div aria-busy="true" inert>
+  <details class="item item-accordion">
     <summary class="item-container item-interactive">
       <span class="item-content">
         <span class="item-text-container">
@@ -1118,47 +1119,26 @@ By default every accordion item comes with a default size. The size can be adapt
       <p class="mb-none">Accordion content</p>
     </div>
   </details>
+</div>
+```
 
-  <!-- List -->
-  <div class="item-list item-small">
+### Sizes
 
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
-        </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+By default every accordion item comes with a default size. The size can be adapted using `.item-small` on the `.item` or `.item-list` element.
 
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
-        </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+<Callout type="warning" title="Small size restrictions">
+  * Do not apply size classes to assets in the [leading](#leading-container) or [trailing](#trailing-container) container, except for tags and badges.
+  * Do not use [slots](#slots).
+  * Use only a label and/or description in the [text container](#text-container); do not use an overline or extra label.
+</Callout>
 
-  </div>`} />
+<Callout type="warning" title="Accordion faq">
+  Do not use the small size for [accordion faq](#accordion-faq).
+</Callout>
 
-### Layout
-
-Accordion layout follows the same alignment and width options as our [items](#items).
-
-#### Reverse
-
-Use `.item-reverse` on the `.item` container to have the accordion icon before the content.
-
-<Example buttonLabel="accordion items with reverse layout" code={`<details class="item item-accordion item-reverse">
+```html buttonLabel="accordion sizes" class="d-flex flex-column gap-medium"
+<!-- Card -->
+<details class="item item-accordion item-small">
   <summary class="item-container item-interactive">
     <span class="item-content">
       <span class="item-text-container">
@@ -1169,14 +1149,12 @@ Use `.item-reverse` on the `.item` container to have the accordion icon before t
   <div class="item-accordion-body">
     <p class="mb-none">Accordion content</p>
   </div>
-</details>`} />
+</details>
 
-#### Alignment
+<!-- List -->
+<div class="item-list item-small">
 
-By default all summary items are vertically centered. You can change the alignment of the content using `.item-top` by setting it on the `.item` or `.item-list`.
-
-<Example buttonLabel="accordion items top aligned" class="d-flex flex-column gap-medium" code={`<!-- Card -->
-<details class="item item-accordion item-top">
+  <details class="item item-accordion">
     <summary class="item-container item-interactive">
       <span class="item-content">
         <span class="item-text-container">
@@ -1189,51 +1167,127 @@ By default all summary items are vertically centered. You can change the alignme
     </div>
   </details>
 
-  <!-- List -->
-  <div class="item-list item-top">
-
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
 
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-leading-container">
-            <svg class="w-100 h-100" aria-hidden="true">
-              <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-            </svg>
-          </span>
-          <span class="item-text-container">
-            <span class="item-overline">Overline</span>
-            <span class="item-label">Label</span>
-            <span class="item-extra-label">Extra label</span>
-            <span class="item-description">Description</span>
-          </span>
+</div>
+```
+
+### Layout
+
+Accordion layout follows the same alignment and width options as our [items]([[docsref:/components/items]]).
+
+#### Reverse
+
+Use `.item-reverse` on the `.item` container to display the accordion icon before the content.
+
+```html buttonLabel="accordion items with reverse layout"
+<details class="item item-accordion item-reverse">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+```
+
+#### Alignment
+
+By default all summary items are vertically centered. You can change the alignment of the content by adding `.item-top` to the `.item` or `.item-list`.
+
+```html buttonLabel="accordion items top aligned" class="d-flex flex-column gap-medium"
+<!-- Card -->
+<details class="item item-accordion item-top">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<!-- List -->
+<div class="item-list item-top">
+
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
 
-  </div>`} />
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-leading-container">
+          <svg class="w-100 h-100" aria-hidden="true">
+            <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+          </svg>
+        </span>
+        <span class="item-text-container">
+          <span class="item-overline">Overline</span>
+          <span class="item-label">Label</span>
+          <span class="item-extra-label">Extra label</span>
+          <span class="item-description">Description</span>
+        </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
+
+</div>
+```
 
 #### Max width
 
 By default, items will span the whole width of their parent container, to limit the width of the item on wider parent container, add a `.component-max-width` to the `.item` or `.item-list` container.
 
-<Example buttonLabel="accordion items max width" class="d-flex flex-column gap-medium" code={`<!-- Card -->
+```html buttonLabel="accordion items max width" class="d-flex flex-column gap-medium"
+<!-- Card -->
 <details class="item item-accordion component-max-width">
+  <summary class="item-container item-interactive">
+    <span class="item-content">
+      <span class="item-text-container">
+        <span class="item-label">Label</span>
+      </span>
+    </span>
+  </summary>
+  <div class="item-accordion-body">
+    <p class="mb-none">Accordion content</p>
+  </div>
+</details>
+
+<!-- List -->
+<div class="item-list component-max-width">
+
+  <details class="item item-accordion">
     <summary class="item-container item-interactive">
       <span class="item-content">
         <span class="item-text-container">
@@ -1246,112 +1300,99 @@ By default, items will span the whole width of their parent container, to limit 
     </div>
   </details>
 
-  <!-- List -->
-  <div class="item-list component-max-width">
-
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
+  <details class="item item-accordion">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Label</span>
         </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p class="mb-none">Accordion content</p>
+    </div>
+  </details>
 
-    <details class="item item-accordion">
-      <summary class="item-container item-interactive">
-        <span class="item-content">
-          <span class="item-text-container">
-            <span class="item-label">Label</span>
-          </span>
-        </span>
-      </summary>
-      <div class="item-accordion-body">
-        <p class="mb-none">Accordion content</p>
-      </div>
-    </details>
-
-  </div>`} />
+</div>
+```
 
 ## Grouping
 
-By default, each accordion can be opened or closed independently. Give related `<details>` elements the same `[name]` attribute to create an exclusive group: opening one closes the others. Use a distinct name for each separate group.
+By default, each accordion can be opened or closed independently. Give related `<details>` elements the same [`[name]` attribute](https://caniuse.com/mdn-html_elements_details_name) to create an exclusive group: opening one closes the others. Use a distinct name for each separate group.
 
 You also may regroup them inside `<ul><li>` elements instead of using separate `<div>` containers.
 
-<Example buttonLabel="grouped accordion items" class="d-flex flex-column gap-medium" code={`<ul class="item-list">
-    <li>
+```html buttonLabel="grouped accordion items" class="d-flex flex-column gap-medium"
+<ul class="item-list">
+  <li>
 
-      <details class="item item-accordion" name="accordion1">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
+    <details class="item item-accordion" name="accordion1">
+      <summary class="item-container item-interactive">
+        <span class="item-content">
+          <span class="item-text-container">
+            <span class="item-label">Label</span>
           </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
+        </span>
+      </summary>
+      <div class="item-accordion-body">
+        <p class="mb-none">Accordion content</p>
+      </div>
+    </details>
 
-    </li>
-    <li>
+  </li>
+  <li>
 
-      <details class="item item-accordion" name="accordion1">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
+    <details class="item item-accordion" name="accordion1">
+      <summary class="item-container item-interactive">
+        <span class="item-content">
+          <span class="item-text-container">
+            <span class="item-label">Label</span>
           </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
+        </span>
+      </summary>
+      <div class="item-accordion-body">
+        <p class="mb-none">Accordion content</p>
+      </div>
+    </details>
 
-    </li>
-  </ul>
+  </li>
+</ul>
 
-  <ul class="item-list">
-    <li>
+<ul class="item-list">
+  <li>
 
-      <details class="item item-accordion" name="accordion2">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
+    <details class="item item-accordion" name="accordion2">
+      <summary class="item-container item-interactive">
+        <span class="item-content">
+          <span class="item-text-container">
+            <span class="item-label">Label</span>
           </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
+        </span>
+      </summary>
+      <div class="item-accordion-body">
+        <p class="mb-none">Accordion content</p>
+      </div>
+    </details>
 
-    </li>
-    <li>
+  </li>
+  <li>
 
-      <details class="item item-accordion" name="accordion2">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
+    <details class="item item-accordion" name="accordion2">
+      <summary class="item-container item-interactive">
+        <span class="item-content">
+          <span class="item-text-container">
+            <span class="item-label">Label</span>
           </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
+        </span>
+      </summary>
+      <div class="item-accordion-body">
+        <p class="mb-none">Accordion content</p>
+      </div>
+    </details>
 
-    </li>
-  </ul>`} />
+  </li>
+</ul>
+```
 
 ### Using a polyfill
 
@@ -1365,7 +1406,7 @@ If you need to support older browsers that do not natively support the `name` at
 
 You can listen for the `toggle` event on each `<details>` element to detect when an accordion is opened or closed.
 
-```js
+```js markupOnly
 const accordionItem = document.querySelector('.item-accordion')
 accordionItem.addEventListener('toggle', event => {
   if (event.target.open) {
@@ -1380,7 +1421,7 @@ accordionItem.addEventListener('toggle', event => {
 
 Toggle accordion items programmatically using the `open` property:
 
-```js
+```js markupOnly
 const accordionItem = document.querySelector('.item-accordion')
 
 // Open the accordion
@@ -1395,7 +1436,7 @@ accordionItem.open = !accordionItem.open
 
 For example, you can programmatically open all the accordion items in a group:
 
-```js
+```js markupOnly
 const accordion = document.getElementById('accordionExpandCollapse')
 const toggleBtn = document.getElementById('btnAccordionToggleAll')
 

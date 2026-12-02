@@ -253,7 +253,7 @@ export default () => {
   // Polyfill for accordion name attribute support
 
   // js-docs-start accordion-name-polyfill
-  // It supports the `name` attribute on HTMLDetailsElement for accordion-like behavior
+  // Add support for the `name` attribute on HTMLDetailsElement for accordion-like behavior
   if (!('name' in HTMLDetailsElement.prototype)) {
     document.addEventListener('toggle', event => {
       const { target } = event
