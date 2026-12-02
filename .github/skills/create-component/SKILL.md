@@ -66,6 +66,8 @@ Register in `js/index.esm.js` and `js/index.umd.js`.
 
 `site/src/content/docs/components/my-component.mdx`
 
+Component documentation template: `dev-docs/component-doc-template.md`
+
 ### 8. Build & verify
 
 - Run `npm run dist` and `npm run lint` for build and lint checks.
