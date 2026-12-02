@@ -1120,39 +1120,35 @@ By default every accordion item comes with a default size. The size can be adapt
   </details>
 
   <!-- List -->
-  <ul class="item-list item-small">
+  <div class="item-list item-small">
 
-    <li class="item item-accordion">
-      <details name="group1">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
+    <details class="item item-accordion">
+      <summary class="item-container item-interactive">
+        <span class="item-content">
+          <span class="item-text-container">
+            <span class="item-label">Label</span>
           </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
-    </li>
+        </span>
+      </summary>
+      <div class="item-accordion-body">
+        <p class="mb-none">Accordion content</p>
+      </div>
+    </details>
 
-    <li class="item item-accordion">
-      <details name="group1">
-        <summary class="item-container item-interactive">
-          <span class="item-content">
-            <span class="item-text-container">
-              <span class="item-label">Label</span>
-            </span>
+    <details class="item item-accordion">
+      <summary class="item-container item-interactive">
+        <span class="item-content">
+          <span class="item-text-container">
+            <span class="item-label">Label</span>
           </span>
-        </summary>
-        <div class="item-accordion-body">
-          <p class="mb-none">Accordion content</p>
-        </div>
-      </details>
-    </li>
+        </span>
+      </summary>
+      <div class="item-accordion-body">
+        <p class="mb-none">Accordion content</p>
+      </div>
+    </details>
 
-  </ul>`} />
+  </div>`} />
 
 ### Layout
 
@@ -1370,7 +1366,7 @@ If you need to support older browsers that do not natively support the `name` at
 You can listen for the `toggle` event on each `<details>` element to detect when an accordion is opened or closed.
 
 ```js
-const accordionItem = document.querySelector('.accordion-item')
+const accordionItem = document.querySelector('.item-accordion')
 accordionItem.addEventListener('toggle', event => {
   if (event.target.open) {
     console.log('Accordion opened')
@@ -1385,7 +1381,7 @@ accordionItem.addEventListener('toggle', event => {
 Toggle accordion items programmatically using the `open` property:
 
 ```js
-const accordionItem = document.querySelector('.accordion-item')
+const accordionItem = document.querySelector('.item-accordion')
 
 // Open the accordion
 accordionItem.open = true
@@ -1404,7 +1400,7 @@ const accordion = document.getElementById('accordionExpandCollapse')
 const toggleBtn = document.getElementById('btnAccordionToggleAll')
 
 if (accordion && toggleBtn) {
-  const items = accordion.querySelectorAll('.accordion-item')
+  const items = accordion.querySelectorAll('.item-accordion')
   const groupName = 'accordionExpandCollapse'
 
   toggleBtn.addEventListener('click', () => {
