@@ -238,10 +238,6 @@ $modal-transition-dimension: -3rem !default;
   .link-previous {
     margin-bottom: var(--#{$prefix}modal-header-gap);
   }
-
-  .icon {
-    --#{$prefix}icon-size: var(--#{$prefix}modal-icon-size);
-  }
 }
 
 .modal-title {
@@ -250,6 +246,10 @@ $modal-transition-dimension: -3rem !default;
   align-items: center;
   margin: 0;
   @include get-font-size("heading-medium");
+
+  .icon {
+    --#{$prefix}icon-size: var(--#{$prefix}modal-icon-size);
+  }
 }
 
 .modal-subtitle {

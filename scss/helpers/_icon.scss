@@ -23,6 +23,10 @@
   @extend %icon-size;
   overflow: hidden;
   font-size: var(--#{$prefix}icon-size);
+
+  &:is(img) {
+    width: auto;
+  }
 }
 
 .decorative-4xsmall-icon {

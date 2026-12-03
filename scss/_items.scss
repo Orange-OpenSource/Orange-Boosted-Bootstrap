@@ -78,6 +78,10 @@
     margin: calc(-1 * ($focus-visible-outer-width + $focus-visible-inner-width));
   }
 
+  &:has(img) {
+    aspect-ratio: auto;
+  }
+
   img,
   video {
     opacity: var(--#{$prefix}list-item-disabled-opacity, 1);
@@ -90,7 +94,14 @@
     width: 100%;
     height: 100%;
 
-    &:not(svg):not(img):not(.si) {
+    &:is(img) {
+      width: auto;
+    }
+
+    &.item-status-positive,
+    &.item-status-warning,
+    &.item-status-info,
+    &.item-status-negative {
       &::before {
         position: absolute;
         inset: 0;
@@ -149,11 +160,13 @@
 
   &:has(img, video) {
     height: var(--#{$prefix}list-item-trailing-container-size, px-to-rem($ouds-list-item-size-asset-medium));
-    aspect-ratio: 1;
   }
 
   &:has(.icon, video) {
     height: var(--#{$prefix}list-item-trailing-container-icon-size, px-to-rem($ouds-size-icon-with-label-large-size-medium));
+  }
+
+  &:has(img:not(.icon), .icon:not(img), video) {
     aspect-ratio: 1;
   }
 
