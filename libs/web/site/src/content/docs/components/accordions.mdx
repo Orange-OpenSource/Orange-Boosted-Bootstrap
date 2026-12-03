@@ -258,8 +258,12 @@ The main container `.item-content` of an accordion item can contain up to 3 elem
 
 Use `.item-leading-container` to add content before the summary text, such as an icon or image.
 
-<Callout type="warning" title="Small accordion item and accordion faq restrictions">
-  Please note that the leading container size modifiers demonstrated here shouldn't be used in a [small accordion item](#sizes) or in an [accordion faq](#accordion-faq). The slot shouldn't be used as well in this size.
+<Callout type="warning" title="Small accordion item restrictions">
+  Please note that the leading container size modifiers demonstrated here shouldn't be used in a [small accordion item](#sizes). The slot shouldn't be used as well in this size.
+</Callout>
+
+<Callout type="warning" title="Accordion faq restrictions">
+  Please note that the leading container size modifiers demonstrated here shouldn't be used in an [accordion faq](#accordion-faq). The slot shouldn't be used as well in this variant.
 </Callout>
 
 <AssetsNavTab id="leading">
@@ -395,10 +399,10 @@ The `.item-text-container` supports up to four text elements, in this order:
 
 1. Overline (optional), using `.item-overline`. Not available for [small accordion items](#sizes).
 2. Label (required), using `.item-label`. Add `.fw-bold` to make it bold.
-3. Extra label (optional), using `.item-extra-label`. Not available for [small accordion items](#sizes) or [accordion FAQs](#accordion-faq).
+3. Extra label (optional), using `.item-extra-label`. Not available for [small accordion items](#sizes) or [accordion faq](#accordion-faq).
 4. Description (optional), using `.item-description`.
 
-You can add a slot with `.item-slot` at the end of the text container or use it in place of `.item-label` when it serves as the label. The label slot is not available for [accordion FAQs](#accordion-faq).
+You can add a slot with `.item-slot` at the end of the text container or use it in place of `.item-label` when it serves as the label. The label slot is not available for [accordion faq](#accordion-faq).
 
 <Callout type="info">
   You can apply a [color utility]([[docsref:/utilities/color]]) to the text elements other than `.item-label`, this can be used for example to match the badge's color. Do not rely on color alone to convey information.
@@ -795,7 +799,7 @@ Use `.item-accordion-alt` on the `.item` to replace the default accordion icon w
 
 ### Background
 
-By default, [accordion card items](#accordion-card-item) have a background-color, while [accordion list items](#accordion-list-item) don't. This behavior can be modified by using `.item-no-bg` or `.item-bg` on the `.item` or `.item-list` container. These modifiers only modify the default background of the items.
+By default, [accordion card items](#accordion-card-item) have a background-color, while [accordion list items](#accordion-list-item) don't. This behavior can be modified by using `.item-no-bg` or `.item-bg` on the `.item` or `.item-list` container.
 
 ```html buttonLabel="accordion items with background modifications" class="d-flex flex-column gap-medium"
 <!-- Card -->
@@ -1375,7 +1379,7 @@ You also may regroup them inside `<ul><li>` elements instead of using separate `
 
 ### Using a polyfill
 
-If you need to support older browsers that do not natively support the `name` attribute on `<details>` elements for accordion-like behavior, you can add the following code in your JavaScript:
+If you need to support older browsers that do not natively support the [`[name]` attribute](https://caniuse.com/mdn-html_elements_details_name) on `<details>` elements for accordion-like behavior, you can add the following code in your JavaScript:
 
 <JsDocs name="accordion-name-polyfill" file="site/src/assets/partials/snippets.js" />
 
