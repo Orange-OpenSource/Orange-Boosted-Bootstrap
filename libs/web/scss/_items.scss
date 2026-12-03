@@ -374,7 +374,8 @@
     position: relative;
   }
 
-  .item-content::after {
+  // Handle nesting in accordions
+  > * > .item-content::after {
     display: flex;
     flex-shrink: 0;
     order: var(--#{$prefix}list-item-nav-order, 1);
@@ -385,17 +386,17 @@
     mask: var(--#{$prefix}list-item-nav-icon, $list-item-next-icon) center / contain no-repeat;
   }
 
-  &:has(.item-interactive:hover):not(:has(.item-slot:hover)) {
+  &:where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover):not(:has(.item-slot:hover))) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-hover};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-hover};
   }
 
-  &:has(.item-interactive:focus-visible):not(:has(.item-slot:focus-visible)) {
+  &:where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible):not(:has(.item-slot:focus-visible))) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-focus};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-focus};
   }
 
-  &:has(.item-interactive:active):not(:has(.item-slot:active)) {
+  &:where(:has(> .item-interactive:active, > .item-container .item-interactive:active):not(:has(.item-slot:active))) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-pressed};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-pressed};
   }
@@ -403,16 +404,16 @@
 
 // Needed outside since the outlined could be project wide
 .item-outlined:is(.item-navigation, .item-accordion),
-.item-outlined :is(.item-accordion, .item-navigation) {
-  &:has(.item-interactive:hover):not(:has(.item-slot:hover)) {
+.item-outlined > :is(.item-accordion, .item-navigation) {
+  &:where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover):not(:has(.item-slot:hover))) {
     --#{$prefix}list-item-border-color: #{$ouds-color-action-hover};
   }
 
-  &:has(.item-interactive:focus-visible):not(:has(.item-slot:focus-visible)) {
+  &:where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible):not(:has(.item-slot:focus-visible))) {
     --#{$prefix}list-item-border-color: #{$ouds-color-action-focus};
   }
 
-  &:has(.item-interactive:active):not(:has(.item-slot:active)) {
+  &:where(:has(> .item-interactive:active, > .item-container .item-interactive:active):not(:has(.item-slot:active))) {
     --#{$prefix}list-item-border-color: #{$ouds-color-action-pressed};
   }
 }
@@ -469,7 +470,7 @@
   }
 }
 
-:is(.item-outlined .item-accordion, .item-outlined.item-accordion) {
+:is(.item-outlined > .item-accordion, .item-outlined.item-accordion) {
   border-color: var(--#{$prefix}list-item-accordion-border-color, $ouds-color-border-muted);
 
   > .item-interactive {
@@ -484,8 +485,27 @@
 
 .item-accordion-body {
   --#{$prefix}list-item-bg: initial;
+  --#{$prefix}list-item-outlined-bg: initial;
   --#{$prefix}list-item-nav-icon: initial;
+  --#{$prefix}list-item-border-width: initial;
+  --#{$prefix}list-item-border-color: initial;
+  --#{$prefix}list-item-accordion-border-color: initial;
   --#{$prefix}list-item-chevron-color: initial;
+  --#{$prefix}list-item-min-height: initial;
+  --#{$prefix}list-item-padding-top: initial;
+  --#{$prefix}list-item-counterweight-padding-top: initial;
+  --#{$prefix}list-item-padding-bottom: initial;
+  --#{$prefix}list-item-container-row-gap: initial;
+  --#{$prefix}list-item-text-container-margin-top: initial;
+  --#{$prefix}list-item-leading-container-size: initial;
+  --#{$prefix}list-item-trailing-container-size: initial;
+  --#{$prefix}list-item-leading-container-icon-size: initial;
+  --#{$prefix}list-item-trailing-container-icon-size: initial;
+  --#{$prefix}accordion-content-padding-bottom: initial;
+  --#{$prefix}list-item-nav-order: initial;
+  --#{$prefix}list-item-indicator-size: initial;
+  --#{$prefix}list-item-column-gap: initial;
+  --#{$prefix}list-item-bottom-slot-pb: initial;
 
   padding: calc($ouds-accordion-space-padding-block-top-expand-container + var(--#{$prefix}list-item-border-width, 0px)) calc($ouds-list-item-space-padding-inline - var(--#{$prefix}list-item-border-width, 0px)) calc(var(--#{$prefix}accordion-content-padding-bottom, $ouds-accordion-space-padding-block-bottom-expand-container-default) - var(--#{$prefix}list-item-border-width, $ouds-list-item-border-width-default));
   @include get-font-size("label-medium");
