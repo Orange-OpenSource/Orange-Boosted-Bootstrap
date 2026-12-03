@@ -15,27 +15,27 @@ At the start of the project we decided to keep as much as bootstrap compatibilit
 ### Continue work on Bootstrap compatibility
 
 *** Advantages ***
+- Maintain compatibility
+
+*** Disadvantages ***
+- More and more our components differ from Bootstrap so it's harder
+
+### Stop further work on Bootstrap compatibility
+
+*** Advantages ***
 - Less work
 - We can get rid of all bootstrap compat documentation, specific code and release bundle in the future
 
 *** Disadvantages ***
 - We will lack compatibility with external libs for user
 
-### Stop further work on Bootstrap compatibility
-
-*** Advantages ***
-- Maintain compatibility
-
-*** Disadvantages ***
-- More and more our components differ from Bootstrap so it's harder
-
 ## Decision
 
-Decided to stop work for now, as no users askede for external librairies compatibility, also Bootstrap v6 will be out soon and will break compatibility with said librairies and us.
+Decided to stop work for now, as no users asked for external libraries compatibility, also Bootstrap v6 will be out soon and will break compatibility with said libraries and us.
 
 ## Consequences
 
 We will no longer add Bootstrap compat sections in documentation
-We will no longer use Bootsrap variables in our SCSS
+We will no longer use Bootstrap variables in our SCSS
 We will no longer add conditional $enable-bootstrap-compatibility sections in our SCSS and try to "OUDSify" Bootstrap components
 We might remove existing Bootstrap compat elements in a future release

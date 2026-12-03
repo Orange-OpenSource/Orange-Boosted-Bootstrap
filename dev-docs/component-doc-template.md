@@ -35,7 +35,7 @@ If there are JS usage
 
 ## For groups
 
-````md
+```md
 ## Overview
 ### Component types
 cards leading to each types
