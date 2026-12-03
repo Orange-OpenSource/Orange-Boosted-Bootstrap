@@ -10,20 +10,22 @@ aliases:
 
 Adjust the `overflow` property on the fly with four default values and classes. These classes are not responsive by default.
 
-<Example showMarkup={false} class="md:d-flex" code={`<div class="overflow-auto p-large mb-large md:mb-none md:me-large border" style="max-width: 260px; max-height: 100px;" tabindex="0">
-    This is an example of using <code>.overflow-auto</code> on an element with set width and height dimensions. By design, this content will vertically scroll.
-  </div>
-  <div class="overflow-hidden p-large mb-large md:mb-none md:me-large border" style="max-width: 260px; max-height: 100px;">
-    This is an example of using <code>.overflow-hidden</code> on an element with set width and height dimensions.
-  </div>
-  <div class="overflow-visible p-large mb-large md:mb-none md:me-large border" style="max-width: 260px; max-height: 100px;">
-    This is an example of using <code>.overflow-visible</code> on an element with set width and height dimensions.
-  </div>
-  <div class="overflow-scroll p-large border" style="max-width: 260px; max-height: 100px;" tabindex="0">
-    This is an example of using <code>.overflow-scroll</code> on an element with set width and height dimensions.
-  </div>`} />
+```html buttonLabel="overflow utilities example" showMarkup={false} class="md:d-flex"
+<div class="overflow-auto p-large mb-large md:mb-none md:me-large border" style="max-width: 260px; max-height: 100px;" tabindex="0">
+  This is an example of using <code>.overflow-auto</code> on an element with set width and height dimensions. By design, this content will vertically scroll.
+</div>
+<div class="overflow-hidden p-large mb-large md:mb-none md:me-large border" style="max-width: 260px; max-height: 100px;">
+  This is an example of using <code>.overflow-hidden</code> on an element with set width and height dimensions.
+</div>
+<div class="overflow-visible p-large mb-large md:mb-none md:me-large border" style="max-width: 260px; max-height: 100px;">
+  This is an example of using <code>.overflow-visible</code> on an element with set width and height dimensions.
+</div>
+<div class="overflow-scroll p-large border" style="max-width: 260px; max-height: 100px;" tabindex="0">
+  This is an example of using <code>.overflow-scroll</code> on an element with set width and height dimensions.
+</div>
+```
 
-```html
+```html buttonLabel="overflow utilities examples" markupOnly
 <div class="overflow-auto">...</div>
 <div class="overflow-hidden">...</div>
 <div class="overflow-visible">...</div>
@@ -51,7 +53,7 @@ Adjust the `overflow-x` property to affect the overflow of content horizontally.
     <div> with set width and height dimensions.</div>
   </div>`} />
 
-```html
+```html buttonLabel="overflow-x utilities examples" markupOnly
 <div class="overflow-x-auto">...</div>
 <div class="overflow-x-hidden">...</div>
 <div class="overflow-x-visible">...</div>
@@ -75,7 +77,7 @@ Adjust the `overflow-y` property to affect the overflow of content vertically.
     <code>.overflow-y-scroll</code> example on an element with set width and height dimensions.
   </div>`} />
 
-```html
+```html buttonLabel="overflow-y utilities examples" markupOnly
 <div class="overflow-y-auto">...</div>
 <div class="overflow-y-hidden">...</div>
 <div class="overflow-y-visible">...</div>
