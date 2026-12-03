@@ -75,6 +75,50 @@ toc: true
 
 - <span class="tag tag-small tag-positive"><span class="tag-status-icon"></span>New</span> Fullscreen dialog component has been implemented. Read more in our [modals page]([[docsref:/components/modals#fullscreen-dialog]]).
 
+#### Radio buttons
+
+- <span class="tag tag-small tag-negative"><span class="tag-status-icon"></span>Breaking</span> Manual invalid state now belongs to the radio group, not individual radio inputs. Wrap the radio button items or standalone radio buttons in a named container with `role="radiogroup"` and move `aria-invalid="true"` and the shared error `aria-describedby` to it. Keep option-specific descriptions on the inputs. Update validation code to set or clear the group's invalid state. Native `required` validation and Bootstrap-compatible `.is-invalid` remain supported. Read more in our [radio buttons page]([[docsref:/components/radio-buttons#invalid]]).
+
+  Before:
+
+  ```html markupOnly
+  <fieldset class="control-items-list">
+    <legend>Choose an option</legend>
+    <div class="radio-button-item">
+      <div class="control-item-assets-container">
+        <input class="control-item-indicator" type="radio" name="choice" id="choice" aria-invalid="true" aria-describedby="choice-description choice-error">
+      </div>
+      <div class="control-item-text-container">
+        <label class="control-item-label" for="choice">Option</label>
+        <p class="control-item-description" id="choice-description">Option description</p>
+      </div>
+    </div>
+    <p class="control-item-error-message" id="choice-error">Choose an available option.</p>
+  </fieldset>
+  ```
+
+  After:
+
+  ```html markupOnly
+  <fieldset class="control-items-list">
+    <legend id="choice-legend">Choose an option</legend>
+    <div role="radiogroup" aria-invalid="true" aria-labelledby="choice-legend" aria-describedby="choice-error">
+      <div class="radio-button-item">
+        <div class="control-item-assets-container">
+          <input class="control-item-indicator" type="radio" name="choice" id="choice" aria-describedby="choice-description">
+        </div>
+        <div class="control-item-text-container">
+          <label class="control-item-label" for="choice">Option</label>
+          <p class="control-item-description" id="choice-description">Option description</p>
+        </div>
+      </div>
+    </div>
+    <p class="control-item-error-message" id="choice-error">Choose an available option.</p>
+  </fieldset>
+  ```
+
+  The migration CLI warns about radio button classes that need review, but leaves group restructuring and validation attributes unchanged. The warning can also appear for radios without manual validation.
+
 #### Tags
 
 - <span class="tag tag-small tag-positive"><span class="tag-status-icon"></span>New</span> Categorical tag has been implemented. Read more in our [tags page]([[docsref:/components/tags#categorical-tag]]).

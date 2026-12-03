@@ -12,9 +12,14 @@
     display: none;
   }
 
-  &:has(input:is(:user-invalid, [aria-invalid="true"])) .control-item-error-message {
+  &:has(input:is(:user-invalid, [aria-invalid="true"]:not([type="radio"]))) .control-item-error-message,
+  &:has(> [role="radiogroup"][aria-invalid="true"]) > .control-item-error-message {
     display: block;
   }
+}
+
+[role="radiogroup"][aria-invalid="true"] > .control-item-error-message {
+  display: block;
 }
 
 .control-item-error-message {
@@ -80,7 +85,8 @@
   }
 
   // Handle invalid state
-  &:has(input:is([aria-invalid="true"], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)) {
+  &:has(input:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)),
+  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]):where(:not(.radio-button-standalone)) {
     --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-enabled};
 
     padding-right: #{$ouds-list-item-space-padding-inline + $ouds-list-item-size-icon + $ouds-list-item-space-column-gap};
@@ -94,15 +100,18 @@
     }
   }
 
-  &:has(input:hover:is([aria-invalid="true"], :user-invalid)) {
+  &:has(input:hover:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
+  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]:hover) {
     --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-hover};
   }
 
-  &:has(input:focus-visible:is([aria-invalid="true"], :user-invalid)) {
+  &:has(input:focus-visible:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
+  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]:focus-visible) {
     --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-focus};
   }
 
-  &:has(input:active:is([aria-invalid="true"], :user-invalid)) {
+  &:has(input:active:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
+  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]:active) {
     --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-pressed};
   }
 
@@ -224,7 +233,8 @@
     --#{$prefix}control-item-indicator-color: #{$ouds-color-action-selected};
   }
 
-  &:is(:user-invalid, [aria-invalid="true"]) {
+  &:is(:user-invalid, [aria-invalid="true"]:not([type="radio"])),
+  :where([role="radiogroup"][aria-invalid="true"]) &[type="radio"] {
     --#{$prefix}control-item-indicator-color: #{$ouds-color-action-negative-enabled};
 
     &:hover {
@@ -406,7 +416,8 @@
   padding-bottom: calc($ouds-list-item-space-padding-block-default - $ouds-divider-border-width);
   border-bottom: $ouds-divider-border-width solid $ouds-color-border-default;
 
-  &:has(input:is([aria-invalid="true"], :user-invalid)) {
+  &:has(input:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
+  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]) {
     border-color: var(--#{$prefix}control-item-label-color);
   }
 }
@@ -414,7 +425,8 @@
 .control-item-reverse {
   flex-direction: row-reverse;
 
-  &:has(input:is([aria-invalid="true"], :user-invalid)) {
+  &:has(input:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
+  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]) {
     --#{$prefix}control-item-error-icon-offset-right: unset;
     --#{$prefix}control-item-error-icon-offset-left: var(--#{$prefix}control-item-error-icon-offset);
 
@@ -606,12 +618,13 @@
     padding-inline: calc($ouds-list-item-space-padding-inline - $ouds-divider-border-width);
     border: $ouds-divider-border-width solid $ouds-color-border-default;
 
-    &:has(input:is([aria-invalid="true"], :user-invalid)) {
+    &:has(input:user-invalid),
+    [role="radiogroup"][aria-invalid="true"] & {
       --#{$prefix}control-item-error-icon-offset: #{$ouds-list-item-space-padding-inline + $ouds-list-item-space-padding-inline-error-icon - $ouds-divider-border-width};
     }
   }
 
-  &:has(input:checked:not([aria-invalid="true"], :user-invalid)) {
+  &:has(input:checked:not(:user-invalid)):not(:where([role="radiogroup"][aria-invalid="true"]) *) {
     border-color: $ouds-color-action-selected;
 
     &:hover {
@@ -631,7 +644,8 @@
     border-color: $ouds-color-action-pressed;
   }
 
-  &:has(input:is([aria-invalid="true"], :user-invalid)) {
+  &:has(input:user-invalid),
+  [role="radiogroup"][aria-invalid="true"] & {
     border-color: var(--#{$prefix}control-item-label-color);
   }
 
@@ -703,7 +717,7 @@
     @extend .control-item-indicator;
 
     &.is-invalid {
-      @extend [aria-invalid="true"];
+      @extend :user-invalid;
     }
   }
 
