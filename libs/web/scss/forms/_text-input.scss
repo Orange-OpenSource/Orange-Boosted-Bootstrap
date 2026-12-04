@@ -29,7 +29,7 @@
 
   --#{$prefix}text-input-trailing-action-width: #{$ouds-button-size-min-width-default};
   --#{$prefix}text-input-trailing-action-height: #{$ouds-button-size-max-size-icon-only-default};
-  --#{$prefix}text-input-trailing-action-padding-right: #{$ouds-text-input-space-padding-inline-trailing-action};
+  --#{$prefix}text-input-trailing-action-padding-right: #{$ouds-text-input-space-padding-inline-leading-trailing-action};
 
   --#{$prefix}text-input-label-color: var(--#{$prefix}color-content-muted);
 
@@ -460,7 +460,7 @@
       min-height: calc(px-to-rem($ouds-text-area-size-min-height-input) + $ouds-text-area-space-padding-block - var(--#{$prefix}text-input-border-width-bottom));
       max-height: calc(px-to-rem($ouds-text-area-size-max-height-input) + $ouds-text-area-space-padding-block - var(--#{$prefix}text-input-border-width-bottom));
       padding-top: 0;
-      padding-right: calc($ouds-text-input-space-column-gap-default + $ouds-button-size-min-width-default + $ouds-text-input-space-padding-inline-trailing-action - var(--#{$prefix}text-input-border-width-right));
+      padding-right: calc($ouds-text-input-space-column-gap-default + $ouds-button-size-min-width-default + $ouds-text-input-space-padding-inline-leading-trailing-action - var(--#{$prefix}text-input-border-width-right));
       padding-bottom: calc($ouds-text-area-space-padding-block - var(--#{$prefix}text-input-border-width-bottom));
       padding-left: calc($ouds-text-input-space-padding-inline-default - var(--#{$prefix}text-input-border-width-left));
       font-weight: $ouds-font-weight-system-web-moderate;
@@ -506,7 +506,7 @@
       z-index: 2;
       width: 100%;
       padding-top: calc($ouds-text-area-space-padding-block-top-empty - var(--#{$prefix}text-input-border-width-top));
-      padding-right: calc($ouds-text-input-space-padding-inline-trailing-action + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap) - var(--#{$prefix}text-input-border-width-right));
+      padding-right: calc($ouds-text-input-space-padding-inline-leading-trailing-action + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap) - var(--#{$prefix}text-input-border-width-right));
       padding-left: calc($ouds-text-input-space-padding-inline-default - var(--#{$prefix}text-input-border-width-left));
       overflow: hidden;
       color: var(--#{$prefix}text-input-label-color);
@@ -528,7 +528,7 @@
 
       // stylelint-disable selector-no-qualifying-type
       &.is-required {
-        padding-right: calc(5px + $ouds-text-input-space-column-gap-label-small-asterisk + $ouds-text-input-space-padding-inline-trailing-action + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap) - var(--#{$prefix}text-input-border-width-right));
+        padding-right: calc(5px + $ouds-text-input-space-column-gap-label-small-asterisk + $ouds-text-input-space-padding-inline-leading-trailing-action + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap) - var(--#{$prefix}text-input-border-width-right));
 
         &::after {
           margin-left: $ouds-text-input-space-column-gap-label-small-asterisk;
@@ -552,7 +552,7 @@
 
           &.is-required {
             &::after {
-              right: calc($ouds-text-input-space-padding-inline-trailing-action + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap) - var(--#{$prefix}text-input-border-width-right));
+              right: calc($ouds-text-input-space-padding-inline-leading-trailing-action + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap) - var(--#{$prefix}text-input-border-width-right));
             }
           }
         }
@@ -645,7 +645,7 @@
       &::after {
         position: absolute;
         top: calc($ouds-text-area-space-padding-block-top-empty - var(--#{$prefix}text-input-border-width-top));
-        right: calc($ouds-text-input-space-padding-inline-trailing-action - var(--#{$prefix}text-input-border-width-right));
+        right: calc($ouds-text-input-space-padding-inline-leading-trailing-action - var(--#{$prefix}text-input-border-width-right));
         width: var(--#{$prefix}text-input-trailing-action-width);
         height: calc(px-to-rem($ouds-button-size-icon-only-default) + $ouds-text-area-space-padding-block-empty-trailing-container * 2);
         overflow: hidden;
@@ -702,7 +702,7 @@
 
 // Shared styles for helpers and error messages
 %text-input-message {
-  --#{$prefix}text-input-message-margin-top: #{$ouds-text-input-space-padding-block-top-helper-text};
+  --#{$prefix}text-input-message-margin-top: #{$ouds-text-input-space-padding-block-helper-text};
 
   padding-right: var(--#{$prefix}text-input-padding-x);
   padding-left: var(--#{$prefix}text-input-padding-x);

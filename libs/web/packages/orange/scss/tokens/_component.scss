@@ -1,12 +1,12 @@
 // Component application
 // Depends on semantic applications
-// OUDS Core tokens version 1.11.0
+// OUDS Core tokens version 1.12.0
 // Orange Core tokens version 1.2.0
-// Orange System tokens version 2.7.0
+// Orange System tokens version 2.8.0
 
-// Accordion
+// Accordion-faq
 
-// scss-docs-start ouds-component-accordion
+// scss-docs-start ouds-component-accordion-faq
 $ouds-accordion-faq-size-expanding-indicator-desktop: $ouds-size-icon-with-label-large-size-medium !default;
 $ouds-accordion-faq-size-expanding-indicator-mobile: $ouds-size-icon-with-label-large-size-small !default;
 $ouds-accordion-faq-size-expanding-indicator-tablet: $ouds-size-icon-with-label-large-size-small !default;
@@ -28,6 +28,11 @@ $ouds-accordion-faq-space-padding-block-bottom-slot-container-tablet: $ouds-spac
 $ouds-accordion-faq-space-padding-block-desktop: $ouds-space-padding-block-large !default;
 $ouds-accordion-faq-space-padding-block-mobile: $ouds-space-padding-block-medium !default;
 $ouds-accordion-faq-space-padding-block-tablet: $ouds-space-padding-block-medium !default;
+// scss-docs-end ouds-component-accordion-faq
+
+// Accordion
+
+// scss-docs-start ouds-component-accordion
 $ouds-accordion-space-padding-block-bottom-expand-container-default: $ouds-space-padding-block-3xlarge !default;
 $ouds-accordion-space-padding-block-bottom-expand-container-small: $ouds-space-padding-block-2xlarge !default;
 $ouds-accordion-space-padding-block-top-expand-container: $ouds-space-padding-block-xsmall !default;
@@ -75,9 +80,9 @@ $ouds-breadcrumb-size-icon: $ouds-size-icon-with-label-medium-size-small !defaul
 $ouds-breadcrumb-space-column-gap-links: $ouds-space-column-gap-2xsmall !default;
 // scss-docs-end ouds-component-breadcrumb
 
-// Bullet
+// Bullet-list
 
-// scss-docs-start ouds-component-bullet
+// scss-docs-start ouds-component-bullet-list
 $ouds-bullet-list-space-column-gap-body-large: $ouds-space-column-gap-small !default;
 $ouds-bullet-list-space-column-gap-body-medium: $ouds-space-column-gap-small !default;
 $ouds-bullet-list-space-padding-block-body-large: $ouds-space-padding-block-2xsmall !default;
@@ -85,7 +90,7 @@ $ouds-bullet-list-space-padding-block-body-medium: $ouds-space-padding-block-2xs
 $ouds-bullet-list-space-padding-inline-level-0: $core-ouds-dimension-50 !default;
 $ouds-bullet-list-space-padding-inline-level-1: $core-ouds-dimension-450 !default;
 $ouds-bullet-list-space-padding-inline-level-2: $core-ouds-dimension-850 !default;
-// scss-docs-end ouds-component-bullet
+// scss-docs-end ouds-component-bullet-list
 
 // Button
 
@@ -232,16 +237,23 @@ $ouds-button-space-padding-inline-start-icon-end-default: $ouds-space-padding-in
 $ouds-button-space-padding-inline-start-icon-end-small: $ouds-space-padding-inline-2xlarge !default;
 // scss-docs-end ouds-component-button
 
-// Categorical
+// Card
 
-// scss-docs-start ouds-component-categorical
+// scss-docs-start ouds-component-card
+$ouds-card-border-radius-default: $ouds-border-radius-default !default;
+$ouds-card-border-radius-rounded: $ouds-border-radius-large !default;
+// scss-docs-end ouds-component-card
+
+// Categorical-tag
+
+// scss-docs-start ouds-component-categorical-tag
 $ouds-categorical-tag-color-bg-category-1: var(--#{$prefix}categorical-tag-color-bg-category-1) !default;
 $ouds-categorical-tag-color-bg-category-2: var(--#{$prefix}categorical-tag-color-bg-category-2) !default;
 $ouds-categorical-tag-color-bg-category-3: var(--#{$prefix}categorical-tag-color-bg-category-3) !default;
 $ouds-categorical-tag-color-bg-category-4: var(--#{$prefix}categorical-tag-color-bg-category-4) !default;
 $ouds-categorical-tag-color-bg-category-5: $core-orange-color-decorative-shocking-pink-200 !default;
 $ouds-categorical-tag-color-content: $core-ouds-color-functional-black !default;
-// scss-docs-end ouds-component-categorical
+// scss-docs-end ouds-component-categorical-tag
 
 // Checkbox
 
@@ -315,23 +327,92 @@ $ouds-chip-space-padding-inline-icon-none: $ouds-space-padding-inline-large !def
 $ouds-chip-space-padding-inline-icon: $ouds-space-padding-inline-small !default;
 // scss-docs-end ouds-component-chip
 
+// Contained-tabs
+
+// scss-docs-start ouds-component-contained-tabs
+$ouds-contained-tabs-border-radius-bottom-tab: $ouds-border-radius-none !default;
+$ouds-contained-tabs-border-radius-top-tab: $ouds-border-radius-none !default;
+$ouds-contained-tabs-border-width-divider: $ouds-border-width-default !default;
+$ouds-contained-tabs-border-width-selected-bottom-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-selected-start-end-tab: $ouds-contained-tabs-border-width-divider !default;
+$ouds-contained-tabs-border-width-selected-top-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-bottom-tab-interaction: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-bottom-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-start-end-interaction: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-start-end-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-top-tab-interaction: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-top-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-color-bg-selected-disabled: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-bg-selected-enabled: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-bg-selected-focus: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-bg-selected-hover: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-bg-selected-pressed: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-bg-unselected-disabled: $ouds-color-action-support-disabled !default;
+$ouds-contained-tabs-color-bg-unselected-enabled: $ouds-color-action-support-enabled !default;
+$ouds-contained-tabs-color-bg-unselected-focus: $ouds-color-action-support-focus !default;
+$ouds-contained-tabs-color-bg-unselected-hover: $ouds-color-action-support-hover !default;
+$ouds-contained-tabs-color-bg-unselected-pressed: $ouds-color-action-support-pressed !default;
+$ouds-contained-tabs-color-border-divider-disabled: var(--#{$prefix}contained-tabs-color-border-divider-disabled) !default;
+$ouds-contained-tabs-color-border-divider-enabled: var(--#{$prefix}contained-tabs-color-border-divider-enabled) !default;
+$ouds-contained-tabs-color-border-selected-disabled: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-enabled: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-focus: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-hover: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-pressed: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-unselected-disabled: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-enabled: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-focus: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-hover: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-pressed: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-content-selected-disabled: $ouds-color-action-disabled !default;
+$ouds-contained-tabs-color-content-selected-enabled: $ouds-color-action-enabled !default;
+$ouds-contained-tabs-color-content-selected-focus: $ouds-color-action-focus !default;
+$ouds-contained-tabs-color-content-selected-hover: $ouds-color-action-hover !default;
+$ouds-contained-tabs-color-content-selected-pressed: $ouds-color-action-pressed !default;
+$ouds-contained-tabs-color-content-unselected-disabled: $ouds-color-action-disabled !default;
+$ouds-contained-tabs-color-content-unselected-enabled: $ouds-color-action-enabled !default;
+$ouds-contained-tabs-color-content-unselected-focus: $ouds-color-action-focus !default;
+$ouds-contained-tabs-color-content-unselected-hover: $ouds-color-action-hover !default;
+$ouds-contained-tabs-color-content-unselected-pressed: $ouds-color-action-pressed !default;
+$ouds-contained-tabs-divider: true !default;
+$ouds-contained-tabs-opacity-current-indicator-selected: $ouds-opacity-opaque !default;
+$ouds-contained-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default;
+$ouds-contained-tabs-size-height-current-indicator: $ouds-dimension-10xsmall !default;
+$ouds-contained-tabs-space-column-gap-tabs-container-desktop: $ouds-dimension-12xsmall !default;
+$ouds-contained-tabs-space-column-gap-tabs-container-mobile: $ouds-dimension-12xsmall !default;
+$ouds-contained-tabs-space-column-gap-tabs-container-tablet: $ouds-dimension-12xsmall !default;
+$ouds-contained-tabs-space-padding-block-bottom-sticky-container: $ouds-space-padding-block-none !default;
+$ouds-contained-tabs-space-padding-block-tab: $ouds-space-padding-block-large !default;
+$ouds-contained-tabs-space-padding-block-top-sticky-container: $ouds-space-padding-block-medium !default;
+$ouds-contained-tabs-space-padding-inline-tab-desktop: $ouds-space-padding-inline-4xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-icon-start-desktop: $ouds-space-padding-inline-2xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-icon-start-mobile: $ouds-space-padding-inline-large !default;
+$ouds-contained-tabs-space-padding-inline-tab-icon-start-tablet: $ouds-space-padding-inline-xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-desktop: $ouds-space-padding-inline-3xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-mobile: $ouds-space-padding-inline-xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-tablet: $ouds-space-padding-inline-2xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-mobile: $ouds-space-padding-inline-2xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-tablet: $ouds-space-padding-inline-3xlarge !default;
+$ouds-contained-tabs-space-row-gap-current-indicator: $core-ouds-dimension-n50 !default;
+// scss-docs-end ouds-component-contained-tabs
+
 // Divider
 
 // scss-docs-start ouds-component-divider
 $ouds-divider-border-width: $ouds-border-width-thin !default;
 // scss-docs-end ouds-component-divider
 
-// Fullscreen
+// Fullscreen-dialog
 
-// scss-docs-start ouds-component-fullscreen
+// scss-docs-start ouds-component-fullscreen-dialog
 $ouds-fullscreen-dialog-space-inset-close-button-desktop: $ouds-space-inset-3xlarge !default;
 $ouds-fullscreen-dialog-space-inset-close-button-mobile: $ouds-space-inset-large !default;
 $ouds-fullscreen-dialog-space-inset-close-button-tablet: $ouds-space-inset-2xlarge !default;
-// scss-docs-end ouds-component-fullscreen
+// scss-docs-end ouds-component-fullscreen-dialog
 
-// Input
+// Input-tag
 
-// scss-docs-start ouds-component-input
+// scss-docs-start ouds-component-input-tag
 $ouds-input-tag-border-width-default-interaction: $ouds-border-width-medium !default;
 $ouds-input-tag-border-width-default: $ouds-border-width-default !default;
 $ouds-input-tag-color-bg-enabled: $ouds-color-action-support-enabled !default;
@@ -346,7 +427,53 @@ $ouds-input-tag-color-content-enabled: $ouds-color-action-enabled !default;
 $ouds-input-tag-color-content-focus: $ouds-color-action-focus !default;
 $ouds-input-tag-color-content-hover: $ouds-color-action-hover !default;
 $ouds-input-tag-color-content-pressed: $ouds-color-action-pressed !default;
-// scss-docs-end ouds-component-input
+// scss-docs-end ouds-component-input-tag
+
+// Line-tabs
+
+// scss-docs-start ouds-component-line-tabs
+$ouds-line-tabs-border-radius-bottom-current-indicator: $ouds-border-radius-none !default;
+$ouds-line-tabs-border-radius-bottom-tab: $ouds-border-radius-none !default;
+$ouds-line-tabs-border-radius-top-current-indicator: $ouds-border-radius-none !default;
+$ouds-line-tabs-border-radius-top-tab: $ouds-border-radius-none !default;
+$ouds-line-tabs-color-bg-selected-disabled: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-bg-selected-enabled: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-bg-selected-focus: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-bg-selected-hover: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-bg-selected-pressed: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-bg-unselected-focus: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-bg-unselected-hover: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-bg-unselected-pressed: $ouds-color-opacity-transparent !default;
+$ouds-line-tabs-color-content-selected-enabled: $ouds-color-action-enabled !default;
+$ouds-line-tabs-color-content-selected-focus: $ouds-color-action-focus !default;
+$ouds-line-tabs-color-content-selected-hover: $ouds-color-action-hover !default;
+$ouds-line-tabs-color-content-selected-pressed: $ouds-color-action-pressed !default;
+$ouds-line-tabs-color-content-unselected-enabled: $ouds-color-action-enabled !default;
+$ouds-line-tabs-color-content-unselected-focus: $ouds-color-action-focus !default;
+$ouds-line-tabs-color-content-unselected-hover: $ouds-color-action-hover !default;
+$ouds-line-tabs-color-content-unselected-pressed: $ouds-color-action-pressed !default;
+$ouds-line-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default;
+$ouds-line-tabs-size-height-current-indicator: $ouds-dimension-10xsmall !default;
+$ouds-line-tabs-space-column-gap-tabs-container-justified: $ouds-dimension-12xsmall !default;
+$ouds-line-tabs-space-column-gap-tabs-container-left-aligned-desktop: $ouds-space-scaled-large-desktop !default;
+$ouds-line-tabs-space-column-gap-tabs-container-left-aligned-mobile: $ouds-space-scaled-large-mobile !default;
+$ouds-line-tabs-space-column-gap-tabs-container-left-aligned-tablet: $ouds-space-scaled-large-tablet !default;
+$ouds-line-tabs-space-padding-block-tab: $ouds-space-padding-block-medium !default;
+$ouds-line-tabs-space-padding-block-top-sticky-container: $ouds-space-padding-block-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-desktop: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-icon-start-desktop: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-icon-start-mobile: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-icon-start-tablet: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-desktop: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-mobile: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-tablet: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-mobile: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-tablet: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-vertical-desktop: $ouds-space-padding-inline-medium !default;
+$ouds-line-tabs-space-padding-inline-tab-vertical-mobile: $ouds-space-padding-inline-medium !default;
+$ouds-line-tabs-space-padding-inline-tab-vertical-tablet: $ouds-space-padding-inline-medium !default;
+$ouds-line-tabs-space-row-gap-current-indicator: $ouds-space-row-gap-none !default;
+// scss-docs-end ouds-component-line-tabs
 
 // Link
 
@@ -393,7 +520,7 @@ $ouds-list-item-border-radius-media: $ouds-border-radius-default !default;
 $ouds-list-item-border-radius-rounded: $ouds-border-radius-medium !default;
 $ouds-list-item-border-width-current-page: $ouds-border-width-medium !default;
 $ouds-list-item-border-width-default: $ouds-border-width-default !default;
-$ouds-list-item-color-bg-badge-safety-area: $ouds-color-bg-primary !default;
+$ouds-list-item-color-badge-safety-area: var(--#{$prefix}list-item-color-badge-safety-area) !default;
 $ouds-list-item-color-bg-current-disabled: $ouds-color-action-support-disabled !default;
 $ouds-list-item-color-bg-current-enabled: var(--#{$prefix}list-item-color-bg-current-enabled) !default;
 $ouds-list-item-color-bg-current-focus: $ouds-color-action-support-focus !default;
@@ -445,14 +572,11 @@ $ouds-list-item-space-padding-inline: $ouds-space-padding-inline-large !default;
 $ouds-list-item-space-row-gap: $ouds-space-row-gap-none !default;
 // scss-docs-end ouds-component-list
 
-// Modal
+// Modal-dialog
 
-// scss-docs-start ouds-component-modal
+// scss-docs-start ouds-component-modal-dialog
 $ouds-modal-dialog-border-radius-default: $ouds-border-radius-default !default;
 $ouds-modal-dialog-border-radius-rounded: $ouds-border-radius-large !default;
-$ouds-modal-dialog-space-column-gap-previous-title-desktop: $ouds-space-column-gap-2xlarge !default; // deprecated
-$ouds-modal-dialog-space-column-gap-previous-title-mobile: $ouds-space-column-gap-large !default; // deprecated
-$ouds-modal-dialog-space-column-gap-previous-title-tablet: $ouds-space-column-gap-xlarge !default; // deprecated
 $ouds-modal-dialog-space-inset-close-button-default-desktop: $ouds-space-inset-xlarge !default;
 $ouds-modal-dialog-space-inset-close-button-default-tablet: $ouds-space-inset-large !default;
 $ouds-modal-dialog-space-inset-close-button-mobile: $ouds-space-inset-medium !default;
@@ -496,19 +620,19 @@ $ouds-modal-dialog-space-padding-inline-default-tablet: $ouds-space-padding-inli
 $ouds-modal-dialog-space-padding-inline-mobile: $ouds-space-padding-inline-2xlarge !default;
 $ouds-modal-dialog-space-padding-inline-small-desktop: $ouds-space-padding-inline-4xlarge !default;
 $ouds-modal-dialog-space-padding-inline-small-tablet: $ouds-space-padding-inline-3xlarge !default;
-// scss-docs-end ouds-component-modal
+// scss-docs-end ouds-component-modal-dialog
 
-// Pin
+// Pin-code-input
 
-// scss-docs-start ouds-component-pin
-$ouds-pin-code-input-size-max-width: $ouds-dimension-3xlarge !default;
-$ouds-pin-code-input-size-min-width: $ouds-dimension-large !default;
+// scss-docs-start ouds-component-pin-code-input
+$ouds-pin-code-input-size-max-width-digit-input: $ouds-dimension-3xlarge !default;
+$ouds-pin-code-input-size-min-width-digit-input: $ouds-dimension-large !default;
 $ouds-pin-code-input-space-column-gap-digit-input: $ouds-space-column-gap-medium !default;
-// scss-docs-end ouds-component-pin
+// scss-docs-end ouds-component-pin-code-input
 
-// Progress
+// Progress-indicator
 
-// scss-docs-start ouds-component-progress
+// scss-docs-start ouds-component-progress-indicator
 $ouds-progress-indicator-border-radius-default: $ouds-border-radius-none !default;
 $ouds-progress-indicator-border-radius-rounded: $ouds-border-radius-pill !default;
 $ouds-progress-indicator-color-content-track: var(--#{$prefix}progress-indicator-color-content-track) !default;
@@ -517,21 +641,21 @@ $ouds-progress-indicator-mono-color-content-track: var(--#{$prefix}progress-indi
 $ouds-progress-indicator-size-linear-indicator-height: $ouds-dimension-10xsmall !default;
 $ouds-progress-indicator-space-column-gap: $ouds-space-column-gap-small !default;
 $ouds-progress-indicator-space-padding-block: $ouds-space-padding-block-xsmall !default;
-// scss-docs-end ouds-component-progress
+// scss-docs-end ouds-component-progress-indicator
 
-// Quantity
+// Quantity-input
 
-// scss-docs-start ouds-component-quantity
+// scss-docs-start ouds-component-quantity-input
 $ouds-quantity-input-size-max-width: $core-ouds-dimension-3000 !default;
 $ouds-quantity-input-size-min-width: $core-ouds-dimension-2225 !default;
 $ouds-quantity-input-space-column-gap-default: $ouds-space-column-gap-xsmall !default;
 $ouds-quantity-input-space-column-gap-leading-icon: $ouds-space-column-gap-medium !default;
 $ouds-quantity-input-space-column-gap-quantity-selector: $core-ouds-dimension-out-of-system-25 !default;
-// scss-docs-end ouds-component-quantity
+// scss-docs-end ouds-component-quantity-input
 
-// Radio
+// Radio-button
 
-// scss-docs-start ouds-component-radio
+// scss-docs-start ouds-component-radio-button
 $ouds-radio-button-border-radius: $ouds-border-radius-pill !default;
 $ouds-radio-button-border-width-selected-focus: $ouds-border-width-medium !default;
 $ouds-radio-button-border-width-selected-hover: $ouds-border-width-medium !default;
@@ -544,13 +668,13 @@ $ouds-radio-button-border-width-unselected: $ouds-border-width-thin !default;
 $ouds-radio-button-size-max-height: $ouds-size-min-interactive-area-default !default;
 $ouds-radio-button-size-min-height: $ouds-size-min-interactive-area-default !default;
 $ouds-radio-button-size-min-width: $ouds-size-min-interactive-area-default !default;
-// scss-docs-end ouds-component-radio
+// scss-docs-end ouds-component-radio-button
 
-// Select
+// Select-input
 
-// scss-docs-start ouds-component-select
+// scss-docs-start ouds-component-select-input
 $ouds-select-input-size-min-width: $ouds-dimension-8xlarge !default;
-// scss-docs-end ouds-component-select
+// scss-docs-end ouds-component-select-input
 
 // Skeleton
 
@@ -589,6 +713,21 @@ $ouds-switch-space-padding-inline-selected: $ouds-space-padding-inline-3xsmall !
 $ouds-switch-space-padding-inline-unselected: $ouds-space-padding-inline-xsmall !default;
 // scss-docs-end ouds-component-switch
 
+// Tabs
+
+// scss-docs-start ouds-component-tabs
+$ouds-tabs-border-radius-media-rounded: $ouds-border-radius-small !default;
+$ouds-tabs-border-radius-media: $ouds-border-radius-none !default;
+$ouds-tabs-space-column-gap-icon-chevron: $ouds-space-column-gap-3xsmall !default;
+$ouds-tabs-space-column-gap-icon: $ouds-space-column-gap-small !default;
+$ouds-tabs-space-column-gap-label-container-desktop: $ouds-space-column-gap-xsmall !default;
+$ouds-tabs-space-column-gap-label-container-mobile: $ouds-space-column-gap-2xsmall !default;
+$ouds-tabs-space-column-gap-label-container-tablet: $ouds-space-column-gap-2xsmall !default;
+$ouds-tabs-space-padding-inline-start-indicators: $ouds-space-padding-inline-3xsmall !default;
+$ouds-tabs-space-row-gap-icon: $ouds-space-row-gap-3xsmall !default;
+$ouds-tabs-space-row-gap-label-description: $ouds-space-row-gap-none !default;
+// scss-docs-end ouds-component-tabs
+
 // Tag
 
 // scss-docs-start ouds-component-tag
@@ -616,9 +755,9 @@ $ouds-tag-space-padding-inline-default: $ouds-space-padding-inline-medium !defau
 $ouds-tag-space-padding-inline-small: $ouds-space-padding-inline-small !default;
 // scss-docs-end ouds-component-tag
 
-// Text
+// Text-area
 
-// scss-docs-start ouds-component-text
+// scss-docs-start ouds-component-text-area
 $ouds-text-area-size-max-height-assets-container: $core-ouds-dimension-1100 !default;
 $ouds-text-area-size-max-height-input: $core-ouds-dimension-2500 !default;
 $ouds-text-area-size-max-width: $core-ouds-dimension-6000 !default;
@@ -627,6 +766,11 @@ $ouds-text-area-space-padding-block-empty-trailing-container: $ouds-space-paddin
 $ouds-text-area-space-padding-block-top-empty: $ouds-space-padding-block-medium !default;
 $ouds-text-area-space-padding-block-trailing-container: $ouds-space-padding-block-xsmall !default;
 $ouds-text-area-space-padding-block: $ouds-space-padding-block-small !default;
+// scss-docs-end ouds-component-text-area
+
+// Text-input
+
+// scss-docs-start ouds-component-text-input
 $ouds-text-input-border-radius-default: $ouds-border-radius-default !default;
 $ouds-text-input-border-radius-rounded: $ouds-border-radius-medium !default;
 $ouds-text-input-border-width-default: $ouds-border-width-default !default;
@@ -648,13 +792,13 @@ $ouds-text-input-space-column-gap-label-asterisk: $ouds-space-column-gap-2xsmall
 $ouds-text-input-space-column-gap-label-small-asterisk: $core-ouds-dimension-out-of-system-75 !default;
 $ouds-text-input-space-column-gap-trailing-error-action: $ouds-space-column-gap-xsmall !default;
 $ouds-text-input-space-padding-block-default: $ouds-space-padding-block-2xsmall !default;
-$ouds-text-input-space-padding-block-top-helper-text: $ouds-space-padding-block-xsmall !default;
+$ouds-text-input-space-padding-block-helper-text: $ouds-space-padding-block-xsmall !default;
 $ouds-text-input-space-padding-inline-country-selector-end: $ouds-space-padding-inline-xsmall !default;
 $ouds-text-input-space-padding-inline-country-selector-start: $ouds-space-padding-inline-small !default;
 $ouds-text-input-space-padding-inline-default: $ouds-space-padding-inline-large !default;
-$ouds-text-input-space-padding-inline-trailing-action: $ouds-space-padding-inline-2xsmall !default;
+$ouds-text-input-space-padding-inline-leading-trailing-action: $ouds-space-padding-inline-2xsmall !default;
 $ouds-text-input-space-row-gap-label-input: $ouds-space-row-gap-none !default;
-// scss-docs-end ouds-component-text
+// scss-docs-end ouds-component-text-input
 
 // Toast
 
@@ -670,7 +814,17 @@ $ouds-toast-size-asset-small: $ouds-size-icon-with-label-large-size-medium !defa
 
 // scss-docs-start ouds-component-typography
 $ouds-typography-color-content-marker: $ouds-color-content-brand-primary !default;
+// scss-docs-end ouds-component-typography
+
+// Typography-heading
+
+// scss-docs-start ouds-component-typography-heading
 $ouds-typography-heading-large-marker: true !default;
+// scss-docs-end ouds-component-typography-heading
+
+// Typography
+
+// scss-docs-start ouds-component-typography
 $ouds-typography-space-padding-block-bottom-heading-large-marker: $ouds-space-padding-block-4xsmall !default; // deprecated
 $ouds-typography-space-padding-block-top-heading-large-marker: $ouds-space-padding-block-3xsmall !default; // deprecated
 // scss-docs-end ouds-component-typography

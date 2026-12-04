@@ -1,7 +1,7 @@
 // Semantic custom properties applications
-// OUDS Core tokens version 1.11.0
+// OUDS Core tokens version 1.12.0
 // Orange Compact Core tokens version 1.2.0
-// Orange Compact System tokens version 2.7.0
+// Orange Compact System tokens version 2.8.0
 
 // scss-docs-start ouds-all-semantic-css-color
 // scss-docs-start ouds-semantic-css-color
@@ -80,22 +80,17 @@
   --#{$prefix}color-content-on-status-warning-muted: #{$ouds-color-content-on-status-warning-muted-light};
   --#{$prefix}color-content-status-accent: #{$ouds-color-content-status-accent-light};
   --#{$prefix}color-content-status-info: #{$ouds-color-content-status-info-light};
-  --#{$prefix}color-content-status-inverse-info: #{$ouds-color-content-status-inverse-info-light};
-  --#{$prefix}color-content-status-inverse-negative: #{$ouds-color-content-status-inverse-negative-light};
-  --#{$prefix}color-content-status-inverse-positive: #{$ouds-color-content-status-inverse-positive-light};
-  --#{$prefix}color-content-status-inverse-warning: #{$ouds-color-content-status-inverse-warning-light};
   --#{$prefix}color-content-status-negative: #{$ouds-color-content-status-negative-light};
   --#{$prefix}color-content-status-positive: #{$ouds-color-content-status-positive-light};
   --#{$prefix}color-content-status-warning: #{$ouds-color-content-status-warning-light};
   --#{$prefix}color-opacity-lower: #{$ouds-color-opacity-lower-light};
   --#{$prefix}color-opacity-lowest: #{$ouds-color-opacity-lowest-light};
-  --#{$prefix}color-opacity-transparent-inverse: #{$ouds-color-opacity-transparent-inverse-light};
   --#{$prefix}color-opacity-transparent: #{$ouds-color-opacity-transparent-light};
   --#{$prefix}color-overlay-backdrop: #{$ouds-color-overlay-backdrop-light};
   --#{$prefix}color-overlay-drag: #{$ouds-color-overlay-drag-light};
   --#{$prefix}color-overlay-dropdown: #{$ouds-color-overlay-dropdown-light};
-  --#{$prefix}color-overlay-floating: #{$ouds-color-overlay-floating-light};
   --#{$prefix}color-overlay-modal-sheet: #{$ouds-color-overlay-modal-sheet-light};
+  --#{$prefix}color-overlay-sticky: #{$ouds-color-overlay-sticky-light};
   --#{$prefix}color-overlay-tooltip: #{$ouds-color-overlay-tooltip-light};
   --#{$prefix}color-surface-brand-primary: #{$ouds-color-surface-brand-primary-light};
   --#{$prefix}color-surface-inverse-high: #{$ouds-color-surface-inverse-high-light};
@@ -193,22 +188,17 @@
   --#{$prefix}color-content-on-status-warning-muted: #{$ouds-color-content-on-status-warning-muted-dark};
   --#{$prefix}color-content-status-accent: #{$ouds-color-content-status-accent-dark};
   --#{$prefix}color-content-status-info: #{$ouds-color-content-status-info-dark};
-  --#{$prefix}color-content-status-inverse-info: #{$ouds-color-content-status-inverse-info-dark};
-  --#{$prefix}color-content-status-inverse-negative: #{$ouds-color-content-status-inverse-negative-dark};
-  --#{$prefix}color-content-status-inverse-positive: #{$ouds-color-content-status-inverse-positive-dark};
-  --#{$prefix}color-content-status-inverse-warning: #{$ouds-color-content-status-inverse-warning-dark};
   --#{$prefix}color-content-status-negative: #{$ouds-color-content-status-negative-dark};
   --#{$prefix}color-content-status-positive: #{$ouds-color-content-status-positive-dark};
   --#{$prefix}color-content-status-warning: #{$ouds-color-content-status-warning-dark};
   --#{$prefix}color-opacity-lower: #{$ouds-color-opacity-lower-dark};
   --#{$prefix}color-opacity-lowest: #{$ouds-color-opacity-lowest-dark};
   --#{$prefix}color-opacity-transparent: #{$ouds-color-opacity-transparent-dark};
-  --#{$prefix}color-opacity-transparent-inverse: #{$ouds-color-opacity-transparent-inverse-dark};
   --#{$prefix}color-overlay-backdrop: #{$ouds-color-overlay-backdrop-dark};
   --#{$prefix}color-overlay-drag: #{$ouds-color-overlay-drag-dark};
   --#{$prefix}color-overlay-dropdown: #{$ouds-color-overlay-dropdown-dark};
-  --#{$prefix}color-overlay-floating: #{$ouds-color-overlay-floating-dark};
   --#{$prefix}color-overlay-modal-sheet: #{$ouds-color-overlay-modal-sheet-dark};
+  --#{$prefix}color-overlay-sticky: #{$ouds-color-overlay-sticky-dark};
   --#{$prefix}color-overlay-tooltip: #{$ouds-color-overlay-tooltip-dark};
   --#{$prefix}color-surface-brand-primary: #{$ouds-color-surface-brand-primary-dark};
   --#{$prefix}color-surface-inverse-high: #{$ouds-color-surface-inverse-high-dark};
@@ -308,22 +298,17 @@ $ouds-color-content-on-status-warning-emphasized: var(--#{$prefix}color-content-
 $ouds-color-content-on-status-warning-muted: var(--#{$prefix}color-content-on-status-warning-muted) !default;
 $ouds-color-content-status-accent: var(--#{$prefix}color-content-status-accent) !default;
 $ouds-color-content-status-info: var(--#{$prefix}color-content-status-info) !default;
-$ouds-color-content-status-inverse-info: var(--#{$prefix}color-content-status-inverse-info) !default;
-$ouds-color-content-status-inverse-negative: var(--#{$prefix}color-content-status-inverse-negative) !default;
-$ouds-color-content-status-inverse-positive: var(--#{$prefix}color-content-status-inverse-positive) !default;
-$ouds-color-content-status-inverse-warning: var(--#{$prefix}color-content-status-inverse-warning) !default;
 $ouds-color-content-status-negative: var(--#{$prefix}color-content-status-negative) !default;
 $ouds-color-content-status-positive: var(--#{$prefix}color-content-status-positive) !default;
 $ouds-color-content-status-warning: var(--#{$prefix}color-content-status-warning) !default;
 $ouds-color-opacity-lower: var(--#{$prefix}color-opacity-lower) !default;
 $ouds-color-opacity-lowest: var(--#{$prefix}color-opacity-lowest) !default;
-$ouds-color-opacity-transparent-inverse: var(--#{$prefix}color-opacity-transparent-inverse) !default;
 $ouds-color-opacity-transparent: var(--#{$prefix}color-opacity-transparent) !default;
 $ouds-color-overlay-backdrop: var(--#{$prefix}color-overlay-backdrop) !default;
 $ouds-color-overlay-drag: var(--#{$prefix}color-overlay-drag) !default;
 $ouds-color-overlay-dropdown: var(--#{$prefix}color-overlay-dropdown) !default;
-$ouds-color-overlay-floating: var(--#{$prefix}color-overlay-floating) !default;
 $ouds-color-overlay-modal-sheet: var(--#{$prefix}color-overlay-modal-sheet) !default;
+$ouds-color-overlay-sticky: var(--#{$prefix}color-overlay-sticky) !default;
 $ouds-color-overlay-tooltip: var(--#{$prefix}color-overlay-tooltip) !default;
 $ouds-color-surface-brand-primary: var(--#{$prefix}color-surface-brand-primary) !default;
 $ouds-color-surface-inverse-high: var(--#{$prefix}color-surface-inverse-high) !default;
