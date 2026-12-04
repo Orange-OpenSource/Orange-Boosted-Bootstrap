@@ -26,39 +26,45 @@ An empty placeholder `<option>` with an empty value is required on each `<select
 
 <Callout type="info" name="info-floating-label-browserslist" action="Please refer to the Browsers documentation for more details." actionHref={getVersionedDocsPath('/getting-started/browsers-devices')} />
 
-<Example buttonLabel="default select" code={`<div class="select-input">
-    <div class="select-input-container">
-      <label for="exampleSelect">Default select example</label>
-      <select class="select-input-field" id="exampleSelect">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>`} />
+```html buttonLabel="default select"
+<div class="select-input">
+  <div class="select-input-container">
+    <label for="exampleSelect">Default select example</label>
+    <select class="select-input-field" id="exampleSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+```
 
 When there’s a value already defined, `<label>`s will automatically adjust to their floated position.
 
-<Example buttonLabel="selected select" code={`<div class="select-input">
-    <div class="select-input-container">
-      <label for="exampleSelectChecked">Selected select example</label>
-      <select class="select-input-field" id="exampleSelectChecked">
-        <option value="" disabled></option>
-        <option value="1">One</option>
-        <option value="2" selected>Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>`} />
+```html buttonLabel="selected select"
+<div class="select-input">
+  <div class="select-input-container">
+    <label for="exampleSelectChecked">Selected select example</label>
+    <select class="select-input-field" id="exampleSelectChecked">
+      <option value="" disabled></option>
+      <option value="1">One</option>
+      <option value="2" selected>Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+```
 
 <BootstrapCompatibility>
-<Example buttonLabel="Bootstrap compatibility: selected select input" code={`<select class="form-select" aria-label="Default select example">
-    <option selected>Open this select menu</option>
-    <option value="1">One</option>
-    <option value="2">Two</option>
-    <option value="3">Three</option>
-  </select>`} />
+```html buttonLabel="Bootstrap compatibility: selected select input"
+<select class="form-select" aria-label="Default select example">
+  <option selected>Open this select menu</option>
+  <option value="1">One</option>
+  <option value="2">Two</option>
+  <option value="3">Three</option>
+</select>
+```
 </BootstrapCompatibility>
 
 ### Accessibility
@@ -73,17 +79,19 @@ Add `.select-input-container-outlined` for a minimalist input with a transparent
 * When selects need to feel lightweight and unobtrusive
 * In a selection/filtering feature in a product catalog
 
-<Example buttonLabel="outlined select" code={`<div class="select-input">
-    <div class="select-input-container select-input-container-outlined">
-      <label for="exampleOutlinedSelect">Outlined select example</label>
-      <select class="select-input-field" id="exampleOutlinedSelect">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>`} />
+```html buttonLabel="outlined select"
+<div class="select-input">
+  <div class="select-input-container select-input-container-outlined">
+    <label for="exampleOutlinedSelect">Outlined select example</label>
+    <select class="select-input-field" id="exampleOutlinedSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+```
 
 <ThemeSpecific theme={['orange', 'orange-compact']}>
 ### Rounded
@@ -94,75 +102,13 @@ Rounded corners inputs is a project-wide option therefore all your inputs should
   We use a `<div>` as a parent container because we cannot use `<body>` in an example
 </Callout>
 
-<Example buttonLabel="rounded select inputs" code={`<div class="use-rounded-corner-inputs">
+```html buttonLabel="rounded select inputs"
+<div class="use-rounded-corner-inputs">
 
-    <div class="select-input mb-medium">
-      <div class="select-input-container">
-        <label for="exampleRoundedSelect">Rounded select example</label>
-        <select class="select-input-field" id="exampleRoundedSelect">
-          <option value="" disabled selected></option>
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="select-input">
-      <div class="select-input-container select-input-container-outlined">
-        <label for="exampleRoundedOutlinedSelect">Rounded outlined select example</label>
-        <select class="select-input-field" id="exampleRoundedOutlinedSelect">
-          <option value="" disabled selected></option>
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
-        </select>
-      </div>
-    </div>
-
-  </div>`} />
-</ThemeSpecific>
-
-### Leading icon
-
-Add an icon to help indicate the purpose of the input by placing an `<svg>`, `<img>` or `<span>` element with a `.icon` class inside the `.select-input-container`. The icon is automatically positioned at the left side of the select field.
-
-<Callout type="info" name="info-icons-svg-sprite" />
-
-<Example buttonLabel="select inputs with leading icon" code={`
   <div class="select-input mb-medium">
     <div class="select-input-container">
-      <svg class="icon" aria-hidden="true">
-        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-      </svg>
-      <label for="exampleLeadingSelect">Select example with leading icon</label>
-      <select class="select-input-field" id="exampleLeadingSelect">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="select-input mb-medium">
-    <div class="select-input-container select-input-container-outlined">
-      <span class="icon si-settings decorative-xsmall-icon" aria-hidden="true"></span>
-      <label for="exampleLeadingOutlinedSelect">Outlined select example with leading icon</label>
-      <select class="select-input-field" id="exampleLeadingOutlinedSelect">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="select-input mb-medium">
-    <div class="select-input-container select-input-container-outlined">
-      <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
-      <label for="imgExampleLeadingOutlinedSelect">Outlined select example with leading icon</label>
-      <select class="select-input-field" id="imgExampleLeadingOutlinedSelect">
+      <label for="exampleRoundedSelect">Rounded select example</label>
+      <select class="select-input-field" id="exampleRoundedSelect">
         <option value="" disabled selected></option>
         <option value="1">One</option>
         <option value="2">Two</option>
@@ -173,16 +119,81 @@ Add an icon to help indicate the purpose of the input by placing an `<svg>`, `<i
 
   <div class="select-input">
     <div class="select-input-container select-input-container-outlined">
-      <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
-      <label for="rectImgExampleLeadingOutlinedSelect">Outlined select example with leading icon</label>
-      <select class="select-input-field" id="rectImgExampleLeadingOutlinedSelect">
+      <label for="exampleRoundedOutlinedSelect">Rounded outlined select example</label>
+      <select class="select-input-field" id="exampleRoundedOutlinedSelect">
         <option value="" disabled selected></option>
         <option value="1">One</option>
         <option value="2">Two</option>
         <option value="3">Three</option>
       </select>
     </div>
-  </div>`} />
+  </div>
+
+</div>
+```
+</ThemeSpecific>
+
+### Leading icon
+
+Add an icon to help indicate the purpose of the input by placing an `<svg>`, `<img>` or `<span>` element with a `.icon` class inside the `.select-input-container`. The icon is automatically positioned at the left side of the select field.
+
+<Callout type="info" name="info-icons-svg-sprite" />
+
+```html buttonLabel="select inputs with leading icon"
+<div class="select-input mb-medium">
+  <div class="select-input-container">
+    <svg class="icon" aria-hidden="true">
+      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+    </svg>
+    <label for="exampleLeadingSelect">Select example with leading icon</label>
+    <select class="select-input-field" id="exampleLeadingSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+
+<div class="select-input mb-medium">
+  <div class="select-input-container select-input-container-outlined">
+    <span class="icon si-settings decorative-xsmall-icon" aria-hidden="true"></span>
+    <label for="exampleLeadingOutlinedSelect">Outlined select example with leading icon</label>
+    <select class="select-input-field" id="exampleLeadingOutlinedSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+
+<div class="select-input mb-medium">
+  <div class="select-input-container select-input-container-outlined">
+    <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
+    <label for="imgExampleLeadingOutlinedSelect">Outlined select example with leading icon</label>
+    <select class="select-input-field" id="imgExampleLeadingOutlinedSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+
+<div class="select-input">
+  <div class="select-input-container select-input-container-outlined">
+    <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
+    <label for="rectImgExampleLeadingOutlinedSelect">Outlined select example with leading icon</label>
+    <select class="select-input-field" id="rectImgExampleLeadingOutlinedSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+```
 
 ### Helper text
 
@@ -192,20 +203,22 @@ To display a helper text below inputs, add a `.helper-text` as a sibling of a `.
   Helper text should be explicitly associated with the select input it relates to using the `aria-describedby` attribute. This will ensure that assistive technologies—such as screen readers—will announce this helper text when the user focuses or enters the input.
 </Callout>
 
-<Example buttonLabel="select input with helper text" code={`<div class="select-input">
-    <div class="select-input-container">
-      <label for="exampleSelectWithHelper">Select example with helper text</label>
-      <select class="select-input-field" id="exampleSelectWithHelper" aria-describedby="selectTextHelper">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-    <p id="selectTextHelper" class="helper-text">
-      Helper text.
-    </p>
-  </div>`} />
+```html buttonLabel="select input with helper text"
+<div class="select-input">
+  <div class="select-input-container">
+    <label for="exampleSelectWithHelper">Select example with helper text</label>
+    <select class="select-input-field" id="exampleSelectWithHelper" aria-describedby="selectTextHelper">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+  <p id="selectTextHelper" class="helper-text">
+    Helper text.
+  </p>
+</div>
+```
 
 ### Helper link
 
@@ -218,38 +231,40 @@ To display a helper link below selects, use a standard small link [with `.link` 
 
 Since the helper link is the direct next element after the select input, it is not necessary to use the `aria-describedby` attribute on the select input for the helper link.
 
-<Example buttonLabel="select inputs with helper link" code={`<div class="select-input mb-medium">
-    <div class="select-input-container">
-      <label id="labelSelectWithHelperAndLink" for="exampleSelectWithHelperAndLink">Select example with helper and link texts</label>
-      <select class="select-input-field" id="exampleSelectWithHelperAndLink" aria-describedby="selectTextHelpBlock">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-    <p id="selectTextHelpBlock" class="helper-text">
-      Choose a number.
-    </p>
-    <a href="#" id="selectTextLinkBlock" aria-labelledby="selectTextLinkBlock labelSelectWithHelperAndLink" class="link link-small">
-      More information <span class="visually-hidden">about the</span>
-    </a>
+```html buttonLabel="select inputs with helper link"
+<div class="select-input mb-medium">
+  <div class="select-input-container">
+    <label id="labelSelectWithHelperAndLink" for="exampleSelectWithHelperAndLink">Select example with helper and link texts</label>
+    <select class="select-input-field" id="exampleSelectWithHelperAndLink" aria-describedby="selectTextHelpBlock">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
   </div>
+  <p id="selectTextHelpBlock" class="helper-text">
+    Choose a number.
+  </p>
+  <a href="#" id="selectTextLinkBlock" aria-labelledby="selectTextLinkBlock labelSelectWithHelperAndLink" class="link link-small">
+    More information <span class="visually-hidden">about the</span>
+  </a>
+</div>
 
-  <div class="select-input">
-    <div class="select-input-container">
-      <label id="labelSelectWithLink" for="exampleSelectWithLink">Select example with link text</label>
-      <select class="select-input-field" id="exampleSelectWithLink">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-    <a href="#" id="selectTextLink" aria-labelledby="selectTextLink labelSelectWithLink" class="link link-small">
-      More information <span class="visually-hidden">about the</span>
-    </a>
-  </div>`} />
+<div class="select-input">
+  <div class="select-input-container">
+    <label id="labelSelectWithLink" for="exampleSelectWithLink">Select example with link text</label>
+    <select class="select-input-field" id="exampleSelectWithLink">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+  <a href="#" id="selectTextLink" aria-labelledby="selectTextLink labelSelectWithLink" class="link link-small">
+    More information <span class="visually-hidden">about the</span>
+  </a>
+</div>
+```
 
 ## States
 
@@ -259,58 +274,62 @@ Apart if specified, these states should be exclusive among each others.
 
 Add the `disabled` boolean attribute on a select to give it a grayed out appearance, remove pointer events, and prevent focusing.
 
-<Example buttonLabel="disabled select inputs" code={`<div class="select-input mb-medium">
-    <div class="select-input-container">
-      <label for="exampleDisabledSelect">Disabled select example</label>
-      <select disabled class="select-input-field" id="exampleDisabledSelect">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
+```html buttonLabel="disabled select inputs"
+<div class="select-input mb-medium">
+  <div class="select-input-container">
+    <label for="exampleDisabledSelect">Disabled select example</label>
+    <select disabled class="select-input-field" id="exampleDisabledSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
   </div>
+</div>
 
-  <div class="select-input">
-    <div class="select-input-container select-input-container-outlined">
-      <label for="exampleOutlinedDisabledSelect">Disabled outlined select example</label>
-      <select disabled class="select-input-field" id="exampleOutlinedDisabledSelect">
-        <option value="" disabled></option>
-        <option value="1">One</option>
-        <option value="2" selected>Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>`} />
+<div class="select-input">
+  <div class="select-input-container select-input-container-outlined">
+    <label for="exampleOutlinedDisabledSelect">Disabled outlined select example</label>
+    <select disabled class="select-input-field" id="exampleOutlinedDisabledSelect">
+      <option value="" disabled></option>
+      <option value="1">One</option>
+      <option value="2" selected>Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+```
 
 {/* ### Read only
 
 Add the `readonly` boolean attribute on an input to prevent modification of the input’s value. `readonly` inputs can still be focused and selected, while `disabled` inputs cannot.
 
-<Example buttonLabel="read only select input" code={`<div class="text-input mb-medium">
-    <div class="text-input-container">
-      <label for="exampleTextInputReadonlyEmpty">Firstname</label>
-      <input type="text" class="text-input-field" id="exampleTextInputReadonlyEmpty" placeholder=" " readonly>
-    </div>
+```html buttonLabel="read only select input"
+<div class="text-input mb-medium">
+  <div class="text-input-container">
+    <label for="exampleTextInputReadonlyEmpty">Firstname</label>
+    <input type="text" class="text-input-field" id="exampleTextInputReadonlyEmpty" placeholder=" " readonly>
   </div>
-  <div class="text-input mb-medium">
-    <div class="text-input-container">
-      <label for="exampleTextInputReadonly">Lastname</label>
-      <input type="text" class="text-input-field" id="exampleTextInputReadonly" placeholder=" " value="Doe" readonly>
-    </div>
+</div>
+<div class="text-input mb-medium">
+  <div class="text-input-container">
+    <label for="exampleTextInputReadonly">Lastname</label>
+    <input type="text" class="text-input-field" id="exampleTextInputReadonly" placeholder=" " value="Doe" readonly>
   </div>
-  <div class="text-input mb-medium">
-    <div class="text-input-container text-input-container-outlined">
-      <label for="exampleTextInputOutlinedReadonlyEmpty">Firstname</label>
-      <input type="text" class="text-input-field" id="exampleTextInputOutlinedReadonlyEmpty" placeholder=" " readonly>
-    </div>
+</div>
+<div class="text-input mb-medium">
+  <div class="text-input-container text-input-container-outlined">
+    <label for="exampleTextInputOutlinedReadonlyEmpty">Firstname</label>
+    <input type="text" class="text-input-field" id="exampleTextInputOutlinedReadonlyEmpty" placeholder=" " readonly>
   </div>
-  <div class="text-input">
-    <div class="text-input-container text-input-container-outlined">
-      <label for="exampleTextInputOutlinedReadonly">Lastname</label>
-      <input type="text" class="text-input-field" id="exampleTextInputOutlinedReadonly" placeholder=" " value="Doe" readonly>
-    </div>
-  </div>`} /> */}
+</div>
+<div class="text-input">
+  <div class="text-input-container text-input-container-outlined">
+    <label for="exampleTextInputOutlinedReadonly">Lastname</label>
+    <input type="text" class="text-input-field" id="exampleTextInputOutlinedReadonly" placeholder=" " value="Doe" readonly>
+  </div>
+</div>
+``` */}
 
 ### Invalid
 
@@ -324,65 +343,67 @@ To manually mark a select as invalid, add `aria-invalid="true"` to a `.select-in
   For accessibility purposes, the invalid state should be associated with a `.error-text` as a sibling of a `.select-input-container` and related to it with an `aria-describedby` attribute when displayed. Note that the `.error-text` will replace the helper text, so it should be descriptive enough to convey the error note that the `.error-text` will replace the helper text, so it should be descriptive enough to convey the error and you must dynamically replace the `aria-describedby` attribute when the select input becomes invalid.
 </Callout>
 
-<Example buttonLabel="invalid select inputs" code={`<div class="select-input mb-medium">
-    <div class="select-input-container">
-      <label id="labelErrorSelect" for="exampleErrorSelect">Select example with error</label>
-      <select class="select-input-field" aria-invalid="true" id="exampleErrorSelect" aria-describedby="numberFeedback">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-    <p id="numberHelpText" class="helper-text">
-      Choose a number.
-    </p>
-    <p id="numberFeedback" class="error-text">
-      A number is required.
-    </p>
-    <a href="#" id="numberLink" aria-labelledby="numberLink labelErrorSelect" class="link link-small">
-      More information <span class="visually-hidden">about the</span>
-    </a>
+```html buttonLabel="invalid select inputs"
+<div class="select-input mb-medium">
+  <div class="select-input-container">
+    <label id="labelErrorSelect" for="exampleErrorSelect">Select example with error</label>
+    <select class="select-input-field" aria-invalid="true" id="exampleErrorSelect" aria-describedby="numberFeedback">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
   </div>
+  <p id="numberHelpText" class="helper-text">
+    Choose a number.
+  </p>
+  <p id="numberFeedback" class="error-text">
+    A number is required.
+  </p>
+  <a href="#" id="numberLink" aria-labelledby="numberLink labelErrorSelect" class="link link-small">
+    More information <span class="visually-hidden">about the</span>
+  </a>
+</div>
 
-  <div class="select-input mb-medium">
-    <div class="select-input-container select-input-container-outlined">
-      <label id="labelErrorSelect2" for="exampleErrorSelect2">Outlined select example with error</label>
-      <select class="select-input-field" aria-invalid="true" id="exampleErrorSelect2" aria-describedby="numberFeedback2">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-    <p id="numberHelpText2" class="helper-text">
-      Choose a number.
-    </p>
-    <p id="numberFeedback2" class="error-text">
-      A number is required.
-    </p>
+<div class="select-input mb-medium">
+  <div class="select-input-container select-input-container-outlined">
+    <label id="labelErrorSelect2" for="exampleErrorSelect2">Outlined select example with error</label>
+    <select class="select-input-field" aria-invalid="true" id="exampleErrorSelect2" aria-describedby="numberFeedback2">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
   </div>
+  <p id="numberHelpText2" class="helper-text">
+    Choose a number.
+  </p>
+  <p id="numberFeedback2" class="error-text">
+    A number is required.
+  </p>
+</div>
 
-  <div class="select-input mb-medium">
-    <div class="select-input-container">
-      <svg class="icon" aria-hidden="true">
-        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-      </svg>
-      <label id="labelErrorSelect3" for="exampleErrorSelect3">Select example with error and icon</label>
-      <select class="select-input-field" aria-invalid="true" id="exampleErrorSelect3" aria-describedby="numberFeedback3">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-    <p id="numberHelpText3" class="helper-text">
-      Choose a number.
-    </p>
-    <p id="numberFeedback3" class="error-text">
-      A number is required.
-    </p>
-  </div>`} />
+<div class="select-input mb-medium">
+  <div class="select-input-container">
+    <svg class="icon" aria-hidden="true">
+      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+    </svg>
+    <label id="labelErrorSelect3" for="exampleErrorSelect3">Select example with error and icon</label>
+    <select class="select-input-field" aria-invalid="true" id="exampleErrorSelect3" aria-describedby="numberFeedback3">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+  <p id="numberHelpText3" class="helper-text">
+    Choose a number.
+  </p>
+  <p id="numberFeedback3" class="error-text">
+    A number is required.
+  </p>
+</div>
+```
 
 ### Loading
 
@@ -410,77 +431,81 @@ You can see it live and find a JavaScript example on our [loading buttons live e
 
 In case of an invalid select, you may remove the invalid state before the loading state.
 
-<Example buttonLabel="loading select inputs" code={`<div class="select-input mb-medium">
-    <div class="select-input-container">
-      <svg class="icon" aria-hidden="true">
-        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-      </svg>
-      <label for="exampleDisabledLoadingSelect">Disabled loading select example</label>
-      <select disabled class="select-input-field loading-indeterminate" id="exampleDisabledLoadingSelect" aria-describedby="loading-msg-0">
-        <option value="" disabled></option>
-        <option value="1" selected>One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-      <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-        <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-      </svg>
-      <span role="status" id="loading-msg-0" class="visually-hidden d-none">Loading message</span>
-    </div>
+```html buttonLabel="loading select inputs"
+<div class="select-input mb-medium">
+  <div class="select-input-container">
+    <svg class="icon" aria-hidden="true">
+      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+    </svg>
+    <label for="exampleDisabledLoadingSelect">Disabled loading select example</label>
+    <select disabled class="select-input-field loading-indeterminate" id="exampleDisabledLoadingSelect" aria-describedby="loading-msg-0">
+      <option value="" disabled></option>
+      <option value="1" selected>One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+    </svg>
+    <span role="status" id="loading-msg-0" class="visually-hidden d-none">Loading message</span>
   </div>
+</div>
 
-  <div class="select-input mb-medium">
-    <div class="select-input-container" style="--bs-loading-time: 5s;">
-      <label for="exampleLoadingSelect">Determinate loading select example</label>
-      <select class="select-input-field loading-determinate" id="exampleLoadingSelect" aria-describedby="loading-msg-1">
-        <option value="" disabled></option>
-        <option value="1">One</option>
-        <option value="2" selected>Two</option>
-        <option value="3">Three</option>
-      </select>
-      <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-        <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-      </svg>
-      <span role="status" id="loading-msg-1" class="visually-hidden d-none">Loading message</span>
-    </div>
+<div class="select-input mb-medium">
+  <div class="select-input-container" style="--bs-loading-time: 5s;">
+    <label for="exampleLoadingSelect">Determinate loading select example</label>
+    <select class="select-input-field loading-determinate" id="exampleLoadingSelect" aria-describedby="loading-msg-1">
+      <option value="" disabled></option>
+      <option value="1">One</option>
+      <option value="2" selected>Two</option>
+      <option value="3">Three</option>
+    </select>
+    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+    </svg>
+    <span role="status" id="loading-msg-1" class="visually-hidden d-none">Loading message</span>
   </div>
+</div>
 
-  <div class="select-input">
-    <div class="select-input-container">
-      <svg class="icon" aria-hidden="true">
-        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-      </svg>
-      <label for="exampleIndeterminateLoadingSelect">Indeterminate loading select example</label>
-      <select class="select-input-field loading-indeterminate" id="exampleIndeterminateLoadingSelect" aria-describedby="loading-msg-2">
-        <option value="" disabled></option>
-        <option value="1">One</option>
-        <option value="2" selected>Two</option>
-        <option value="3">Three</option>
-      </select>
-      <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-        <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-      </svg>
-      <span role="status" id="loading-msg-2" class="visually-hidden d-none">Loading message</span>
-    </div>
-  </div>`} />
+<div class="select-input">
+  <div class="select-input-container">
+    <svg class="icon" aria-hidden="true">
+      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+    </svg>
+    <label for="exampleIndeterminateLoadingSelect">Indeterminate loading select example</label>
+    <select class="select-input-field loading-indeterminate" id="exampleIndeterminateLoadingSelect" aria-describedby="loading-msg-2">
+      <option value="" disabled></option>
+      <option value="1">One</option>
+      <option value="2" selected>Two</option>
+      <option value="3">Three</option>
+    </select>
+    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+    </svg>
+    <span role="status" id="loading-msg-2" class="visually-hidden d-none">Loading message</span>
+  </div>
+</div>
+```
 
 ### Skeleton
 
 <SkeletonRedirect component="select input" />
 
-<Example buttonLabel="select input skeleton" code={`<div aria-busy="true" inert>
-    <div class="select-input">
-      <div class="select-input-container">
-        <label for="skeletonSelect">Skeleton select example</label>
-        <select class="select-input-field" id="skeletonSelect">
-          <option value="" disabled selected></option>
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
-        </select>
-      </div>
+```html buttonLabel="select input skeleton"
+<div aria-busy="true" inert>
+  <div class="select-input">
+    <div class="select-input-container">
+      <label for="skeletonSelect">Skeleton select example</label>
+      <select class="select-input-field" id="skeletonSelect">
+        <option value="" disabled selected></option>
+        <option value="1">One</option>
+        <option value="2">Two</option>
+        <option value="3">Three</option>
+      </select>
     </div>
-  </div>`} />
+  </div>
+</div>
+```
 
 {/* ## Specific attributes
 
@@ -488,35 +513,39 @@ In case of an invalid select, you may remove the invalid state before the loadin
 
 The `multiple` attribute is supported:
 
-<Example buttonLabel="select input with multiple attribute" code={`<div class="select-input">
-    <div class="select-input-container">
-      <label for="exampleMultipleSelect">Multiple select example</label>
-      <select class="select-input-field" multiple id="exampleMultipleSelect">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>`} />
+```html buttonLabel="select input with multiple attribute"
+<div class="select-input">
+  <div class="select-input-container">
+    <label for="exampleMultipleSelect">Multiple select example</label>
+    <select class="select-input-field" multiple id="exampleMultipleSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+```
 
 ### Size
 
 The `size` attribute is supported:
 
-<Example buttonLabel="select input with size attribute" code={`<div class="select-input">
-    <div class="select-input-container">
-      <label for="exampleSizeSelect">Sized select example</label>
-      <select size="3" class="select-input-field" id="exampleSizeSelect">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-        <option value="4">Four</option>
-        <option value="5">Five</option>
-      </select>
-    </div>
-  </div>`} /> */}
+```html buttonLabel="select input with size attribute"
+<div class="select-input">
+  <div class="select-input-container">
+    <label for="exampleSizeSelect">Sized select example</label>
+    <select size="3" class="select-input-field" id="exampleSizeSelect">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+      <option value="4">Four</option>
+      <option value="5">Five</option>
+    </select>
+  </div>
+</div>
+``` */}
 
 ## Layout
 
@@ -524,57 +553,63 @@ The `size` attribute is supported:
 
 By default, select inputs will span the whole width of their parent container, to limit the width of the select input on wider parent container, add a `.component-max-width` to the `.select-input` container.
 
-<Example buttonLabel="select inputs max width" code={`<div class="select-input component-max-width">
-    <div class="select-input-container">
-      <label for="exampleSelectMaxWidth">Select example max width</label>
-      <select class="select-input-field" id="exampleSelectMaxWidth" aria-describedby="selectMaxWidthHelper">
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-    <p id="selectMaxWidthHelper" class="helper-text">
-      Helper text.
-    </p>
-</div>`} />
+```html buttonLabel="select inputs max width"
+<div class="select-input component-max-width">
+  <div class="select-input-container">
+    <label for="exampleSelectMaxWidth">Select example max width</label>
+    <select class="select-input-field" id="exampleSelectMaxWidth" aria-describedby="selectMaxWidthHelper">
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+  <p id="selectMaxWidthHelper" class="helper-text">
+    Helper text.
+  </p>
+</div>
+```
 
 ## Optgroup
 
 Group options with `<optgroup>`:
 
-<Example buttonLabel="select input with optgroup" code={`<div class="select-input">
-    <div class="select-input-container">
-      <label for="exampleGroupSelect">Grouped select example</label>
-      <select class="select-input-field" id="exampleGroupSelect">
-        <option value="" disabled selected></option>
-        <optgroup label="First category">
-          <option value="1">One</option>
-          <option value="2">Two</option>
-          <option value="3">Three</option>
-        </optgroup>
-        <optgroup label="Second category">
-          <option value="4">Four</option>
-          <option value="5">Five</option>
-          <option value="6">Six</option>
-        </optgroup>
-      </select>
-    </div>
-  </div>`} />
+```html buttonLabel="select input with optgroup"
+<div class="select-input">
+  <div class="select-input-container">
+    <label for="exampleGroupSelect">Grouped select example</label>
+    <select class="select-input-field" id="exampleGroupSelect">
+      <option value="" disabled selected></option>
+      <optgroup label="First category">
+        <option value="1">One</option>
+        <option value="2">Two</option>
+        <option value="3">Three</option>
+      </optgroup>
+      <optgroup label="Second category">
+        <option value="4">Four</option>
+        <option value="5">Five</option>
+        <option value="6">Six</option>
+      </optgroup>
+    </select>
+  </div>
+</div>
+```
 
 ## Mandatory field indication
 
 <MandatoryFieldIndication componentName="select input" />
 
-<Example buttonLabel="mandatory select input indication" code={`<div class="select-input">
-    <div class="select-input-container">
-      <label for="mandatorySelect" class="is-required">Mandatory select example</label>
-      <select class="select-input-field" id="mandatorySelect" required>
-        <option value="" disabled selected></option>
-        <option value="1">One</option>
-        <option value="2">Two</option>
-        <option value="3">Three</option>
-      </select>
-    </div>
-  </div>`} />
+```html buttonLabel="mandatory select input indication"
+<div class="select-input">
+  <div class="select-input-container">
+    <label for="mandatorySelect" class="is-required">Mandatory select example</label>
+    <select class="select-input-field" id="mandatorySelect" required>
+      <option value="" disabled selected></option>
+      <option value="1">One</option>
+      <option value="2">Two</option>
+      <option value="3">Three</option>
+    </select>
+  </div>
+</div>
+```
 

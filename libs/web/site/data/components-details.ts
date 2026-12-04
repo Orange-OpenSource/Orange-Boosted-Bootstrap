@@ -307,7 +307,7 @@ export const componentsDetails: ComponentCardData[] = [
     snippet: `
       <button type="button" class="icon-interactive">
         <span class="visually-hidden">Interactive icon</span>
-        <svg aria-hidden="true">
+        <svg aria-hidden="true" class="icon">
           <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
         </svg>
       </button>`

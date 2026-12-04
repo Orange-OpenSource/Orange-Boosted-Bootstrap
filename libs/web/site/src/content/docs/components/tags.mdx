@@ -74,25 +74,29 @@ For accessibility reasons, any informative element, must either be a semantic el
 
 Tag and input tag lists must be wrapped in a semantic container (usually a `<ul>` or `<ol>`). *If possible, display a text that semantically describes the purpose of the tags*, otherwise add an `aria-label` to the container that explains the tags' function.
 
-<Example buttonLabel="tags list with a displayed title" code={`<div class="d-inline-flex align-items-center">
-    <h4 id="tagsTitle" class="h6 mb-none me-small">Mobile coverage: </h4>
-    <div role="group" aria-labelledby="tagsTitle">
+```html buttonLabel="tags list with a displayed title"
+<div class="d-inline-flex align-items-center">
+  <h4 id="tagsTitle" class="h6 mb-none me-small">Mobile coverage: </h4>
+  <div role="group" aria-labelledby="tagsTitle">
 
-      <ul class="list-unstyled d-flex column-gap-xsmall">
-        <li class="tag">Roaming</li>
-        <li class="tag">5G Ready</li>
-        <li class="tag">4G</li>
-      </ul>
+    <ul class="list-unstyled d-flex column-gap-xsmall">
+      <li class="tag">Roaming</li>
+      <li class="tag">5G Ready</li>
+      <li class="tag">4G</li>
+    </ul>
 
-    </div>
   </div>
-`} />
+</div>
 
-<Example buttonLabel="tags list with an aria-label" code={`<ul class="list-unstyled d-flex column-gap-xsmall" aria-label="Mobile coverage">
-    <li class="tag">Roaming</li>
-    <li class="tag">5G Ready</li>
-    <li class="tag">4G</li>
-  </ul>`} />
+```
+
+```html buttonLabel="tags list with an aria-label"
+<ul class="list-unstyled d-flex column-gap-xsmall" aria-label="Mobile coverage">
+  <li class="tag">Roaming</li>
+  <li class="tag">5G Ready</li>
+  <li class="tag">4G</li>
+</ul>
+```
 
 #### Information for visually impaired users
 
@@ -118,15 +122,17 @@ Tags hold status depending on the context of the information they represent. Eac
 
 Non-functional tags are used to display categories, default status, or to draw attention without carrying a specific functional meaning (unlike functional tags, see below).
 
-<Example buttonLabel="non-functional tags" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Non-functional emphasized tags (default)">
-    <li class="tag">Neutral emphasized (default)</li>
-    <li class="tag tag-accent">Accent emphasized</li>
-  </ul>
+```html buttonLabel="non-functional tags"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Non-functional emphasized tags (default)">
+  <li class="tag">Neutral emphasized (default)</li>
+  <li class="tag tag-accent">Accent emphasized</li>
+</ul>
 
-  <ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Non-functional muted tags">
-    <li class="tag tag-muted">Neutral muted</li>
-    <li class="tag tag-accent tag-muted">Accent muted</li>
-  </ul>`} />
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Non-functional muted tags">
+  <li class="tag tag-muted">Neutral muted</li>
+  <li class="tag tag-accent tag-muted">Accent muted</li>
+</ul>
+```
 
 ##### Functional
 
@@ -136,19 +142,21 @@ Functional tags communicate specific statuses or system feedback (e.g., success,
   Keep in mind that color should not be the only way to convey information. If the color has a strong meaning, reflect it in the tag's text and if necessary add additional text with the class `.visually-hidden`. [Read more about tags accessibility here](#accessibility).
 </Callout>
 
-<Example buttonLabel="functional tags" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Functional emphasized tags (default)">
-    <li class="tag tag-positive">Positive emphasized</li>
-    <li class="tag tag-info">Info emphasized</li>
-    <li class="tag tag-warning">Warning emphasized</li>
-    <li class="tag tag-negative">Negative emphasized</li>
-  </ul>
+```html buttonLabel="functional tags"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Functional emphasized tags (default)">
+  <li class="tag tag-positive">Positive emphasized</li>
+  <li class="tag tag-info">Info emphasized</li>
+  <li class="tag tag-warning">Warning emphasized</li>
+  <li class="tag tag-negative">Negative emphasized</li>
+</ul>
 
-  <ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Functional muted tags">
-    <li class="tag tag-positive tag-muted">Positive muted</li>
-    <li class="tag tag-info tag-muted">Info muted</li>
-    <li class="tag tag-warning tag-muted">Warning muted</li>
-    <li class="tag tag-negative tag-muted">Negative muted</li>
-  </ul>`} />
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Functional muted tags">
+  <li class="tag tag-positive tag-muted">Positive muted</li>
+  <li class="tag tag-info tag-muted">Info muted</li>
+  <li class="tag tag-warning tag-muted">Warning muted</li>
+  <li class="tag tag-negative tag-muted">Negative muted</li>
+</ul>
+```
 
 #### Icon
 
@@ -162,47 +170,49 @@ To display a colored icon in non-functional tags, add the icon inside the tag, w
   Since icons in tags are always next to some text, they are purely decorative and should be hidden from assistive technologies using `aria-hidden="true"`, as demonstrated in our examples. [Read more about tags accessibility here](#accessibility).
 </Callout>
 
-<Example buttonLabel="non-functional icon tags" showMarkup={true} code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Non-functional emphasized icons">
-    <li class="tag">
-      <svg aria-hidden="true" class="icon">
-        <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
-      </svg>
-      Neutral emphasized (default)
-    </li>
-    <li class="tag tag-accent">
-      <svg aria-hidden="true" class="icon">
-        <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
-      </svg>
-      Accent emphasized
-    </li>
-    <li class="tag">
-      <span class="si-settings icon" aria-hidden="true"></span>
-      Settings
-    </li>
-    <li class="tag">
-      <img src=${getVersionedDocsPath(`assets/img/parcel.png`)} class="icon" alt="" loading="lazy">
-      Delivery
-    </li>
-    <li class="tag">
-      <img src="https://placecats.com/300/200" class="icon" alt="" loading="lazy">
-      Cat
-    </li>
-  </ul>
+```html buttonLabel="non-functional icon tags" showMarkup={true}
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Non-functional emphasized icons">
+  <li class="tag">
+    <svg aria-hidden="true" class="icon">
+      <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
+    </svg>
+    Neutral emphasized (default)
+  </li>
+  <li class="tag tag-accent">
+    <svg aria-hidden="true" class="icon">
+      <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
+    </svg>
+    Accent emphasized
+  </li>
+  <li class="tag">
+    <span class="si-settings icon" aria-hidden="true"></span>
+    Settings
+  </li>
+  <li class="tag">
+    <img src=${getVersionedDocsPath(`assets/img/parcel.png`)} class="icon" alt="" loading="lazy">
+    Delivery
+  </li>
+  <li class="tag">
+    <img src="https://placecats.com/300/200" class="icon" alt="" loading="lazy">
+    Cat
+  </li>
+</ul>
 
-  <ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Non-functional muted icons">
-    <li class="tag tag-muted">
-      <svg aria-hidden="true" class="icon">
-        <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
-      </svg>
-      Neutral muted
-    </li>
-    <li class="tag tag-accent tag-muted">
-      <svg aria-hidden="true" class="icon">
-        <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
-      </svg>
-      Accent muted
-    </li>
-  </ul>`} />
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Non-functional muted icons">
+  <li class="tag tag-muted">
+    <svg aria-hidden="true" class="icon">
+      <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
+    </svg>
+    Neutral muted
+  </li>
+  <li class="tag tag-accent tag-muted">
+    <svg aria-hidden="true" class="icon">
+      <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
+    </svg>
+    Accent muted
+  </li>
+</ul>
+```
 
 ##### Functional
 
@@ -212,126 +222,134 @@ As functional tags communicate specific statuses, each status must always be pai
   If the functional meaning of the text is not sufficiently clear, add an additional text with the `.visually-hidden` class to ensure accessibility for all users. [Read more about tags accessibility here](#accessibility).
 </Callout>
 
-<Example buttonLabel="functional status tags" showMarkup={true} code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Functional emphasized icons">
-    <li class="tag tag-positive">
-      <span class="status-icon"></span>
-      Activated
-    </li>
-    <li class="tag tag-info">
-      <span class="status-icon"></span>
-      Coming soon
-    </li>
-    <li class="tag tag-warning">
-      <span class="status-icon"></span>
-      Under maintenance
-    </li>
-    <li class="tag tag-negative">
-      <span class="status-icon"></span>
-      Error
-    </li>
-  </ul>
+```html buttonLabel="functional status tags" showMarkup={true}
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Functional emphasized icons">
+  <li class="tag tag-positive">
+    <span class="status-icon"></span>
+    Activated
+  </li>
+  <li class="tag tag-info">
+    <span class="status-icon"></span>
+    Coming soon
+  </li>
+  <li class="tag tag-warning">
+    <span class="status-icon"></span>
+    Under maintenance
+  </li>
+  <li class="tag tag-negative">
+    <span class="status-icon"></span>
+    Error
+  </li>
+</ul>
 
-  <ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Functional muted icons">
-    <li class="tag tag-positive tag-muted">
-      <span class="status-icon"></span>
-      <span class="visually-hidden">Success</span>
-      Tested
-    </li>
-    <li class="tag tag-info tag-muted">
-      <span class="status-icon"></span>
-      <span class="visually-hidden">Info</span>
-      Manually tested
-    </li>
-    <li class="tag tag-warning tag-muted">
-      <span class="status-icon"></span>
-      <span class="visually-hidden">Caution</span>
-      Not tested
-    </li>
-    <li class="tag tag-negative tag-muted">
-      <span class="status-icon"></span>
-      <span class="visually-hidden">Error</span>
-      Tested
-    </li>
-  </ul>`} />
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Functional muted icons">
+  <li class="tag tag-positive tag-muted">
+    <span class="status-icon"></span>
+    <span class="visually-hidden">Success</span>
+    Tested
+  </li>
+  <li class="tag tag-info tag-muted">
+    <span class="status-icon"></span>
+    <span class="visually-hidden">Info</span>
+    Manually tested
+  </li>
+  <li class="tag tag-warning tag-muted">
+    <span class="status-icon"></span>
+    <span class="visually-hidden">Caution</span>
+    Not tested
+  </li>
+  <li class="tag tag-negative tag-muted">
+    <span class="status-icon"></span>
+    <span class="visually-hidden">Error</span>
+    Tested
+  </li>
+</ul>
+```
 
 #### Bullet
 
 To add a colored bullet in the tag, add a `<span>` with a class `.tag-bullet` inside the tag.
 
-<Example showMarkup={false} code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Emphasized bullet tag examples">
-    <li class="tag">
-      <span class="tag-bullet"></span>
-      Neutral
-    </li>
-    <li class="tag tag-accent">
-      <span class="tag-bullet"></span>
-      Accent
-    </li>
-    <li class="tag tag-positive">
-      <span class="tag-bullet"></span>
-      Positive
-    </li>
-    <li class="tag tag-info">
-      <span class="tag-bullet"></span>
-      Info
-    </li>
-    <li class="tag tag-warning">
-      <span class="tag-bullet"></span>
-      Warning
-    </li>
-    <li class="tag tag-negative">
-      <span class="tag-bullet"></span>
-      Negative
-    </li>
-  </ul>
-  <ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Emphasized bullet tag examples">
-    <li class="tag tag-muted">
-      <span class="tag-bullet"></span>
-      Neutral
-    </li>
-    <li class="tag tag-accent tag-muted">
-      <span class="tag-bullet"></span>
-      Accent
-    </li>
-    <li class="tag tag-positive tag-muted">
-      <span class="tag-bullet"></span>
-      Positive
-    </li>
-    <li class="tag tag-info tag-muted">
-      <span class="tag-bullet"></span>
-      Info
-    </li>
-    <li class="tag tag-warning tag-muted">
-      <span class="tag-bullet"></span>
-      Warning
-    </li>
-    <li class="tag tag-negative tag-muted">
-      <span class="tag-bullet"></span>
-      Negative
-    </li>
-  </ul>`} />
+```html showMarkup={false}
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium mb-medium" aria-label="Emphasized bullet tag examples">
+  <li class="tag">
+    <span class="tag-bullet"></span>
+    Neutral
+  </li>
+  <li class="tag tag-accent">
+    <span class="tag-bullet"></span>
+    Accent
+  </li>
+  <li class="tag tag-positive">
+    <span class="tag-bullet"></span>
+    Positive
+  </li>
+  <li class="tag tag-info">
+    <span class="tag-bullet"></span>
+    Info
+  </li>
+  <li class="tag tag-warning">
+    <span class="tag-bullet"></span>
+    Warning
+  </li>
+  <li class="tag tag-negative">
+    <span class="tag-bullet"></span>
+    Negative
+  </li>
+</ul>
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Emphasized bullet tag examples">
+  <li class="tag tag-muted">
+    <span class="tag-bullet"></span>
+    Neutral
+  </li>
+  <li class="tag tag-accent tag-muted">
+    <span class="tag-bullet"></span>
+    Accent
+  </li>
+  <li class="tag tag-positive tag-muted">
+    <span class="tag-bullet"></span>
+    Positive
+  </li>
+  <li class="tag tag-info tag-muted">
+    <span class="tag-bullet"></span>
+    Info
+  </li>
+  <li class="tag tag-warning tag-muted">
+    <span class="tag-bullet"></span>
+    Warning
+  </li>
+  <li class="tag tag-negative tag-muted">
+    <span class="tag-bullet"></span>
+    Negative
+  </li>
+</ul>
+```
 
-  <Example buttonLabel="bullet tags" showPreview={false} code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Bullet tag examples">
-    ...
-    <li class="tag">
-      <span class="tag-bullet"></span>
-      Neutral
-    </li>
-    ...
-    <li class="tag tag-accent tag-muted">
-      <span class="tag-bullet"></span>
-      Accent
-    </li>
-  </ul>`} />
+  ```html buttonLabel="bullet tags" showPreview={false}
+  <ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Bullet tag examples">
+  ...
+  <li class="tag">
+    <span class="tag-bullet"></span>
+    Neutral
+  </li>
+  ...
+  <li class="tag tag-accent tag-muted">
+    <span class="tag-bullet"></span>
+    Accent
+  </li>
+</ul>
+  ```
 
 #### Rounded corner
 
 By default, tags have rounded corners. To display tags with squared corners, add the `.rounded-none` utility class to the tag.
 
-<Example buttonLabel="squared tags" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Keywords">
-    <li class="tag tag-accent rounded-none">Squared accent emphasized</li>
-    <li class="tag tag-info tag-muted rounded-none">Squared info muted</li>
-  </ul>`} />
+```html buttonLabel="squared tags"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Keywords">
+  <li class="tag tag-accent rounded-none">Squared accent emphasized</li>
+  <li class="tag tag-info tag-muted rounded-none">Squared info muted</li>
+</ul>
+```
 
 ### States
 
@@ -339,13 +357,15 @@ By default, tags have rounded corners. To display tags with squared corners, add
 
 The disabled tag should only be used in a disabled context, inside an interactive element that has been disabled, such as a clickable card. If the tag has been added a `.disabled` class, or is inside an element with a `.disabled` class it will look dimmed, whatever its status or appearance.
 
-<Example buttonLabel="disabled tags" showMarkup={true} code={`<div class="disabled mb-medium">
-    <p><span class="tag tag-accent">Disabled</span> Some text</p>
-  </div>
+```html buttonLabel="disabled tags" showMarkup={true}
+<div class="disabled mb-medium">
+  <p><span class="tag tag-accent">Disabled</span> Some text</p>
+</div>
 
-  <p class="disabled"><span class="tag tag-accent">Disabled</span> Some text</p>
+<p class="disabled"><span class="tag tag-accent">Disabled</span> Some text</p>
 
-  <p><span class="tag tag-accent disabled">Disabled</span> Some text</p>`} />
+<p><span class="tag tag-accent disabled">Disabled</span> Some text</p>
+```
 
 #### Loading
 
@@ -357,13 +377,15 @@ To make an animated loading state tag, you will add in your standard tag:
 
 For example, before loading, your tag could be like this:
 
-  <Example buttonLabel="loading tag" code={`<p class="tag tag-accent">
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
-      <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
-    </svg>
-    <span role="status" class="visually-hidden d-none">Loading</span>
-    Label
-  </p>`} />
+  ```html buttonLabel="loading tag"
+  <p class="tag tag-accent">
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
+    <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
+  </svg>
+  <span role="status" class="visually-hidden d-none">Loading</span>
+  Label
+</p>
+  ```
 
 When the loading starts, you will have to:
   - Add the class `.loading` to the tag to provide the appropriate styles and animation.
@@ -376,95 +398,105 @@ At the end of the loading, you should:
 
 You can see a similar live example with buttons with the full JavaScript code on our [loading buttons live example]([[docsref:/examples/loading-buttons/]]).
 
-<Example buttonLabel="currently loading tag" code={`<p class="tag tag-accent loading">
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
-      <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
-    </svg>
-    <span role="status" class="visually-hidden">Loading</span>
-    Label
-  </p>`} />
+```html buttonLabel="currently loading tag"
+<p class="tag tag-accent loading">
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
+    <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
+  </svg>
+  <span role="status" class="visually-hidden">Loading</span>
+  Label
+</p>
+```
 
 #### Skeleton
 
 <SkeletonRedirect component="tag" />
 
-<Example buttonLabel="tag skeleton" code={`<div aria-busy="true" inert>
-    <p class="tag">Tag</p>
-  </div>`} />
+```html buttonLabel="tag skeleton"
+<div aria-busy="true" inert>
+  <p class="tag">Tag</p>
+</div>
+```
 
 ### Sizes
 
 To display a small tag, add the class `.tag-small` to the tag.
 
-<Example buttonLabel="small tags" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Mobile coverage">
+```html buttonLabel="small tags"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Mobile coverage">
 
-    <li class="tag tag-small">Small neutral</li>
+  <li class="tag tag-small">Small neutral</li>
 
-    <li class="tag tag-small">
-      <span class="tag-bullet"></span>
-      Roaming
-    </li>
+  <li class="tag tag-small">
+    <span class="tag-bullet"></span>
+    Roaming
+  </li>
 
-    <li class="tag tag-small">
-      <svg aria-hidden="true" class="icon">
-        <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
-      </svg>
-      5G Ready
-    </li>
+  <li class="tag tag-small">
+    <svg aria-hidden="true" class="icon">
+      <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
+    </svg>
+    5G Ready
+  </li>
 
-    <li class="tag tag-small">
-      <span class="si-settings icon" aria-hidden="true"></span>
-      Settings
-    </li>
+  <li class="tag tag-small">
+    <span class="si-settings icon" aria-hidden="true"></span>
+    Settings
+  </li>
 
-    <li class="tag tag-small">
-      <img src="${getVersionedDocsPath(`assets/img/parcel.png`)}" class="icon" alt="" loading="lazy">
-       Delivery
-    </li>
+  <li class="tag tag-small">
+    <img src="${getVersionedDocsPath(`assets/img/parcel.png`)}" class="icon" alt="" loading="lazy">
+     Delivery
+  </li>
 
-    <li class="tag tag-accent tag-small loading">
-      <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
-        <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
-      </svg>
-      <span role="status" class="visually-hidden">Loading</span>
-      ...
-    </li>
+  <li class="tag tag-accent tag-small loading">
+    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
+      <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
+    </svg>
+    <span role="status" class="visually-hidden">Loading</span>
+    ...
+  </li>
 
-  </ul>`} />
+</ul>
+```
 
 ### Layout
 
 A tag can be used near some text or some title (to show status or key details), or in a list (to indicate categories or keywords). If needed, you can use the [vertical alignment utilities]([[docsref:/utilities/vertical-align]]) to vertically center inline content.
 
-<Example buttonLabel="tags layout" code={`<ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
-    <li class="tag">Roaming</li>
-    <li class="tag">5G Ready</li>
-    <li class="tag">4G</li>
-  </ul>
+```html buttonLabel="tags layout"
+<ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
+  <li class="tag">Roaming</li>
+  <li class="tag">5G Ready</li>
+  <li class="tag">4G</li>
+</ul>
 
-  <ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
-    <li class="tag tag-small">Roaming</li>
-    <li class="tag tag-small">5G Ready</li>
-  </ul>
+<ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
+  <li class="tag tag-small">Roaming</li>
+  <li class="tag tag-small">5G Ready</li>
+</ul>
 
-  <h2>Title <span class="tag align-middle">Coming soon</span></h2>
+<h2>Title <span class="tag align-middle">Coming soon</span></h2>
 
-  <h2>Title <span class="tag tag-small align-middle">Coming soon</span></h2>
+<h2>Title <span class="tag tag-small align-middle">Coming soon</span></h2>
 
-  <p><span class="tag">New</span> Some text</p>
+<p><span class="tag">New</span> Some text</p>
 
-  <p><span class="tag tag-small">New</span> Some text</p>`} />
+<p><span class="tag tag-small">New</span> Some text</p>
+```
 
 Tags can be added side by side. They require horizontal and vertical spacing between each other. You can use [flexbox utilities]([[docsref:/utilities/spacing#gap]]) to manage the horizontal space (default value is obtained thanks to `.column-gap-xsmall`) and the vertical space (default value is obtained thanks to `.row-gap-medium`).
 
-<Example buttonLabel="tags list layout" code={`<ul class="list-unstyled d-flex flex-wrap col-4 column-gap-xsmall row-gap-medium" aria-label="Keywords">
-    <li class="tag">Label 1</li>
-    <li class="tag">Label 2</li>
-    <li class="tag">Label 3</li>
-    <li class="tag">Label 4</li>
-    <li class="tag">Label 5</li>
-    <li class="tag">Label 6</li>
-  </ul>`} />
+```html buttonLabel="tags list layout"
+<ul class="list-unstyled d-flex flex-wrap col-4 column-gap-xsmall row-gap-medium" aria-label="Keywords">
+  <li class="tag">Label 1</li>
+  <li class="tag">Label 2</li>
+  <li class="tag">Label 3</li>
+  <li class="tag">Label 4</li>
+  <li class="tag">Label 5</li>
+  <li class="tag">Label 6</li>
+</ul>
+```
 
 ## [[comp]] Categorical tag
 
@@ -485,19 +517,21 @@ Categories are identified by numbers 1 to 5 because the actual color may vary de
 
 <Callout name="warning-color-assistive-technologies" />
 
-<Example buttonLabel="categorical tag variants" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Categories">
+```html buttonLabel="categorical tag variants"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Categories">
 
-    <li class="tag tag-categorical-1">Category 1</li>
+  <li class="tag tag-categorical-1">Category 1</li>
 
-    <li class="tag tag-categorical-2">Category 2</li>
+  <li class="tag tag-categorical-2">Category 2</li>
 
-    <li class="tag tag-categorical-3">Category 3</li>
+  <li class="tag tag-categorical-3">Category 3</li>
 
-    <li class="tag tag-categorical-4">Category 4</li>
+  <li class="tag tag-categorical-4">Category 4</li>
 
-    <li class="tag tag-categorical-5">Category 5</li>
+  <li class="tag tag-categorical-5">Category 5</li>
 
-  </ul>`} />
+</ul>
+```
 
 #### Icon
 
@@ -509,48 +543,54 @@ To display an icon in categorical tags, add the icon inside the categorical tag,
   Since icons in tags are always next to some text, they are purely decorative and should be hidden from assistive technologies using `aria-hidden="true"`, as demonstrated in our examples. [Read more about tags accessibility here](#accessibility).
 </Callout>
 
-<Example buttonLabel="categorical tags with icons" code={`<ul class="list-unstyled d-flex column-gap-xsmall" aria-label="Categorical tags with icons">
+```html buttonLabel="categorical tags with icons"
+<ul class="list-unstyled d-flex column-gap-xsmall" aria-label="Categorical tags with icons">
 
-    <li class="tag tag-categorical-1">
-      <svg aria-hidden="true" class="icon">
-        <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
-      </svg>
-      Label
-    </li>
+  <li class="tag tag-categorical-1">
+    <svg aria-hidden="true" class="icon">
+      <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
+    </svg>
+    Label
+  </li>
 
-    <li class="tag tag-categorical-1">
-      <span class="si-settings icon" aria-hidden="true"></span>
-      Settings
-    </li>
+  <li class="tag tag-categorical-1">
+    <span class="si-settings icon" aria-hidden="true"></span>
+    Settings
+  </li>
 
-    <li class="tag tag-categorical-1">
-      <img src="${getVersionedDocsPath(`assets/img/parcel.png`)}" class="icon" alt="" loading="lazy">
-      Delivery
-    </li>
+  <li class="tag tag-categorical-1">
+    <img src="${getVersionedDocsPath(`assets/img/parcel.png`)}" class="icon" alt="" loading="lazy">
+    Delivery
+  </li>
 
-    <li class="tag tag-categorical-1">
-      <img src="https://placecats.com/300/200" class="icon" alt="" loading="lazy">
-      Delivery
-    </li>
+  <li class="tag tag-categorical-1">
+    <img src="https://placecats.com/300/200" class="icon" alt="" loading="lazy">
+    Delivery
+  </li>
 
-  </ul>`} />
+</ul>
+```
 
 #### Bullet
 
 To add a bullet in the tag, add a `<span>` with a class `.tag-bullet` inside the tag.
 
-<Example buttonLabel="categorical tag with bullet" code={`<p class="tag tag-categorical-1">
-    <span class="tag-bullet"></span>
-    Label
-  </p>`} />
+```html buttonLabel="categorical tag with bullet"
+<p class="tag tag-categorical-1">
+  <span class="tag-bullet"></span>
+  Label
+</p>
+```
 
 #### Rounded corner
 
 By default, categorical tags have rounded corners. To display categorical tags with squared corners, add the `.rounded-none` utility class to the tag.
 
-<Example buttonLabel="categorical tag with rounded corner" code={`<p class="tag tag-categorical-1 rounded-none">
-    Label
-  </p>`} />
+```html buttonLabel="categorical tag with rounded corner"
+<p class="tag tag-categorical-1 rounded-none">
+  Label
+</p>
+```
 
 ### States
 
@@ -558,13 +598,15 @@ By default, categorical tags have rounded corners. To display categorical tags w
 
 The disabled categorical tag should only be used in a disabled context, inside an interactive element that has been disabled, such as a clickable card. If the categorical tag has been added a `.disabled` class, or is inside an element with a `.disabled` class it will look dimmed, whatever its status or appearance.
 
-<Example buttonLabel="disabled categorical tag" code={`<div class="disabled mb-medium">
-    <p><span class="tag tag-categorical-1">Disabled</span> Some text</p>
-  </div>
+```html buttonLabel="disabled categorical tag"
+<div class="disabled mb-medium">
+  <p><span class="tag tag-categorical-1">Disabled</span> Some text</p>
+</div>
 
-  <p class="disabled"><span class="tag tag-categorical-1">Disabled</span> Some text</p>
+<p class="disabled"><span class="tag tag-categorical-1">Disabled</span> Some text</p>
 
-  <p><span class="tag tag-categorical-1 disabled">Disabled</span> Some text</p>`} />
+<p><span class="tag tag-categorical-1 disabled">Disabled</span> Some text</p>
+```
 
 #### Loading
 
@@ -576,13 +618,15 @@ To make an animated loading state categorical tag, you will add in your standard
 
 For example, before loading, your tag could be like this:
 
-  <Example buttonLabel="loading categorical tag" code={`<p class="tag tag-categorical-1">
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
-      <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
-    </svg>
-    <span role="status" class="visually-hidden d-none">Loading</span>
-    Label
-  </p>`} />
+  ```html buttonLabel="loading categorical tag"
+  <p class="tag tag-categorical-1">
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
+    <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
+  </svg>
+  <span role="status" class="visually-hidden d-none">Loading</span>
+  Label
+</p>
+  ```
 
 When the loading starts, you will have to:
   - Add the class `.loading` to the tag to provide the appropriate styles and animation.
@@ -595,91 +639,99 @@ At the end of the loading, you should:
 
 You can see a similar live example with buttons with the full JavaScript code on our [loading buttons live example]([[docsref:/examples/loading-buttons/]]).
 
-<Example buttonLabel="currently loading categorical tag" code={`<p class="tag tag-categorical-1 loading">
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
-      <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
-    </svg>
-    <span role="status" class="visually-hidden">Loading</span>
-    Label
-  </p>`} />
+```html buttonLabel="currently loading categorical tag"
+<p class="tag tag-categorical-1 loading">
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
+    <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
+  </svg>
+  <span role="status" class="visually-hidden">Loading</span>
+  Label
+</p>
+```
 
 #### Skeleton
 
 <SkeletonRedirect component="categorical tag" />
 
-<Example buttonLabel="categorical tag skeleton" code={`<div aria-busy="true" inert>
-    <p class="tag tag-categorical-1">Categorical tag</p>
-  </div>`} />
+```html buttonLabel="categorical tag skeleton"
+<div aria-busy="true" inert>
+  <p class="tag tag-categorical-1">Categorical tag</p>
+</div>
+```
 
 ### Sizes
 
 To display a small categorical tag, add the class `.tag-small` to the tag.
 
-<Example buttonLabel="small categorical tags" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Mobile coverage">
+```html buttonLabel="small categorical tags"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall row-gap-medium" aria-label="Mobile coverage">
 
-    <li class="tag tag-categorical-1 tag-small">Communication</li>
+  <li class="tag tag-categorical-1 tag-small">Communication</li>
 
-    <li class="tag tag-categorical-2 tag-small">
-      <span class="tag-bullet"></span>
-      Finance
-    </li>
+  <li class="tag tag-categorical-2 tag-small">
+    <span class="tag-bullet"></span>
+    Finance
+  </li>
 
-    <li class="tag tag-categorical-3 tag-small">
-      <svg aria-hidden="true" class="icon">
-        <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
-      </svg>
-      Promotion
-    </li>
+  <li class="tag tag-categorical-3 tag-small">
+    <svg aria-hidden="true" class="icon">
+      <use xlink:href=${getVersionedDocsPath('assets/img/ouds-web-sprite.svg#heart-empty')} />
+    </svg>
+    Promotion
+  </li>
 
-    <li class="tag tag-categorical-4 tag-small">
-        <span class="si-settings icon" aria-hidden="true"></span>
-        Work
-    </li>
+  <li class="tag tag-categorical-4 tag-small">
+      <span class="si-settings icon" aria-hidden="true"></span>
+      Work
+  </li>
 
-    <li class="tag tag-categorical-4 tag-small">
-        <img src="${getVersionedDocsPath(`assets/img/parcel.png`)}" class="icon" alt="" loading="lazy">
-        Delivery
-    </li>
+  <li class="tag tag-categorical-4 tag-small">
+      <img src="${getVersionedDocsPath(`assets/img/parcel.png`)}" class="icon" alt="" loading="lazy">
+      Delivery
+  </li>
 
-    <li class="tag tag-categorical-5 tag-small loading">
-      <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
-        <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
-      </svg>
-      <span role="status" class="visually-hidden">Loading</span>
-      ...
-    </li>
+  <li class="tag tag-categorical-5 tag-small loading">
+    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="tag-loader" aria-hidden="true">
+      <circle class="tag-loader-inner" cx="20" cy="20" r="15"></circle>
+    </svg>
+    <span role="status" class="visually-hidden">Loading</span>
+    ...
+  </li>
 
-  </ul>`} />
+</ul>
+```
 
 ### Layout
 
 Categorical tags can be placed in a semantic list. Use flexbox with horizontal and vertical gaps to space tags and let them wrap when needed.
 
-<Example buttonLabel="categorical tag layout" code={`<ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
+```html buttonLabel="categorical tag layout"
+<ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
 
-    <li class="tag tag-categorical-1">Roaming</li>
+  <li class="tag tag-categorical-1">Roaming</li>
 
-    <li class="tag tag-categorical-1">5G Ready</li>
+  <li class="tag tag-categorical-1">5G Ready</li>
 
-    <li class="tag tag-categorical-1">4G</li>
+  <li class="tag tag-categorical-1">4G</li>
 
-  </ul>
+</ul>
 
-  <ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
+<ul class="list-unstyled d-flex gap-xsmall mb-medium" aria-label="Mobile coverage">
 
-    <li class="tag tag-categorical-1 tag-small">Roaming</li>
+  <li class="tag tag-categorical-1 tag-small">Roaming</li>
 
-    <li class="tag tag-categorical-1 tag-small">5G Ready</li>
+  <li class="tag tag-categorical-1 tag-small">5G Ready</li>
 
-  </ul>
+</ul>
 
-  <h2>Title <span class="tag tag-categorical-1 align-middle">Coming soon</span></h2>
+<h2>Title <span class="tag tag-categorical-1 align-middle">Coming soon</span></h2>
 
-  <h2>Title <span class="tag tag-categorical-1 tag-small align-middle">Coming soon</span></h2>
+<h2>Title <span class="tag tag-categorical-1 tag-small align-middle">Coming soon</span></h2>
 
-  <p><span class="tag tag-categorical-1">New</span> Some text</p>
+<p><span class="tag tag-categorical-1">New</span> Some text</p>
 
-  <p><span class="tag tag-categorical-1 tag-small">New</span> Some text</p>`} />
+<p><span class="tag tag-categorical-1 tag-small">New</span> Some text</p>
+```
 
 ## [[comp]] Input tag
 
@@ -701,26 +753,28 @@ The input tags are implemented as `<button>` elements, and can take all the usua
   Each input tag should contain a `.visually-hidden` text *after the button text* to indicate the action that will be performed when the tag is clicked.
 </Callout>
 
-<Example buttonLabel="input tags" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall" aria-label="Selected mobile coverage">
-    <li>
-      <button type="button" class="tag tag-input">
-        Roaming
-        <span class="visually-hidden">Remove this tag</span>
-      </button>
-    </li>
-    <li>
-      <button type="button" class="tag tag-input">
-        5G Ready
-        <span class="visually-hidden">Remove this tag</span>
-      </button>
-    </li>
-    <li>
-      <button type="button" class="tag tag-input">
-          4G
-        <span class="visually-hidden">Remove this tag</span>
-      </button>
-    </li>
-  </ul>`} />
+```html buttonLabel="input tags"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall" aria-label="Selected mobile coverage">
+  <li>
+    <button type="button" class="tag tag-input">
+      Roaming
+      <span class="visually-hidden">Remove this tag</span>
+    </button>
+  </li>
+  <li>
+    <button type="button" class="tag tag-input">
+      5G Ready
+      <span class="visually-hidden">Remove this tag</span>
+    </button>
+  </li>
+  <li>
+    <button type="button" class="tag tag-input">
+        4G
+      <span class="visually-hidden">Remove this tag</span>
+    </button>
+  </li>
+</ul>
+```
 
 ### States
 
@@ -728,44 +782,50 @@ The input tags are implemented as `<button>` elements, and can take all the usua
 
 To disable an input tag, just add the `disabled` attribute to the `.tag`.
 
-<Example buttonLabel="disabled input tags" code={`<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall" aria-label="Selected mobile coverage">
-    <li>
-      <button type="button" class="tag tag-input" disabled>
-        Roaming
-        <span class="visually-hidden">Remove this tag</span>
-      </button>
-    </li>
-    <li>
-      <button type="button" class="tag tag-input" disabled>
-        5G
-        <span class="visually-hidden">Remove this tag</span>
-      </button>
-    </li>
-    <li>
-      <button type="button" class="tag tag-input" disabled>
-        4G
-        <span class="visually-hidden">Remove this tag</span>
-      </button>
-    </li>
-  </ul>`} />
+```html buttonLabel="disabled input tags"
+<ul class="list-unstyled d-flex flex-wrap column-gap-xsmall" aria-label="Selected mobile coverage">
+  <li>
+    <button type="button" class="tag tag-input" disabled>
+      Roaming
+      <span class="visually-hidden">Remove this tag</span>
+    </button>
+  </li>
+  <li>
+    <button type="button" class="tag tag-input" disabled>
+      5G
+      <span class="visually-hidden">Remove this tag</span>
+    </button>
+  </li>
+  <li>
+    <button type="button" class="tag tag-input" disabled>
+      4G
+      <span class="visually-hidden">Remove this tag</span>
+    </button>
+  </li>
+</ul>
+```
 
 #### Skeleton
 
 <SkeletonRedirect component="input tag" />
 
-<Example buttonLabel="input tag skeleton" code={`<div aria-busy="true" inert>
-    <button type="button" class="tag tag-input">Input tag<span class="visually-hidden">Remove this tag</span></button>
-  </div>`} />
+```html buttonLabel="input tag skeleton"
+<div aria-busy="true" inert>
+  <button type="button" class="tag tag-input">Input tag<span class="visually-hidden">Remove this tag</span></button>
+</div>
+```
 
 ### Layout
 
 Input tags are typically intended to be added side by side. They require horizontal and vertical spacing between each other. You can use flexbox utilities to manage the horizontal space (default value is obtained thanks to `.column-gap-xsmall`). Vertical space is automatically created by the extended touch target heights.
 
-<Example buttonLabel="input tags layout" code={`<ul class="list-unstyled d-flex flex-wrap col-4 column-gap-xsmall" aria-label="Selected keywords">
-    <li><button type="button" class="tag tag-input">Label 1<span class="visually-hidden">Remove this tag</span></button></li>
-    <li><button type="button" class="tag tag-input">Label 2<span class="visually-hidden">Remove this tag</span></button></li>
-    <li><button type="button" class="tag tag-input">Label 3<span class="visually-hidden">Remove this tag</span></button></li>
-    <li><button type="button" class="tag tag-input">Label 4<span class="visually-hidden">Remove this tag</span></button></li>
-    <li><button type="button" class="tag tag-input">Label 5<span class="visually-hidden">Remove this tag</span></button></li>
-    <li><button type="button" class="tag tag-input">Label 6<span class="visually-hidden">Remove this tag</span></button></li>
-  </ul>`} />
+```html buttonLabel="input tags layout"
+<ul class="list-unstyled d-flex flex-wrap col-4 column-gap-xsmall" aria-label="Selected keywords">
+  <li><button type="button" class="tag tag-input">Label 1<span class="visually-hidden">Remove this tag</span></button></li>
+  <li><button type="button" class="tag tag-input">Label 2<span class="visually-hidden">Remove this tag</span></button></li>
+  <li><button type="button" class="tag tag-input">Label 3<span class="visually-hidden">Remove this tag</span></button></li>
+  <li><button type="button" class="tag tag-input">Label 4<span class="visually-hidden">Remove this tag</span></button></li>
+  <li><button type="button" class="tag tag-input">Label 5<span class="visually-hidden">Remove this tag</span></button></li>
+  <li><button type="button" class="tag tag-input">Label 6<span class="visually-hidden">Remove this tag</span></button></li>
+</ul>
+```

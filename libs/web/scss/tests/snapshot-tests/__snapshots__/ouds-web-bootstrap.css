@@ -11544,16 +11544,16 @@ ol.bullet-list > li > ol > li > ol > li::before {
   line-height: 1;
   color: var(--bs-tag-asset-color);
 }
-.tag .icon {
+.tag > .icon {
   --bs-icon-size: var(--bs-tag-font-size-icon);
   width: var(--bs-tag-size-decorative-asset);
   height: var(--bs-tag-size-decorative-asset);
   padding: var(--bs-tag-icon-padding);
 }
-.tag .icon:is(img) {
+.tag > .icon:is(img) {
   width: auto;
 }
-.tag .status-icon {
+.tag > .status-icon {
   width: calc(var(--bs-tag-size-asset) - 2 * var(--bs-tag-icon-padding));
   height: calc(var(--bs-tag-size-asset) - 2 * var(--bs-tag-icon-padding));
   margin: var(--bs-tag-icon-padding);

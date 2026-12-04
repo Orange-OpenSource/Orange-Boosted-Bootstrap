@@ -121,18 +121,18 @@
     color: var(--#{$prefix}tag-asset-color);
   }
 
-  .icon { // Keep size in px for decorative icons
+  > .icon { // Keep size in px for decorative icons
     --#{$prefix}icon-size: var(--#{$prefix}tag-font-size-icon);
     width: var(--#{$prefix}tag-size-decorative-asset);
     height: var(--#{$prefix}tag-size-decorative-asset);
     padding: var(--#{$prefix}tag-icon-padding);
   }
 
-  .icon:is(img) {
+  > .icon:is(img) {
     width: auto;
   }
 
-  .status-icon {
+  > .status-icon {
     width: calc(var(--#{$prefix}tag-size-asset) - (2 * var(--#{$prefix}tag-icon-padding)));
     height: calc(var(--#{$prefix}tag-size-asset) - (2 * var(--#{$prefix}tag-icon-padding)));
     margin: var(--#{$prefix}tag-icon-padding);

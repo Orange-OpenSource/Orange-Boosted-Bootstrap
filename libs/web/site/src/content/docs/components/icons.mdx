@@ -52,18 +52,20 @@ import { getVersionedDocsPath } from '@libs/path'
 
 In any case, do not forget to add an `aria-label` or a `<span class="visually-hidden">` since there is no discernible text for screen reader users.
 
-<Example buttonLabel="icons semantics" code={`<button class="icon-interactive" aria-label="Button icon">
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </button>
+```html buttonLabel="icons semantics"
+<button class="icon-interactive" aria-label="Button icon">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</button>
 
-  <a class="icon-interactive" href="#">
-    <span class="visually-hidden">Link icon</span>
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </a>`} />
+<a class="icon-interactive" href="#">
+  <span class="visually-hidden">Link icon</span>
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</a>
+```
 
 ## [[comp]] Interactive icon
 
@@ -73,23 +75,25 @@ The interactive icon can be used alone or within other components. It works well
 
 <Callout type="info" name="info-icons-svg-sprite" />
 
-<Example buttonLabel="interactive icon" class="bd-example" code={`<button class="icon-interactive" aria-label="Default interactive icon">
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </button>
+```html buttonLabel="interactive icon" class="bd-example"
+<button class="icon-interactive" aria-label="Default interactive icon">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</button>
 
-  <button class="icon-interactive" aria-label="Default interactive icon">
-    <span class="icon si si-settings" aria-hidden="true"></span>
-  </button>
+<button class="icon-interactive" aria-label="Default interactive icon">
+  <span class="icon si si-settings" aria-hidden="true"></span>
+</button>
 
-  <button class="icon-interactive" aria-label="Default interactive icon">
-    <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
-  </button>
+<button class="icon-interactive" aria-label="Default interactive icon">
+  <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
+</button>
 
-  <button class="icon-interactive" aria-label="Default interactive icon">
-    <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
-  </button>`} />
+<button class="icon-interactive" aria-label="Default interactive icon">
+  <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
+</button>
+```
 
 
 ### States
@@ -97,64 +101,74 @@ The interactive icon can be used alone or within other components. It works well
 #### Disabled
 
 <CallToActionDisabledState name="interactive icons">
-  <Example slot="buttonExample" buttonLabel="disabled interactive icon button" class="bd-example" code={`<button class="icon-interactive" disabled aria-label="Disabled interactive button icon">
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </button>`} />
-  <Example slot="anchorExample" buttonLabel="disabled interactive icon link" code={`<a class="icon-interactive" aria-disabled="true">
-    <span class="visually-hidden">Disabled interactive icon link</span>
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </a>`} />
+  ```html slot="buttonExample" buttonLabel="disabled interactive icon button" class="bd-example"
+  <button class="icon-interactive" disabled aria-label="Disabled interactive button icon">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</button>
+  ```
+  ```html slot="anchorExample" buttonLabel="disabled interactive icon link"
+  <a class="icon-interactive" aria-disabled="true">
+  <span class="visually-hidden">Disabled interactive icon link</span>
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</a>
+  ```
 </CallToActionDisabledState>
 
 #### Loading
 
 <LoadingState name="interactive icon" loadingTimeVariable="bs-loading-time">
-  <Example slot="beforeLoading" buttonLabel="loading interactive icon before loading" class="bd-example" code={`<button class="icon-interactive" aria-label="Before loading interactive icon">
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-    </svg>
-    <span role="status" id="loading-icon-msg-0" class="visually-hidden d-none"></span>
-  </button>`} />
-  <Example slot="loading" buttonLabel="loading interactive icon currently loading" class="bd-example" code={`<button class="icon-interactive loading-indeterminate" disabled aria-label="Indeterminate loading interactive icon">
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-    </svg>
-    <span role="status" id="loading-icon-msg-1" class="visually-hidden d-none"></span>
-  </button>
+  ```html slot="beforeLoading" buttonLabel="loading interactive icon before loading" class="bd-example"
+  <button class="icon-interactive" aria-label="Before loading interactive icon">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+    <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+  </svg>
+  <span role="status" id="loading-icon-msg-0" class="visually-hidden d-none"></span>
+</button>
+  ```
+  ```html slot="loading" buttonLabel="loading interactive icon currently loading" class="bd-example"
+  <button class="icon-interactive loading-indeterminate" disabled aria-label="Indeterminate loading interactive icon">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+    <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+  </svg>
+  <span role="status" id="loading-icon-msg-1" class="visually-hidden d-none"></span>
+</button>
 
-  <button class="icon-interactive loading-determinate" style="--bs-loading-time: 5s;" disabled aria-label="Determinate loading interactive icon">
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-    </svg>
-    <span role="status" id="loading-icon-msg-2" class="visually-hidden d-none"></span>
-  </button>
-`} />
+<button class="icon-interactive loading-determinate" style="--bs-loading-time: 5s;" disabled aria-label="Determinate loading interactive icon">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+    <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+  </svg>
+  <span role="status" id="loading-icon-msg-2" class="visually-hidden d-none"></span>
+</button>
+
+  ```
 </LoadingState>
 
 #### Skeleton
 
 <SkeletonRedirect component="interactive icon" />
 
-<Example buttonLabel="skeleton interactive icon" class="bd-example" code={`<div aria-busy="${true}" inert>
-    <button class="icon-interactive" aria-label="Skeleton interactive icon">
-      <svg class="icon" aria-hidden="true">
-        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-      </svg>
-    </button>
-</div>`} />
+```html buttonLabel="skeleton interactive icon" class="bd-example"
+<div aria-busy="${true}" inert>
+  <button class="icon-interactive" aria-label="Skeleton interactive icon">
+    <svg class="icon" aria-hidden="true">
+      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+    </svg>
+  </button>
+</div>
+```
 
 ### Sizes
 
@@ -162,23 +176,25 @@ Interactive icons are designed with maximum and minimum width and height, which 
 
 They can be dimensioned using `.decorative-*-icon` classes on `svg` elements.
 
-<Example buttonLabel="multiple sizes icon" class="bd-example" code={`<button class="icon-interactive" aria-label="Inline style interactive icon" style="width: 2.375rem; height: 2.375rem;">
-    <svg class="icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </button>
+```html buttonLabel="multiple sizes icon" class="bd-example"
+<button class="icon-interactive" aria-label="Inline style interactive icon" style="width: 2.375rem; height: 2.375rem;">
+  <svg class="icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</button>
 
-  <button class="icon-interactive" aria-label="Small interactive icon">
-    <svg class="icon decorative-small-icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </button>
+<button class="icon-interactive" aria-label="Small interactive icon">
+  <svg class="icon decorative-small-icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</button>
 
-  <button class="icon-interactive" aria-label="Large interactive icon">
-    <svg class="icon decorative-large-icon" aria-hidden="true">
-      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
-    </svg>
-  </button>`} />
+<button class="icon-interactive" aria-label="Large interactive icon">
+  <svg class="icon decorative-large-icon" aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+  </svg>
+</button>
+```
 
 ## [[comp]] Assistant icon
 
@@ -188,46 +204,55 @@ The assistant icon combines standard interactive icon behaviors with AI-specific
 
 You can use `.icon-assistant` class to indicate AI actions in a process or a flow. This class will add a specific icon and border color.
 
-<Example buttonLabel="assistant icon" class="bd-example" code={`<button class="icon-assistant" aria-label="Default assistant icon"></button>`} />
+```html buttonLabel="assistant icon" class="bd-example"
+<button class="icon-assistant" aria-label="Default assistant icon"></button>
+```
 
 ### States
 
 #### Disabled
 
 <CallToActionDisabledState name="assistant icons">
-  <Example slot="buttonExample" buttonLabel="disabled assistant icon button" class="bd-example" code={`<button class="icon-assistant" disabled aria-label="Disabled assistant icon"></button>`} />
+  ```html slot="buttonExample" buttonLabel="disabled assistant icon button" class="bd-example"
+  <button class="icon-assistant" disabled aria-label="Disabled assistant icon"></button>
+  ```
 
-  <Example slot="anchorExample" buttonLabel="disabled assistant icon link" code={`<a class="icon-assistant" aria-disabled="true">
-    <span class="visually-hidden">Disabled interactive icon link</span></a>`} />
+  ```html slot="anchorExample" buttonLabel="disabled assistant icon link"
+  <a class="icon-assistant" aria-disabled="true">
+  <span class="visually-hidden">Disabled interactive icon link</span></a>
+  ```
 </CallToActionDisabledState>
 
 #### Loading
 
 <LoadingState name="assistant icon" referralVersion={true} baseComponentName="icon">
-  <Example slot="loading" buttonLabel="loading assistant icon currently loading" class="bd-example" code={`<button class="icon-assistant loading-indeterminate" disabled aria-label="Indeterminate loading assistant icon">
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-    </svg>
-    <span role="status" id="assistant-loading-icon-msg-1" class="visually-hidden d-none"></span>
-  </button>
+  ```html slot="loading" buttonLabel="loading assistant icon currently loading" class="bd-example"
+  <button class="icon-assistant loading-indeterminate" disabled aria-label="Indeterminate loading assistant icon">
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+    <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+  </svg>
+  <span role="status" id="assistant-loading-icon-msg-1" class="visually-hidden d-none"></span>
+</button>
 
-  <button class="icon-assistant loading-determinate" style="--bs-loading-time: 5s;" disabled aria-label="Determinate loading assistant icon">
-    <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
-      <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
-    </svg>
-    <span role="status" id="assistant-loading-icon-msg-2" class="visually-hidden d-none"></span>
-  </button>
-`} />
+<button class="icon-assistant loading-determinate" style="--bs-loading-time: 5s;" disabled aria-label="Determinate loading assistant icon">
+  <svg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg' class="loader" aria-hidden="true">
+    <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
+  </svg>
+  <span role="status" id="assistant-loading-icon-msg-2" class="visually-hidden d-none"></span>
+</button>
+
+  ```
 </LoadingState>
 
 #### Skeleton
 
 <SkeletonRedirect component="assistant icon" />
 
-<Example buttonLabel="skeleton assistant icon" class="bd-example" code={`
+```html buttonLabel="skeleton assistant icon" class="bd-example"
 <div aria-busy="${true}" inert>
     <button class="icon-assistant" aria-label="Skeleton assistant icon"></button>
-</div>`} />
+</div>
+```
 
 ### Sizes
 
@@ -235,6 +260,8 @@ Assistant icons are designed with maximum and minimum width and height, which co
 
 They can be dimensioned using `.decorative-*-icon` classes on `button` elements.
 
-<Example buttonLabel="multiple sizes icon" class="bd-example" code={`<button type="button" class="icon-assistant" aria-label="First transparent assistant icon" style="width: 2rem; height: 2rem;"></button>
+```html buttonLabel="multiple sizes icon" class="bd-example"
+<button type="button" class="icon-assistant" aria-label="First transparent assistant icon" style="width: 2rem; height: 2rem;"></button>
 
-  <button class="icon-assistant decorative-large-icon" aria-label="Large assistant icon"></button>`} />
+<button class="icon-assistant decorative-large-icon" aria-label="Large assistant icon"></button>
+```
