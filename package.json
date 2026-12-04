@@ -141,7 +141,7 @@
     "@nx/oxlint": "^23.2.1",
     "@nx/react": "^23.2.1",
     "@nx/storybook": "^23.2.1",
-    "@nx/vite": "^23.2.1",
+    "@nx/vite": "^24.1.0",
     "@nx/vue": "^23.2.1",
     "@ouds/storybook-theme": "1.0.0",
     "@storybook/addon-docs": "10.6.7",
