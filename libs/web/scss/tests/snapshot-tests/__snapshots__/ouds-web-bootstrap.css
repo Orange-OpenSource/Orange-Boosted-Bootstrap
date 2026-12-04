@@ -12591,22 +12591,22 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-list-item-indicator-size: initial;
   --bs-list-item-column-gap: initial;
   --bs-list-item-bottom-slot-pb: initial;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   padding: calc(8px + var(--bs-list-item-border-width, 0px)) calc(16px - var(--bs-list-item-border-width, 0px)) calc(var(--bs-accordion-content-padding-bottom, 28px) - var(--bs-list-item-border-width, 1px));
   margin: 0;
-  max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-label-medium));
   font-size: var(--bs-font-size-label-medium);
   line-height: var(--bs-font-line-height-label-medium);
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
 }
 .item-accordion-body > p {
-  max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-label-medium));
   font-size: var(--bs-font-size-label-medium);
   line-height: var(--bs-font-line-height-label-medium);
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
-}
-.item-accordion-body > p:last-child {
+  max-width: var(--bs-font-max-width-boxed-text);
   margin-bottom: 0;
 }
 
