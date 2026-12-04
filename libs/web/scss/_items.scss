@@ -140,37 +140,37 @@
 // Texts
 
 .item-overline {
+  @include get-font-size("label-small", false);
   display: block;
   max-width: var(--#{$prefix}font-max-width-boxed-text);
   margin-bottom: 0;
-  @include get-font-size("label-small", false);
   font-weight: $ouds-font-weight-web-label-moderate;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-muted);
 }
 
 .item-label {
+  @include get-font-size("label-large", false);
   display: block;
   max-width: var(--#{$prefix}font-max-width-boxed-text);
   margin-bottom: 0;
-  @include get-font-size("label-large", false);
   font-weight: $ouds-font-weight-web-label-default;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-default);
 }
 
 .item-extra-label {
+  @include get-font-size("label-medium", false);
   display: block;
   max-width: var(--#{$prefix}font-max-width-boxed-text);
   margin-bottom: 0;
-  @include get-font-size("label-medium", false);
   font-weight: $ouds-font-weight-web-label-strong;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-default);
 }
 
 .item-description {
+  @include get-font-size("label-medium", false);
   display: block;
   max-width: var(--#{$prefix}font-max-width-boxed-text);
   margin-bottom: 0;
-  @include get-font-size("label-medium", false);
   font-weight: $ouds-font-weight-web-label-default;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-muted);
 }
@@ -362,6 +362,7 @@
   --#{$prefix}list-item-leading-container-icon-size: #{px-to-rem($ouds-size-icon-with-label-large-size-small)};
   --#{$prefix}list-item-trailing-container-icon-size: #{px-to-rem($ouds-size-icon-with-label-large-size-small)};
   --#{$prefix}accordion-content-padding-bottom: #{$ouds-accordion-space-padding-block-bottom-expand-container-small};
+  --#{$prefix}font-max-width-boxed-text: var(--#{$prefix}font-max-width-label-medium);
 }
 
 
@@ -574,25 +575,25 @@
 
   > .item-accordion > .item-interactive .item-overline,
   > li > .item-accordion > .item-interactive .item-overline { // stylelint-disable-line selector-max-compound-selectors
-    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-small", false);
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
   }
 
   > .item-accordion > .item-interactive .item-label,
   > li > .item-accordion > .item-interactive .item-label { // stylelint-disable-line selector-max-compound-selectors
-    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-large", false);
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
   }
 
   > .item-accordion > .item-interactive .item-description,
   > li > .item-accordion > .item-interactive .item-description { // stylelint-disable-line selector-max-compound-selectors
-    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-medium", false);
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
   }
 
   > .item-accordion > .item-accordion-body > p,
   > li > .item-accordion > .item-accordion-body > p { // stylelint-disable-line selector-max-compound-selectors
-    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-medium", false);
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
   }
 }
