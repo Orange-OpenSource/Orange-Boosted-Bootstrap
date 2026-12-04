@@ -10414,13 +10414,13 @@ ol.bullet-list > li > ol > li > ol > li::before {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
 }
-.item-accordion-body p {
+.item-accordion-body > p {
   font-size: var(--bs-font-size-label-medium);
   line-height: var(--bs-font-line-height-label-medium);
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
 }
-.item-accordion-body p:last-child {
+.item-accordion-body > p:last-child {
   margin-bottom: 0;
 }
 
@@ -10472,6 +10472,38 @@ ol.bullet-list > li > ol > li > ol > li::before {
     --bs-list-item-indicator-size: 1.75rem;
     --bs-accordion-content-padding-bottom: 32px;
   }
+}
+.item-accordion-faq > .item-accordion > .item-interactive .item-overline,
+.item-accordion-faq > li > .item-accordion > .item-interactive .item-overline {
+  max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-small));
+  font-size: var(--bs-font-size-body-small);
+  line-height: var(--bs-font-line-height-body-small);
+  /* rtl:remove */
+  letter-spacing: var(--bs-font-letter-spacing-body-small);
+}
+.item-accordion-faq > .item-accordion > .item-interactive .item-label,
+.item-accordion-faq > li > .item-accordion > .item-interactive .item-label {
+  max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-large));
+  font-size: var(--bs-font-size-body-large);
+  line-height: var(--bs-font-line-height-body-large);
+  /* rtl:remove */
+  letter-spacing: var(--bs-font-letter-spacing-body-large);
+}
+.item-accordion-faq > .item-accordion > .item-interactive .item-description,
+.item-accordion-faq > li > .item-accordion > .item-interactive .item-description {
+  max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-medium));
+  font-size: var(--bs-font-size-body-medium);
+  line-height: var(--bs-font-line-height-body-medium);
+  /* rtl:remove */
+  letter-spacing: var(--bs-font-letter-spacing-body-medium);
+}
+.item-accordion-faq > .item-accordion > .item-accordion-body > p,
+.item-accordion-faq > li > .item-accordion > .item-accordion-body > p {
+  max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-medium));
+  font-size: var(--bs-font-size-body-medium);
+  line-height: var(--bs-font-line-height-body-medium);
+  /* rtl:remove */
+  letter-spacing: var(--bs-font-letter-spacing-body-medium);
 }
 
 .toast {
