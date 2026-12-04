@@ -574,21 +574,25 @@
 
   > .item-accordion > .item-interactive .item-overline,
   > li > .item-accordion > .item-interactive .item-overline { // stylelint-disable-line selector-max-compound-selectors
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-small", false);
   }
 
   > .item-accordion > .item-interactive .item-label,
   > li > .item-accordion > .item-interactive .item-label { // stylelint-disable-line selector-max-compound-selectors
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-large", false);
   }
 
   > .item-accordion > .item-interactive .item-description,
   > li > .item-accordion > .item-interactive .item-description { // stylelint-disable-line selector-max-compound-selectors
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-medium", false);
   }
 
   > .item-accordion > .item-accordion-body > p,
   > li > .item-accordion > .item-accordion-body > p { // stylelint-disable-line selector-max-compound-selectors
+    max-width: var(--#{$prefix}font-max-width-boxed-text);
     @include get-font-size("body-medium", false);
   }
 }

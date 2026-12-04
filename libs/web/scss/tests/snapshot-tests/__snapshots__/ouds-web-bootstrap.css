@@ -12661,6 +12661,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 .item-accordion-faq > .item-accordion > .item-interactive .item-overline,
 .item-accordion-faq > li > .item-accordion > .item-interactive .item-overline {
+  max-width: var(--bs-font-max-width-boxed-text);
   max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-small));
   font-size: var(--bs-font-size-body-small);
   line-height: var(--bs-font-line-height-body-small);
@@ -12669,6 +12670,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 .item-accordion-faq > .item-accordion > .item-interactive .item-label,
 .item-accordion-faq > li > .item-accordion > .item-interactive .item-label {
+  max-width: var(--bs-font-max-width-boxed-text);
   max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-large));
   font-size: var(--bs-font-size-body-large);
   line-height: var(--bs-font-line-height-body-large);
@@ -12677,6 +12679,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 .item-accordion-faq > .item-accordion > .item-interactive .item-description,
 .item-accordion-faq > li > .item-accordion > .item-interactive .item-description {
+  max-width: var(--bs-font-max-width-boxed-text);
   max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-medium));
   font-size: var(--bs-font-size-body-medium);
   line-height: var(--bs-font-line-height-body-medium);
@@ -12685,6 +12688,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 .item-accordion-faq > .item-accordion > .item-accordion-body > p,
 .item-accordion-faq > li > .item-accordion > .item-accordion-body > p {
+  max-width: var(--bs-font-max-width-boxed-text);
   max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-medium));
   font-size: var(--bs-font-size-body-medium);
   line-height: var(--bs-font-line-height-body-medium);
