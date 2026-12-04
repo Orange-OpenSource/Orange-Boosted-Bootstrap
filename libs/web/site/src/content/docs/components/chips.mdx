@@ -205,7 +205,7 @@ To display an icon, add the icon as the last child of the `.chip-interactive`.
     </li>
 
     <li class="chip chip-filter">
-      <input type="checkbox" id="filterWithIcon2" checked />
+      <input type="checkbox" id="filterWithIcon2" />
       <label class="chip-interactive" for="filterWithIcon2">
         Another filter with font icon
         <span class="icon si-settings decorative-2xsmall-icon" aria-hidden="true"></span>
@@ -217,6 +217,14 @@ To display an icon, add the icon as the last child of the `.chip-interactive`.
       <label class="chip-interactive" for="filterWithIcon3">
         Another filter with image
         <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
+      </label>
+    </li>
+
+    <li class="chip chip-filter">
+      <input type="checkbox" id="filterWithIcon4" />
+      <label class="chip-interactive" for="filterWithIcon4">
+        Another filter with image
+        <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
       </label>
     </li>
 
@@ -254,6 +262,14 @@ Make sure to provide an accessible text for each chip.
       <input type="checkbox" id="filterIconOnly3" />
       <label class="chip-interactive chip-icon" for="filterIconOnly3">
         <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
+        <span class="visually-hidden">Delivery</span>
+      </label>
+    </li>
+
+    <li class="chip chip-filter">
+      <input type="checkbox" id="filterIconOnly4" />
+      <label class="chip-interactive chip-icon" for="filterIconOnly4">
+        <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
         <span class="visually-hidden">Delivery</span>
       </label>
     </li>
@@ -411,6 +427,13 @@ To display an icon, add the icon as the first child of the `.chip-interactive`.
       </button>
     </li>
 
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" type="button">
+        <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
+        Suggestion with image
+      </button>
+    </li>
+
   </ul>`} />
 
 #### Icon only
@@ -442,6 +465,13 @@ Make sure to provide an accessible text for each chip.
     <li class="chip chip-suggestion">
       <button class="chip-interactive chip-icon" type="button">
         <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
+        <span class="visually-hidden">Delivered.</span>
+      </button>
+    </li>
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive chip-icon" type="button">
+        <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
         <span class="visually-hidden">Delivered.</span>
       </button>
     </li>
