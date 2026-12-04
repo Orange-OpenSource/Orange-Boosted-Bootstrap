@@ -449,6 +449,7 @@
   }
 
   > .item-interactive {
+    margin-bottom: calc(-1 * $ouds-list-item-border-width-default);
     background-color: transparent;
     border-color: transparent;
 
@@ -508,7 +509,16 @@
   --#{$prefix}list-item-bottom-slot-pb: initial;
 
   padding: calc($ouds-accordion-space-padding-block-top-expand-container + var(--#{$prefix}list-item-border-width, 0px)) calc($ouds-list-item-space-padding-inline - var(--#{$prefix}list-item-border-width, 0px)) calc(var(--#{$prefix}accordion-content-padding-bottom, $ouds-accordion-space-padding-block-bottom-expand-container-default) - var(--#{$prefix}list-item-border-width, $ouds-list-item-border-width-default));
+  margin: 0;
   @include get-font-size("label-medium");
+
+  p {
+    @include get-font-size("label-medium");
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
 }
 
 .item-reverse {

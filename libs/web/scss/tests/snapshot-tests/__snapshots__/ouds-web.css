@@ -10357,6 +10357,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   }
 }
 .item-accordion > .item-interactive {
+  margin-bottom: -1px;
   background-color: transparent;
   border-color: transparent;
 }
@@ -10407,10 +10408,20 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-list-item-column-gap: initial;
   --bs-list-item-bottom-slot-pb: initial;
   padding: calc(8px + var(--bs-list-item-border-width, 0px)) calc(16px - var(--bs-list-item-border-width, 0px)) calc(var(--bs-accordion-content-padding-bottom, 28px) - var(--bs-list-item-border-width, 1px));
+  margin: 0;
   font-size: var(--bs-font-size-label-medium);
   line-height: var(--bs-font-line-height-label-medium);
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
+}
+.item-accordion-body p {
+  font-size: var(--bs-font-size-label-medium);
+  line-height: var(--bs-font-line-height-label-medium);
+  /* rtl:remove */
+  letter-spacing: var(--bs-font-letter-spacing-label-medium);
+}
+.item-accordion-body p:last-child {
+  margin-bottom: 0;
 }
 
 .item-reverse.item-accordion,
