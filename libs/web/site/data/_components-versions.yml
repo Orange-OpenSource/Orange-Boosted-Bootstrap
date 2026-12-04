@@ -1,11 +1,11 @@
 # Components versions
 
 - name: 'accordion-card-item'
-  value: '1.0.0'
+  value: '1.1.1'
 - name: 'accordion-faq'
-  value: '1.0.0'
+  value: '1.0.1'
 - name: 'accordion-list-item'
-  value: '1.0.0'
+  value: '1.1.1'
 - name: 'alert-banner'
   value: '1.0.0'
 - name: 'alert-message'
