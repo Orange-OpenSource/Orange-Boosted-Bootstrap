@@ -1,4 +1,4 @@
-# ADR-0000: Use ADR
+# ADR-0001: Use ADR
 
 Date: 2026-02-13
 
@@ -10,7 +10,7 @@ Accepted
 
 We want to record architectural decisions made in this project independent whether decisions concern the architecture (“architectural decision record”), the code, or other fields.
 
-## Option
+## Options
 
 ### Do not record anything
 

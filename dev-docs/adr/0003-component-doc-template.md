@@ -8,7 +8,7 @@ Accepted
 
 ## Context and Problem Statement
 
-As the structure of our component documentation pages is not written down, we sometime have divergence in organisation.
+As the structure of our component documentation pages is not written down, we sometime have divergence in organization.
 
 ## Decision
 
@@ -16,7 +16,7 @@ Implement a template and stick to it.
 
 ## Consequences
 
-What changes, what we need to do
+Created a template in (../component-doc-template.md), update and keep everything in sync as much as possible.
 
 ## Links
 

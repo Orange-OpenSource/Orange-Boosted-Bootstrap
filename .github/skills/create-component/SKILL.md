@@ -5,7 +5,7 @@ description: 'Step-by-step workflow for creating a new SCSS and/or JavaScript co
 
 # Workflow: Create a New Component
 
-For the end-to-end human workflow, including design research, documentation updates, and review handoffs, see the [component creation guide](../../../dev-docs/component-creation.new.md).
+For the end-to-end human workflow, including design research, documentation updates, and review handoffs, see the [component creation guide](../../../dev-docs/component-creation-guide.md).
 
 ## Before you start
 

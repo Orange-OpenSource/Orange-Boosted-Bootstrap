@@ -19,7 +19,7 @@ In a Figma design page ([create a new design](https://www.figma.com/design/new))
 - Create the documentation page and add it to the relevant `sidebar-components.yml` navigation.
 - Add the component name to the frontmatter types if part of a group
 - Add a new heading with the component name and include `[[comp]]` to generate the component icon.
-- Add an `<Example>` with the default markup and useful variants, such as small, icon, or disabled, where applicable.
+- Add an example in and HTML code fence with the default markup and useful variants, such as small, icon, or disabled, where applicable.
 - Choose the right SCSS file, extending an existing component depending on the context. Start with a clear root class and share custom properties only where needed.
 - Prototype the behavior first. Temporary hard-coded values can help validate an idea, but replace them with the approved tokens before the work is complete. Check the component token definitions and Figma specifications; do not edit generated token files.
 - Compare the implementation with the Figma design. A screenshot overlay tool such as Pixel Perfect Pro can help reveal differences in sizing and alignment (position fixed / opacity / inversion).
@@ -34,7 +34,7 @@ AI can help draft documentation headings and one example per section. You can as
 - Explain each option briefly, including the class or markup needed to apply it. Describe layout, wrapping, and multiline behavior where relevant.
 - Document accessibility requirements in the context of real use cases.
 - For icon variants, include examples with a font icon and, when supported consistently, an image icon.
-- Separate examples within an `<Example>` with a blank line, and add the `buttonLabel` values used by the copy-code and StackBlitz actions.
+- Separate examples within an HTML code fence with a blank line, and add the `buttonLabel` value as metadata used by the copy-code and StackBlitz actions.
 - Update the overview with a card for the component. Do not add a redundant basic example.
 - Use the approved component definitions:
   - Frontmatter:

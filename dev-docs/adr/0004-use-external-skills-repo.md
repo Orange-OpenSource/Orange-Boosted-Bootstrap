@@ -10,7 +10,7 @@ Accepted
 
 Our skills are available on our main repository, meaning that any new installs will download the last modified skills which will not necessarily be compatible with the installed OUDS Web version.
 
-## Option
+## Options
 
 ### Keep the skill on main repo
 
@@ -37,7 +37,7 @@ Our skills are available on our main repository, meaning that any new installs w
 
 ## Decision
 
-Use an external repository for skills. It seems easier to maintain and use, the release can be automated in the future.
+Use an external repository for skills. It seems easier to maintain and use, the release can be automated in the future. Source code of the skills will stay in the main repository to be easily updated at the same time as the "human documentation". It will be exported on each release.
 
 ## Consequences
 

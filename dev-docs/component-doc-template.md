@@ -4,7 +4,7 @@
 
 - Use code fences for examples
 - Separate each components in examples with a carriage return
-- Do not use backticks in code fences
+- Escape backticks in code fences
 
 ## For single components
 

@@ -1,4 +1,4 @@
-# ADR-0005: Stop work Bootstrap compatibility
+# ADR-0005: Stop work on Bootstrap compatibility
 
 Date: 2026-10-01
 
@@ -8,7 +8,7 @@ Accepted
 
 ## Context and Problem Statement
 
-At the start of the project we decided to keep as much as bootstrap compatibility possible behind a `$enable-bootstrap-compat` flag. The rationale was that some project might use external librairies relying on specific Bootstrap naming.
+At the start of the project we decided to keep as much as bootstrap compatibility possible behind a `$enable-bootstrap-compat` flag. The rationale was that some project might use external libraries relying on specific Bootstrap naming.
 
 ## Options
 
@@ -35,7 +35,7 @@ Decided to stop work for now, as no users asked for external libraries compatibi
 
 ## Consequences
 
-We will no longer add Bootstrap compat sections in documentation
-We will no longer use Bootstrap variables in our SCSS
-We will no longer add conditional $enable-bootstrap-compatibility sections in our SCSS and try to "OUDSify" Bootstrap components
-We might remove existing Bootstrap compat elements in a future release
+- We will no longer add Bootstrap compat sections in documentation
+- We will no longer use Bootstrap variables in our SCSS
+- We will no longer add conditional $enable-bootstrap-compatibility sections in our SCSS and try to "OUDSify" Bootstrap components
+- We might remove existing Bootstrap compat elements in a future release

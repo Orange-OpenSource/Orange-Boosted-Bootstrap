@@ -10,7 +10,7 @@ Proposed/Accepted/Deprecated/Superseded
 
 Short context desc
 
-## Option
+## Options
 
 ### Option 1
 

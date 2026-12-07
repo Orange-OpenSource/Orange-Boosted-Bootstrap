@@ -12,7 +12,7 @@ We use `.was-validated` and `:invalid` pseudo-class to mark invalid inputs. This
 This is cumbersome and make us add a lot of code in the CSS, while most developers using client-side framework are using `.is-invalid`.
 Recently the `:user-invalid` pseudo-class become baseline, it is the same as `:invalid` but is activated by the browser only after users interact with the input.
 
-## Option
+## Options
 
 ### Keep `.was-validated`
 
@@ -36,7 +36,7 @@ Recently the `:user-invalid` pseudo-class become baseline, it is the same as `:i
 
 ## Decision
 
-Remove `.was-validated` and `:invalid` in favor or `:user-invalid`, because:
+Remove `.was-validated` and `:invalid` in favor of `:user-invalid`, because:
 
 - it is the future-proof solution
 - it is simpler from a code point of view
