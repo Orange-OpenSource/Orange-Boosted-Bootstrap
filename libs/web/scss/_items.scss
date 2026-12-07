@@ -116,7 +116,7 @@
   row-gap: var(--#{$prefix}list-item-container-row-gap, $ouds-list-item-space-row-gap);
   align-items: flex-end;
   justify-content: center;
-  min-height: var(--#{$prefix}list-item-trailing-container-size, px-to-rem($ouds-list-item-size-asset-medium));
+  height: var(--#{$prefix}list-item-trailing-container-size, px-to-rem($ouds-list-item-size-asset-medium));
   overflow: hidden;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-default);
   white-space: nowrap;

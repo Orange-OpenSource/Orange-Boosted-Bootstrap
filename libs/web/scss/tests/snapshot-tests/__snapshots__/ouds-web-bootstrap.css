@@ -12230,7 +12230,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   row-gap: var(--bs-list-item-container-row-gap, 0px);
   align-items: flex-end;
   justify-content: center;
-  min-height: var(--bs-list-item-trailing-container-size, 1.75rem);
+  height: var(--bs-list-item-trailing-container-size, 1.75rem);
   overflow: hidden;
   color: var(--bs-list-item-disabled-color, var(--bs-color-content-default));
   white-space: nowrap;
