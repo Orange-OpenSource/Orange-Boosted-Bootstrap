@@ -10403,7 +10403,6 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-list-item-trailing-container-size: initial;
   --bs-list-item-leading-container-icon-size: initial;
   --bs-list-item-trailing-container-icon-size: initial;
-  --bs-accordion-content-padding-bottom: initial;
   --bs-list-item-nav-order: initial;
   --bs-list-item-indicator-size: initial;
   --bs-list-item-column-gap: initial;
@@ -10417,6 +10416,9 @@ ol.bullet-list > li > ol > li > ol > li::before {
   line-height: var(--bs-font-line-height-label-medium);
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
+}
+.item-accordion-body > * {
+  --bs-accordion-content-padding-bottom: initial;
 }
 .item-accordion-body > p {
   font-size: var(--bs-font-size-label-medium);
