@@ -178,9 +178,15 @@ Take a regular `<a>` element, add `.icon-link`, and insert an icon on the left o
 
 #### Disabled
 
-Make links look inactive by adding the `aria-disabled="true"` attribute to any `<a>` element. Disabled links have `pointer-events: none` applied to, preventing hover and active states from triggering.
+Make links look inactive by adding the `[aria-disabled="true"]` attribute to any `<a>` element. Disabled links have `pointer-events: none` applied to, preventing hover and active states from triggering.
 
-Disabled links using `<a>` *should not* include the `href` attribute. In case you need to keep the `href`, please refer to [disabled link accessibility warning](#disabled-link-accessibility-warning).
+Disabled links using `<a>` *should not* include the `href` attribute. In case you need to keep the `[href]`, please refer to [disabled link accessibility warning](#disabled-link-accessibility-warning).
+
+Disabled links without the `[href]` attribute must include the `[role="link"]` attribute so that the `[aria-disabled="true"]` attribute can be applied.
+
+<Callout type="info" title="More information">
+  For a detailed explanation on why we need this setup, refer to [this in-depth guide on how to disable links](https://www.scottohara.me/blog/2021/05/28/disabled-links.html).
+</Callout>
 
 <Example buttonLabel="disabled links" code={`<div><a class="link" role="link" aria-disabled="true">This is an example of a disabled link</a></div>
 
@@ -197,10 +203,11 @@ Disabled links using `<a>` *should not* include the `href` attribute. In case yo
 
 ##### Disabled link accessibility warning
 
-To cover cases where you have to keep the `href` attribute on a disabled link, the style on `[aria-disabled="true"]` uses `pointer-events: none` to try to disable the link functionality of `<a>`s. Note that this CSS property is not yet standardized for HTML, but all modern browsers support it. In addition, even in browsers that do support `pointer-events: none`, keyboard navigation remains unaffected, meaning that sighted keyboard users and users of assistive technologies will still be able to activate these links.
+<Callout type="warning" title="Not recommended!">
+  Keeping `[href]` on a disabled link is discouraged; do so only when necessary.
+</Callout>
 
-If the disabled link does not convey any useful information, you can include a `tabindex="-1"` attribute in addition to `aria-disabled="true"` on these links to prevent them from receiving keyboard focus, and use custom JavaScript to disable their functionality altogether.
-However, if the disabled link conveys useful information for users, it must remain focusable and you should not add the `tabindex="-1"` attribute to keep it accessible to keyboard navigation.
+To cover cases where you have to keep the `href` attribute on a disabled link, the style on `[aria-disabled="true"]` uses `pointer-events: none` to try to disable interactivity, this only blocks pointer interaction but not keyboard activation. For links without useful information, add `[tabindex="-1"]` and use JavaScript to disable activation. Keep links that convey useful information focusable.
 
 <Example buttonLabel="disabled links keeping `href` attribute" code={`<div><a href="#" class="link" tabindex="-1" aria-disabled="true">Disabled link without any useful information</a></div>
 
