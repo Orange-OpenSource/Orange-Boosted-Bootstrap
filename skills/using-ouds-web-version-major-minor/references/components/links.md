@@ -74,7 +74,7 @@ Use `.icon-link` with an icon before the text. Icons auto-size to `1em`. For fon
 
 #### Disabled
 
-Add `aria-disabled="true"` to `<a>`. Remove `href` when possible. Uses `pointer-events: none`.
+Add `aria-disabled="true"` to `<a>`. Remove `href` when possible, add `role="link"` in this case.
 
 ```html
 <a class="link" role="link" aria-disabled="true">Disabled link</a>

@@ -2,6 +2,12 @@
 
 > Tip: the [`@ouds/web-migrate`](https://www.npmjs.com/package/@ouds/web-migrate) CLI can automatically update project files across most breaking changes below. Run `npx @ouds/web-migrate "src/**/*.{css,scss,html}"` and review the diff.
 
+## v1.7.0
+
+### Warnings
+
+- **Disabled links**: all `<a aria-disabled="true">` elements without an `href` attribute should have a `role="link"`
+
 ## v1.6.0
 
 ### Breaking changes

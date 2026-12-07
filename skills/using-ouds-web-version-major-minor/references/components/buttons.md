@@ -53,7 +53,7 @@ Add `.btn-icon`. Provide accessible name via `.visually-hidden` or `aria-label`.
 ### Disabled
 
 - `<button>`: add `disabled` attribute
-- `<a>`: add `aria-disabled="true"`, remove `href`
+- `<a>`: add `aria-disabled="true"` and `role="link"`, remove `href`
 
 ### Loading
 
@@ -146,7 +146,7 @@ Add `.btn-icon`:
 
 ### Disabled navigation
 
-- `<a>`: `aria-disabled="true"`, remove `href`
+- `<a>`: `aria-disabled="true"` and `role="link"`, remove `href`
 - `<button>`: `disabled` attribute
 
 ### Colored background
