@@ -438,7 +438,7 @@
   }
 }
 
-.control-item-indicator[role="switch"]:not([type="radio"]) {
+.control-item-indicator[role="switch"] {
   --#{$prefix}switch-track-color: #{$ouds-switch-color-track-unselected};
 
   forced-color-adjust: none;
