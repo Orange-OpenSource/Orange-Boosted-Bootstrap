@@ -24,7 +24,9 @@ const config: StorybookConfig = {
                     .flat()
                     .filter(
                         (plugin: any) =>
-                            !plugin?.name?.startsWith('vite-plugin-static-copy:'),
+                            !plugin?.name?.startsWith(
+                                'vite-plugin-static-copy:',
+                            ),
                     ),
             },
             {
