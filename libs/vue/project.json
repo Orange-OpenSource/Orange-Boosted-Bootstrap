@@ -6,12 +6,9 @@
   "tags": ["lib:vue"],
   "targets": {
     "build": {
-      "executor": "@nx/vite:build",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
-        "outputPath": "dist/libs/vue"
-      },
-      "dependsOn": ["^build"]
+        "outDir": "../../dist/libs/vue"
+      }
     },
     "lint-templates": {
       "executor": "nx:run-commands",

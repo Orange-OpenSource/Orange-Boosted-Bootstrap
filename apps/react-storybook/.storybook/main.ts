@@ -8,7 +8,7 @@ const config: StorybookConfig = {
         name: '@storybook/react-vite',
         options: {
             builder: {
-                viteConfigPath: 'libs/react/vite.config.ts',
+                viteConfigPath: '../../libs/react/vite.config.ts',
             },
         },
     },
@@ -19,14 +19,12 @@ const config: StorybookConfig = {
         mergeConfig(
             {
                 ...config,
-                // libs/react/vite.config.ts copies *.md into its outDir for the npm package.
-                // Under Storybook (absolute outDir outside the app root) the plugin writes to
-                // apps/react-storybook/<absolute path>/…, so drop it for Storybook builds.
+                // Markdown files are copied by the React library build, not Storybook.
                 plugins: (config.plugins ?? [])
                     .flat()
                     .filter(
                         (plugin: any) =>
-                            plugin?.name !== 'nx-copy-assets-plugin',
+                            !plugin?.name?.startsWith('vite-plugin-static-copy:'),
                     ),
             },
             {
