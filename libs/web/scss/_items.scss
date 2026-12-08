@@ -239,9 +239,10 @@
 .disabled {
   --#{$prefix}list-item-disabled-bg: #{$ouds-color-action-support-disabled};
   --#{$prefix}list-item-disabled-border-color: #{$ouds-color-border-muted};
-  --#{$prefix}list-item-disabled-color: #{$ouds-color-action-disabled};
+  --#{$prefix}list-item-disabled-color: #{$ouds-color-content-disabled};
   --#{$prefix}list-item-disabled-opacity: #{$ouds-opacity-disabled};
-  --#{$prefix}list-item-disabled-icon-color: #{$ouds-color-action-disabled};
+  --#{$prefix}list-item-disabled-icon-color: #{$ouds-color-content-disabled};
+  --#{$prefix}list-item-disabled-indicator-color: #{$ouds-color-action-disabled};
   --#{$prefix}list-item-disabled-icon-color-internal: transparent;
   --#{$prefix}list-item-disabled-interactive: none;
 }
@@ -372,7 +373,7 @@
     width: px-to-rem($ouds-list-item-size-asset-small);
     min-height: px-to-rem($ouds-list-item-size-asset-medium);
     content: "";
-    background-color: var(--#{$prefix}list-item-disabled-icon-color, var(--#{$prefix}list-item-chevron-color, $ouds-link-color-chevron-enabled));
+    background-color: var(--#{$prefix}list-item-disabled-indicator-color, var(--#{$prefix}list-item-chevron-color, $ouds-link-color-chevron-enabled));
     mask: var(--#{$prefix}list-item-nav-icon, $list-item-next-icon) center / contain no-repeat;
   }
 
