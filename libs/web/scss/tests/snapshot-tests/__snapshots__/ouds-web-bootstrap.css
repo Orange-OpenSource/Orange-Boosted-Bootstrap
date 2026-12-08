@@ -12342,9 +12342,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
 .disabled {
   --bs-list-item-disabled-bg: var(--bs-color-action-support-disabled);
   --bs-list-item-disabled-border-color: var(--bs-color-border-muted);
-  --bs-list-item-disabled-color: var(--bs-color-action-disabled);
+  --bs-list-item-disabled-color: var(--bs-color-content-disabled);
   --bs-list-item-disabled-opacity: 0.2;
-  --bs-list-item-disabled-icon-color: var(--bs-color-action-disabled);
+  --bs-list-item-disabled-icon-color: var(--bs-color-content-disabled);
+  --bs-list-item-disabled-indicator-color: var(--bs-color-action-disabled);
   --bs-list-item-disabled-icon-color-internal: transparent;
   --bs-list-item-disabled-interactive: none;
 }
@@ -12463,7 +12464,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   width: 1.5rem;
   min-height: 1.75rem;
   content: "";
-  background-color: var(--bs-list-item-disabled-icon-color, var(--bs-list-item-chevron-color, var(--bs-color-content-brand-primary)));
+  background-color: var(--bs-list-item-disabled-indicator-color, var(--bs-list-item-chevron-color, var(--bs-color-content-brand-primary)));
   -webkit-mask: var(--bs-list-item-nav-icon, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='m10.5 18.1 6.2-6.1-6.2-6.1-1.8 1.7L13 12l-4.4 4.4z'/></svg>")) center/contain no-repeat;
   mask: var(--bs-list-item-nav-icon, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='m10.5 18.1 6.2-6.1-6.2-6.1-1.8 1.7L13 12l-4.4 4.4z'/></svg>")) center/contain no-repeat;
 }
