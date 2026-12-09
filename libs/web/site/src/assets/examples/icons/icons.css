@@ -18,9 +18,13 @@
   height: var(--icons-example-size);
   content: "";
   background-color: currentcolor;
+  -webkit-mask-image: var(--icons-example-icon);
   mask-image: var(--icons-example-icon);
+  -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+  -webkit-mask-position: center;
   mask-position: center;
+  -webkit-mask-size: contain;
   mask-size: contain;
 }
 

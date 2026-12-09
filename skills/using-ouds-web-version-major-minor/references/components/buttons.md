@@ -57,14 +57,14 @@ Add `.btn-icon`. Provide accessible name via `.visually-hidden` or `aria-label`.
 
 ### Loading
 
-Add `.loading-indeterminate` or `.loading-determinate` to the button. Include a loader SVG with `.icon` and a `<span role="status">` for screen readers. Set `disabled` while loading.
+Add `.loading-indeterminate` or `.loading-determinate` to the button. Include a loader SVG with a `<span role="status">` for screen readers. Set `disabled` while loading.
 
 For determinate loading, set `--bs-btn-loading-time` CSS variable (e.g. `style="--bs-btn-loading-time: 5s;"`).
 
 ```html
 <button type="button" class="btn btn-default loading-indeterminate" disabled>
   Download file
-  <svg viewBox="0 0 40 40" class="icon loader" aria-hidden="true">
+  <svg viewBox="0 0 40 40" class="loader" aria-hidden="true">
     <circle class="loader-inner" cx="20" cy="20" r="17"></circle>
   </svg>
   <span role="status" class="visually-hidden">Downloading file</span>
