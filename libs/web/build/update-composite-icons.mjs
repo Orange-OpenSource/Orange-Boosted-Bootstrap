@@ -273,6 +273,14 @@ function buildCommentLine(commentPath, version) {
   return `// ${commentPath} v${version}`
 }
 
+function buildComponentBlockCommentLine(commentLine, version) {
+  if (/\bv[0-9.]+/i.test(commentLine)) {
+    return commentLine.replace(/\bv[0-9.]+/i, `v${version}`)
+  }
+
+  return `${commentLine} v${version}`
+}
+
 // --- Main processing per brand ---
 
 /**
@@ -300,6 +308,7 @@ async function processBrand({ packageName, sourceName, iconsRoot, version }) {
   const block = originalContent.slice(bounds.startIndex, bounds.endIndex)
   const lines = block.split(/\r\n|\r|\n/)
   const nextLines = [...lines]
+  nextLines[0] = buildComponentBlockCommentLine(nextLines[0], version)
 
   const iconMap = new Map()
   const identical = []

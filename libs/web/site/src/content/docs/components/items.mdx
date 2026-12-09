@@ -96,8 +96,8 @@ Our items are the equivalent of design `List item`
     <div class="card position-relative h-100">
       <div class="card-top bg-secondary">
         <div class="d-flex align-items-center justify-content-center py-xsmall ratio-16x9" inert>
-          <ul class="item-list item-navigation w-75">
-            <li class="item">
+          <ul class="item-list w-75">
+            <li class="item item-navigation">
               <div class="item-container">
                 <div class="item-content">
                   <div class="item-text-container">
@@ -106,7 +106,7 @@ Our items are the equivalent of design `List item`
                 </div>
               </div>
             </li>
-            <li class="item">
+            <li class="item item-navigation">
               <div class="item-container">
                 <div class="item-content">
                   <div class="item-text-container">
@@ -318,7 +318,7 @@ Here is a list of the different assets that we support in the leading container,
 You can navigate through the different assets using the tabs below.
 
 <Callout type="warning" title="Small item">
-  Please note that the sizes below shouldn't be used in a [small item](#sizes), only the assets without sizing class should be used in small items. The slot shouldn't be used as well in this size.
+  Please note that the leading container size modifiers demonstrated here shouldn't be used in a [small item](#sizes). The slot shouldn't be used as well in this size.
 </Callout>
 
 <AssetsNavTab id="leading">
@@ -352,7 +352,7 @@ You can navigate through the different assets using the tabs below.
     <div class="item-container">
       <div class="item-content">
         <div class="item-leading-container">
-          <div class="item-icon item-status-positive"></div>
+          <p class="item-icon item-status-positive"><span class="visually-hidden">Success</span></p>
         </div>
         <div class="item-text-container">
           <p class="item-label">Label</p>
@@ -439,7 +439,7 @@ Optionally, a slot can be added at the end of the text container using `.item-sl
   Please note that you might want to apply one of our [color utility]([[docsref:/utilities/color]]) to the text elements (except the `.item-label`), to match the badge for example. Be sure not to convey information only through color.
 </Callout>
 
-<Example buttonLabel="item text" class="d-flex flex-column gap-medium" code={`<div class="item">
+<Example buttonLabel="items with text" class="d-flex flex-column gap-medium" code={`<div class="item">
     <div class="item-container">
       <div class="item-content">
         <div class="item-text-container">
@@ -504,7 +504,7 @@ Here is a list of the different assets that we support in the trailing container
 You can navigate through the different assets using the tabs below.
 
 <Callout type="warning" title="Small item">
-  Please note that the sizes below shouldn't be used in a [small item](#sizes). The slot shouldn't be used as well in this size.
+  Please note that the trailing container size modifiers demonstrated here shouldn't be used in a [small item](#sizes). The slot shouldn't be used as well in this size.
 </Callout>
 
 <AssetsNavTab id="trailing">
@@ -579,7 +579,7 @@ You can navigate through the different assets using the tabs below.
           <p class="item-label">Label</p>
         </div>
         <div class="item-trailing-container">
-          <span class="badge badge-large"></span>
+          <p class="badge badge-large"></p>
         </div>
       </div>
     </div>
@@ -636,7 +636,7 @@ You can navigate through the different assets using the tabs below.
           <p class="item-label">Label</p>
         </div>
         <div class="item-trailing-container">
-          <div class="item-icon item-status-warning"></div>
+          <div class="item-icon item-status-warning"><span class="visually-hidden">Warning</span></div>
         </div>
       </div>
     </div>
@@ -769,7 +769,7 @@ Optionally, a helper text can be added below the main `.item-container` containe
 
 ### Background
 
-By default, [card items](#card-items) have a background-color, while [list items](#list-items) don't. This behavior can be modified by using `.item-no-bg` or `.item-bg` on the `.item` or `.item-list` container. These modifiers only modify the no interaction background of the items.
+By default, [card items](#card-items) have a background-color, while [list items](#list-items) don't. This behavior can be modified by using `.item-no-bg` or `.item-bg` on the `.item` or `.item-list` container.
 
 <Example buttonLabel="items with background modifications" class="d-flex flex-column gap-medium" code={`<!-- Card -->
   <div class="item item-navigation item-no-bg">
@@ -850,7 +850,7 @@ You can remove the divider by using `.item-no-divider` on the `.item` or `.item-
 ### Outlined
 
 <Callout type="warning" title="Card item only" action="Card item" actionHref="#card-items">
-  Since the [list items](#list-items) are sticked, this variant should only be used on [card items](#card-items).
+  Since the [list items](#list-items) are sticked together, this variant should only be used on [card items](#card-items).
 </Callout>
 
 By default every item comes with a divider. The divider may be removed or transformed into an outline using `.item-outlined` and/or `.item-no-outline` on the `.item` element or any ancestors. `.item-no-divider` can also be applied for another rendering.
@@ -894,7 +894,7 @@ Rounded corners items is a project-wide option therefore all your items should e
   [Items in a list](#list-items) won't have rounded corners even using this class.
 </Callout>
 
-<Example buttonLabel="rounded items" class="bd-btn-example" code={`<div class="use-rounded-corner-items">
+<Example buttonLabel="rounded items" class="d-flex flex-column gap-medium" code={`<div class="use-rounded-corner-items">
 
     <!-- Card -->
     <div class="item mb-medium">
@@ -986,7 +986,7 @@ You may handle on your own the [slots](#slots) regarding accessibility and desig
 
 <SkeletonRedirect component="item" />
 
-<Example buttonLabel="item skeleton" class="d-flex flex-column gap-medium" code={`<div aria-busy="true" inert>
+<Example buttonLabel="item skeleton" code={`<div aria-busy="true" inert>
     <div class="item">
       <div class="item-container">
         <div class="item-content">
