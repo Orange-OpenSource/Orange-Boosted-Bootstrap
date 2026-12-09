@@ -25,7 +25,7 @@
     position: relative;
     display: block;
     flex-shrink: 0;
-    width: px-to-rem($ouds-alert-size-asset);
+    min-width: px-to-rem($ouds-alert-size-asset);
     height: px-to-rem($ouds-alert-size-asset);
     color: var(--#{$prefix}alert-icon-color);
 

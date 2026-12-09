@@ -11766,7 +11766,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   position: relative;
   display: block;
   flex-shrink: 0;
-  width: 1.5rem;
+  min-width: 1.5rem;
   height: 1.5rem;
   color: var(--bs-alert-icon-color);
 }
