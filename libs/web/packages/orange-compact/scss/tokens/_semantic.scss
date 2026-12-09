@@ -1,8 +1,8 @@
 // Semantic applications
 // Depends on raw primitive values
-// OUDS Core tokens version 1.11.0
+// OUDS Core tokens version 1.12.0
 // Orange Compact Core tokens version 1.2.0
-// Orange Compact System tokens version 2.7.0
+// Orange Compact System tokens version 2.8.0
 
 // Border
 
@@ -226,14 +226,6 @@ $ouds-color-content-status-accent-dark: $core-orange-color-orange-500 !default;
 $ouds-color-content-status-accent-light: $core-orange-color-orange-550 !default;
 $ouds-color-content-status-info-dark: $core-ouds-color-functional-dodger-blue-300 !default;
 $ouds-color-content-status-info-light: $core-ouds-color-functional-dodger-blue-700 !default;
-$ouds-color-content-status-inverse-info-dark: $core-ouds-color-functional-dodger-blue-700 !default;
-$ouds-color-content-status-inverse-info-light: $core-ouds-color-functional-dodger-blue-300 !default;
-$ouds-color-content-status-inverse-negative-dark: $core-ouds-color-functional-scarlet-600 !default;
-$ouds-color-content-status-inverse-negative-light: $core-ouds-color-functional-scarlet-300 !default;
-$ouds-color-content-status-inverse-positive-dark: $core-ouds-color-functional-malachite-750 !default;
-$ouds-color-content-status-inverse-positive-light: $core-ouds-color-functional-malachite-300 !default;
-$ouds-color-content-status-inverse-warning-dark: $core-ouds-color-functional-sun-750 !default;
-$ouds-color-content-status-inverse-warning-light: $core-ouds-color-functional-sun-300 !default;
 $ouds-color-content-status-negative-dark: $core-ouds-color-functional-scarlet-300 !default;
 $ouds-color-content-status-negative-light: $core-ouds-color-functional-scarlet-600 !default;
 $ouds-color-content-status-positive-dark: $core-ouds-color-functional-malachite-300 !default;
@@ -245,8 +237,6 @@ $ouds-color-opacity-lower-light: $core-ouds-color-opacity-black-80 !default;
 $ouds-color-opacity-lowest-dark: $core-ouds-color-opacity-white-40 !default;
 $ouds-color-opacity-lowest-light: $core-ouds-color-opacity-black-40 !default;
 $ouds-color-opacity-transparent-dark: $core-ouds-color-opacity-white-0 !default;
-$ouds-color-opacity-transparent-inverse-dark: $core-ouds-color-opacity-black-0 !default;
-$ouds-color-opacity-transparent-inverse-light: $core-ouds-color-opacity-white-0 !default;
 $ouds-color-opacity-transparent-light: $core-ouds-color-opacity-black-0 !default;
 $ouds-color-overlay-backdrop-dark: $core-ouds-color-opacity-black-680 !default;
 $ouds-color-overlay-backdrop-light: $core-ouds-color-opacity-black-680 !default;
@@ -254,10 +244,10 @@ $ouds-color-overlay-drag-dark: $core-ouds-color-opacity-white-80 !default;
 $ouds-color-overlay-drag-light: $core-ouds-color-opacity-black-40 !default;
 $ouds-color-overlay-dropdown-dark: $core-ouds-color-functional-gray-dark-560 !default;
 $ouds-color-overlay-dropdown-light: $core-ouds-color-functional-white !default;
-$ouds-color-overlay-floating-dark: $core-ouds-color-functional-gray-dark-560 !default;
-$ouds-color-overlay-floating-light: $core-ouds-color-functional-white !default;
 $ouds-color-overlay-modal-sheet-dark: $core-ouds-color-functional-gray-dark-720 !default;
 $ouds-color-overlay-modal-sheet-light: $core-ouds-color-functional-white !default;
+$ouds-color-overlay-sticky-dark: $core-ouds-color-functional-gray-dark-560 !default;
+$ouds-color-overlay-sticky-light: $core-ouds-color-functional-white !default;
 $ouds-color-overlay-tooltip-dark: $core-ouds-color-functional-gray-dark-560 !default;
 $ouds-color-overlay-tooltip-light: $core-ouds-color-functional-gray-dark-720 !default;
 $ouds-color-surface-brand-primary-dark: $core-orange-color-orange-500 !default;
@@ -719,7 +709,9 @@ $ouds-space-fixed-xlarge: $core-ouds-dimension-400 !default;
 $ouds-space-fixed-xsmall: $core-ouds-dimension-100 !default;
 $ouds-space-column-gap-2xlarge: $ouds-dimension-3xsmall !default;
 $ouds-space-column-gap-2xsmall: $ouds-dimension-10xsmall !default;
+$ouds-space-column-gap-3xlarge: $ouds-dimension-2xsmall !default;
 $ouds-space-column-gap-3xsmall: $ouds-dimension-11xsmall !default;
+$ouds-space-column-gap-4xlarge: $ouds-dimension-xsmall !default;
 $ouds-space-column-gap-large: $ouds-dimension-5xsmall !default;
 $ouds-space-column-gap-medium: $ouds-dimension-6xsmall !default;
 $ouds-space-column-gap-none: $ouds-dimension-none !default;

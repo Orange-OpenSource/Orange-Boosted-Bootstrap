@@ -1,8 +1,8 @@
 // Raw primitive values
 // Insertion of brand foundations
-// OUDS Core tokens version 1.11.0
+// OUDS Core tokens version 1.12.0
 // Orange Compact Core tokens version 1.2.0
-// Orange Compact System tokens version 2.7.0
+// Orange Compact System tokens version 2.8.0
 
 // Border
 
@@ -285,11 +285,13 @@ $core-ouds-dimension-7000: $core-ouds-dimension-base * 180 !default; // 720px
 $core-ouds-dimension-8000: $core-ouds-dimension-base * 200 !default; // 800px
 $core-ouds-dimension-9000: $core-ouds-dimension-base * 220 !default; // 880px
 $core-ouds-dimension-11000: $core-ouds-dimension-base * 260 !default; // 1040px
+$core-ouds-dimension-n50: $core-ouds-dimension-base * -1 !default; // -4px
 $core-ouds-dimension-out-of-system-25: $core-ouds-dimension-base * .25 !default; // 1px
 $core-ouds-dimension-out-of-system-50: $core-ouds-dimension-base * .5 !default; // 2px
 $core-ouds-dimension-out-of-system-75: $core-ouds-dimension-base * .75 !default; // 3px
 $core-ouds-dimension-out-of-system-150: $core-ouds-dimension-base * 1.5 !default; // 6px
 $core-ouds-dimension-out-of-system-250: $core-ouds-dimension-base * 2.5 !default; // 10px
+$core-ouds-dimension-out-of-system-n50: $core-ouds-dimension-base * -.5 !default; // -2px
 // scss-docs-end ouds-raw-dimension
 
 // Effect
@@ -333,7 +335,7 @@ $core-ouds-elevation-y-600: 20px !default;
 $core-orange-font-family-brand-default: "Helvetica Neue" !default;
 $core-ouds-font-family-monospace-courier-new: "Courier New" !default;
 $core-ouds-font-family-monospace-menlo: "Menlo" !default;
-$core-ouds-font-family-monospace-monaco: "Monaco" !default;
+$core-ouds-font-family-monospace-roboto-mono: "Roboto Mono" !default;
 $core-ouds-font-family-monospace-sf-mono: "SF Mono" !default;
 $core-ouds-font-family-system-arial: "Arial" !default;
 $core-ouds-font-family-system-helvetica: "Helvetica" !default;
