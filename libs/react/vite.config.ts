@@ -3,12 +3,19 @@ import react from '@vitejs/plugin-react';
 import * as path from 'path';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+import { viteStaticCopy } from 'vite-plugin-static-copy';
 
 export default defineConfig(() => ({
     root: __dirname,
     cacheDir: '../../node_modules/.vite/libs/react',
     plugins: [
         react(),
+        viteStaticCopy({
+            targets: [{ src: '*.md', dest: '.' }],
+            watch: {
+                reloadPageOnChange: true,
+            },
+        }),
         dts({
             entryRoot: 'src',
             tsconfigPath: path.join(__dirname, 'tsconfig.lib.json'),

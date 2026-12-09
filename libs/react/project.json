@@ -3,15 +3,19 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/react/src",
   "projectType": "library",
+  "release": {
+    "version": {
+      "manifestRootsToUpdate": ["dist/{projectRoot}"],
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
+    }
+  },
   "tags": ["lib:react"],
   "targets": {
     "build": {
-      "executor": "@nx/vite:build",
-      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
       "options": {
-        "outputPath": "dist/libs/react"
-      },
-      "dependsOn": ["^build"]
+        "outDir": "../../dist/libs/react"
+      }
     },
     "test": {
       "executor": "nx:run-commands",
@@ -25,13 +29,6 @@
       "options": {
         "packageRoot": "dist/{projectRoot}"
       }
-    }
-  },
-  "release": {
-    "version": {
-      "manifestRootsToUpdate": ["dist/{projectRoot}"],
-      "currentVersionResolver": "git-tag",
-      "fallbackCurrentVersionResolver": "disk"
     }
   }
 }

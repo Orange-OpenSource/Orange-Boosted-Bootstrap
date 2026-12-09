@@ -6,47 +6,38 @@
   "tags": ["app:react"],
   "targets": {
     "serve": {
-      "executor": "@nx/storybook:storybook",
       "options": {
         "port": 4400,
-        "configDir": "apps/react-storybook/.storybook"
+        "config-dir": ".storybook"
       },
       "configurations": {
         "ci": {
-          "quiet": true
+          "args": ["--quiet"]
         }
       }
     },
     "storybook": {
-      "executor": "@nx/storybook:storybook",
+      "executor": "nx:run-commands",
+      "continuous": true,
       "options": {
-        "port": 4400,
-        "configDir": "apps/react-storybook/.storybook"
+        "command": "npx nx run @ouds/react-storybook:serve"
       },
       "configurations": {
         "ci": {
-          "quiet": true
+          "command": "npx nx run @ouds/react-storybook:serve:ci"
         }
       }
     },
     "build": {
-      "executor": "@nx/storybook:build",
-      "outputs": ["{options.outputDir}"],
-      "options": {
-        "outputDir": "dist/apps/react-storybook",
-        "configDir": "apps/react-storybook/.storybook"
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
-      },
       "dependsOn": [
         {
           "projects": ["@ouds/react"],
           "target": "build"
         }
-      ]
+      ],
+      "options": {
+        "output-dir": "../../dist/apps/react-storybook"
+      }
     },
     "static": {
       "executor": "@nx/web:file-server",

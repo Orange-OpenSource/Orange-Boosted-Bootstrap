@@ -5,48 +5,39 @@
   "projectType": "application",
   "tags": ["app:vue"],
   "targets": {
-    "storybook": {
-      "executor": "@nx/storybook:storybook",
+    "serve": {
       "options": {
         "port": 4400,
-        "configDir": "apps/vue-storybook/.storybook"
+        "config-dir": ".storybook"
       },
       "configurations": {
         "ci": {
-          "quiet": true
+          "args": ["--quiet"]
         }
       }
     },
-    "serve": {
-      "executor": "@nx/storybook:storybook",
+    "storybook": {
+      "executor": "nx:run-commands",
+      "continuous": true,
       "options": {
-        "port": 4400,
-        "configDir": "apps/vue-storybook/.storybook"
+        "command": "npx nx run @ouds/vue-storybook:serve"
       },
       "configurations": {
         "ci": {
-          "quiet": true
+          "command": "npx nx run @ouds/vue-storybook:serve:ci"
         }
       }
     },
     "build": {
-      "executor": "@nx/storybook:build",
-      "outputs": ["{options.outputDir}"],
-      "options": {
-        "outputDir": "dist/apps/vue-storybook",
-        "configDir": "apps/vue-storybook/.storybook"
-      },
-      "configurations": {
-        "ci": {
-          "quiet": true
-        }
-      },
       "dependsOn": [
         {
           "projects": ["@ouds/vue"],
           "target": "build"
         }
-      ]
+      ],
+      "options": {
+        "output-dir": "../../dist/apps/vue-storybook"
+      }
     },
     "static": {
       "executor": "@nx/web:file-server",

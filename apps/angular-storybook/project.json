@@ -21,6 +21,7 @@
     },
     "serve": {
       "executor": "@storybook/angular:start-storybook",
+      "continuous": true,
       "options": {
         "port": 4400,
         "configDir": "apps/angular-storybook/.storybook",
@@ -36,10 +37,15 @@
         "ci": {
           "quiet": true
         }
+      },
+      "readyWhen": {
+        "port": "{env.SBCONFIG_PORT ?? options.port ?? 9009}",
+        "host": "{env.SBCONFIG_HOSTNAME ?? options.host ?? localhost}"
       }
     },
     "storybook": {
       "executor": "@storybook/angular:start-storybook",
+      "continuous": true,
       "options": {
         "port": 4400,
         "configDir": "apps/angular-storybook/.storybook",
@@ -55,11 +61,21 @@
         "ci": {
           "quiet": true
         }
+      },
+      "readyWhen": {
+        "port": "{env.SBCONFIG_PORT ?? options.port ?? 9009}",
+        "host": "{env.SBCONFIG_HOSTNAME ?? options.host ?? localhost}"
       }
     },
     "build": {
       "executor": "@storybook/angular:build-storybook",
       "outputs": ["{options.outputDir}"],
+      "dependsOn": [
+        {
+          "projects": ["@ouds/ts-core", "@ouds/angular"],
+          "target": "build"
+        }
+      ],
       "options": {
         "outputDir": "dist/apps/angular-storybook",
         "configDir": "apps/angular-storybook/.storybook",
@@ -75,13 +91,7 @@
         "ci": {
           "quiet": true
         }
-      },
-      "dependsOn": [
-        {
-          "projects": ["@ouds/ts-core", "@ouds/angular"],
-          "target": "build"
-        }
-      ]
+      }
     },
     "static": {
       "executor": "@nx/web:file-server",

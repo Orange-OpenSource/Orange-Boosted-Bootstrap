@@ -32,7 +32,22 @@
     "test": {
       "inputs": ["default"],
       "cache": true
-    }
+    },
+    "build": [
+      {
+        "filter": {
+          "plugin": "@nx/storybook/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "args": ["--quiet"]
+          }
+        },
+        "options": {
+          "config-dir": ".storybook"
+        }
+      }
+    ]
   },
   "plugins": [
     {
@@ -40,7 +55,61 @@
       "options": {
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/storybook/plugin",
+      "options": {
+        "buildStorybookTargetName": "build",
+        "serveStorybookTargetName": "serve",
+        "staticStorybookTargetName": "static-storybook",
+        "testStorybookTargetName": "test-storybook"
+      },
+      "include": ["apps/react-storybook/**/*"]
+    },
+    {
+      "plugin": "@nx/storybook/plugin",
+      "options": {
+        "buildStorybookTargetName": "build",
+        "serveStorybookTargetName": "serve",
+        "staticStorybookTargetName": "static-storybook",
+        "testStorybookTargetName": "test-storybook"
+      },
+      "include": ["apps/vue-storybook/**/*"]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      }
+    },
+    {
+      "plugin": "@nx/js/typescript",
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        }
+      }
+    },
+    {
+      "plugin": "@nx/vite/plugin",
+      "options": {
+        "devTargetName": "dev",
+        "typecheckTargetName": "typecheck",
+        "buildTargetName": "build",
+        "serveTargetName": "serve",
+        "previewTargetName": "preview",
+        "serveStaticTargetName": "serve-static"
+      },
+      "include": [
+        "libs/icons/**/*",
+        "libs/react/**/*",
+        "libs/ts-core/**/*",
+        "libs/vue/**/*"
+      ]
     }
   ],
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  }
 }
