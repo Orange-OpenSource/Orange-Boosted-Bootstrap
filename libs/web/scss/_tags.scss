@@ -18,7 +18,6 @@
   --#{$prefix}tag-border-width: 0px;
   --#{$prefix}tag-background-color: #{$ouds-color-surface-inverse-high};
   --#{$prefix}tag-asset-color: currentcolor;
-  --#{$prefix}tag-warning-external-icon: var(--#{$prefix}alert-warning-icon);
 
   position: relative;
   display: inline-flex;
@@ -150,7 +149,7 @@
   }
 
   &.tag-warning:not(.tag-muted) .tag-status-icon {
-    mask-image: escape-svg(var(--#{$prefix}tag-warning-external-icon));
+    mask-image: escape-svg(var(--#{$prefix}alert-warning-icon));
   }
 
   &.tag-warning.tag-muted .tag-status-icon {
@@ -172,7 +171,7 @@
 
     &::before {
       background-color: var(--#{$prefix}icon-color-content-status-warning-external-shape);
-      mask-image: escape-svg(var(--#{$prefix}tag-warning-external-icon));
+      mask-image: escape-svg(var(--#{$prefix}alert-warning-icon));
     }
 
     &::after {

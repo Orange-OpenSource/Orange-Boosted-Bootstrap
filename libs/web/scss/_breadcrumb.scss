@@ -3,7 +3,6 @@
   // OUDS mod: no breadcrumb-color, breadcrumb-padding-x, breadcrumb-padding-y, breadcrumb-margin-bottom, breadcrumb-font-size, breadcrumb-font-weight, breadcrumb-bg, breadcrumb-border-radius, breadcrumb-item-padding-x, breadcrumb-item-active-color
 
   // Additional OUDS variables
-  --#{$prefix}breadcrumb-item-gap: #{$ouds-breadcrumb-space-column-gap-links};
   // End mod
   // scss-docs-end breadcrumb-css-vars
 
@@ -14,8 +13,8 @@
   .breadcrumb-item {
     display: none;
     align-items: center;
-    min-width: calc(#{$ouds-link-size-min-width} + 2 * var(--#{$prefix}breadcrumb-item-gap) + $ouds-breadcrumb-size-icon); // overrides children links implied width see https://css-tricks.com/flexbox-truncated-text/
-    padding-right: var(--#{$prefix}breadcrumb-item-gap);
+    min-width: calc(#{$ouds-link-size-min-width} + 2 * $ouds-breadcrumb-space-column-gap-links + $ouds-breadcrumb-size-icon); // overrides children links implied width see https://css-tricks.com/flexbox-truncated-text/
+    padding-right: $ouds-breadcrumb-space-column-gap-links;
     white-space: nowrap;
 
     // The separator between breadcrumbs
@@ -24,7 +23,7 @@
       flex-shrink: 0;
       width: $ouds-breadcrumb-size-icon;
       height: $ouds-breadcrumb-size-icon;
-      margin-left: var(--#{$prefix}breadcrumb-item-gap);
+      margin-left: $ouds-breadcrumb-space-column-gap-links;
       color: $ouds-color-content-default;
       content: "";
       background-color: currentcolor;
