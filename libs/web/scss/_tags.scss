@@ -26,6 +26,7 @@
 
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   gap: var(--#{$prefix}tag-asset-gap);
   align-items: center;
   min-width: var(--#{$prefix}tag-min-width);
