@@ -92,9 +92,7 @@
 
 // Suggestion chip specific style
 .chip-suggestion .chip-interactive:where(:has(.icon)) {
-  &:where(:has(.icon)) {
-    --#{$prefix}chip-padding-start: #{$ouds-chip-space-padding-inline-icon};
-  }
+  --#{$prefix}chip-padding-start: #{$ouds-chip-space-padding-inline-icon};
 }
 
 // Filter chip specific style that handles images, focus-visible and disabled states
