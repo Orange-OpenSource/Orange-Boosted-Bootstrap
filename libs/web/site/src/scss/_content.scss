@@ -33,7 +33,6 @@
   // Override Bootstrap defaults
   > .table,
   > .table-responsive .table {
-    // OUDS mod: remove a lot of rules to keep our basic rendering
 
     // Prevent breaking of code
     code {
@@ -41,7 +40,6 @@
     }
   }
 
-  // OUDS mod
   > .table-typography {
     white-space: nowrap;
 
@@ -56,7 +54,6 @@
     line-height: 1.5;
     border: var(--bs-color-border-emphasized) dashed calc(var(--bs-border-width) * .5);
   }
-  // End mod
 }
 
 .table-options {
@@ -71,8 +68,6 @@
 }
 
 .table-swatches {
-  // OUDS mod: no `th`
-
   td code {
     white-space: nowrap;
   }
@@ -115,27 +110,18 @@
 
 .bd-title {
   --bs-heading-color: var(--bs-emphasis-color);
-  @include get-font-size("display-small"); // OUDS mod: instead of `3rem`
+  @include get-font-size("display-small");
 }
 
 .bd-subtitle > p {
-  @include get-font-size("heading-small"); // OUDS mod: instead of `1.5rem`
+  @include get-font-size("heading-small");
   font-weight: 400;
 }
 
-// OUDS mod: no `.bi`
-
-// OUDS mod: no `.border-lg-start`
-
-// OUDS mod: no `.bd-summary-link`
-
-// OUDS mod
 .bd-text-wrap-balance {
   text-wrap: balance;
 }
-// End mod
 
-// OUDS mod: some values have been changed in the following `custom-color-mode` and `.btn-dropdown` is used instead of `.btn-secondary`
 // scss-docs-start custom-color-mode
 [data-bs-theme="blue"] {
   --bs-body-color: var(--bs-color-always-black);

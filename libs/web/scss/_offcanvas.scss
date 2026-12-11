@@ -41,7 +41,6 @@
       display: flex;
       flex-direction: column;
       max-width: 100%;
-      // OUDS mod: no color
       visibility: hidden;
       background-color: var(--#{$prefix}offcanvas-bg);
       background-clip: padding-box;
@@ -128,11 +127,11 @@
 
 .offcanvas-backdrop {
   // scss-docs-start offcanvas-backdrop-css-vars
-  --#{$prefix}offcanvas-backdrop-bg: #{$offcanvas-backdrop-bg}; // OUDS mod
-  --#{$prefix}offcanvas-backdrop-opacity: #{$offcanvas-backdrop-opacity}; // OUDS mod
-  --#{$prefix}offcanvas-backdrop-zindex: #{$zindex-offcanvas-backdrop}; // OUDS mod
+  --#{$prefix}offcanvas-backdrop-bg: #{$offcanvas-backdrop-bg};
+  --#{$prefix}offcanvas-backdrop-opacity: #{$offcanvas-backdrop-opacity};
+  --#{$prefix}offcanvas-backdrop-zindex: #{$zindex-offcanvas-backdrop};
   // scss-docs-end offcanvas-backdrop-css-vars
-  @include overlay-backdrop(var(--#{$prefix}offcanvas-backdrop-zindex), var(--#{$prefix}offcanvas-backdrop-bg), var(--#{$prefix}offcanvas-backdrop-opacity)); // OUDS mod
+  @include overlay-backdrop(var(--#{$prefix}offcanvas-backdrop-zindex), var(--#{$prefix}offcanvas-backdrop-bg), var(--#{$prefix}offcanvas-backdrop-opacity));
 }
 
 .offcanvas-header {
@@ -141,11 +140,10 @@
   padding: var(--#{$prefix}offcanvas-padding-y) var(--#{$prefix}offcanvas-padding-x);
 
   .btn-close {
-    // OUDS mod: no extra padding rule
     // Split properties to avoid invalid calc() function if value is 0
-    margin-top: 0; // OUDS mod: instead of `calc(-.5 * var(--#{$offcanvas-padding-y));`
-    margin-right: 0; // OUDS mod: instead of `calc(-.5 * var(--#{$offcanvas-padding-x));`
-    margin-bottom: 0; // OUDS mod: instead of `calc(-.5 * var(--#{$offcanvas-padding-y));`
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
     margin-left: auto;
   }
 }
@@ -153,12 +151,12 @@
 .offcanvas-title {
   margin-bottom: 0;
   line-height: var(--#{$prefix}offcanvas-title-line-height);
-  color: var(--#{$prefix}offcanvas-color); // OUDS mod
+  color: var(--#{$prefix}offcanvas-color);
 }
 
 .offcanvas-body {
   flex-grow: 1;
   padding: var(--#{$prefix}offcanvas-padding-y) var(--#{$prefix}offcanvas-padding-x);
   overflow-y: auto;
-  color: var(--#{$prefix}offcanvas-color); // OUDS mod
+  color: var(--#{$prefix}offcanvas-color);
 }

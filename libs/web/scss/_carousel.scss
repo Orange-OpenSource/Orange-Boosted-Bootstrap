@@ -86,7 +86,7 @@
 
 .carousel-control-prev,
 .carousel-control-next {
-  --#{$prefix}control-bg: #{rgba($carousel-indicator-active-bg, .5)}; // OUDS mod
+  --#{$prefix}control-bg: #{rgba($carousel-indicator-active-bg, .5)};
   position: absolute;
   top: 0;
   bottom: 0;
@@ -100,22 +100,19 @@
   color: $carousel-control-color;
   text-align: center;
   background: none;
-  // OUDS mod: no filter
   border: 0;
-  outline: 0; // OUDS mod
-  box-shadow: none; // OUDS mod
+  outline: 0;
+  box-shadow: none;
   opacity: $carousel-control-opacity;
   @include transition($carousel-control-transition);
 
-  // Hover state - OUDS mod: no focus state
   &:hover {
-    --#{$prefix}control-bg: #{color-contrast($carousel-indicator-active-bg)}; // OUDS mod
+    --#{$prefix}control-bg: #{color-contrast($carousel-indicator-active-bg)};
     color: color-contrast($carousel-control-color);
     text-decoration: none;
     opacity: $carousel-control-hover-opacity;
   }
 
-  // OUDS mod
   &:disabled,
   &[aria-disabled] {
     color: $gray-700;
@@ -134,7 +131,6 @@
     }
   }
   // scss-docs-end focus-visible-carousel
-  // End mod
 }
 
 .carousel-control-prev {
@@ -150,12 +146,10 @@
 .carousel-control-prev-icon,
 .carousel-control-next-icon {
   display: inline-block;
-  background-color: var(--#{$prefix}control-bg); // OUDS mod
+  background-color: var(--#{$prefix}control-bg);
   @include border-radius(50%, 50%);
-  @include button-icon($carousel-control-icon-bg, $carousel-control-icon-width, $size: $carousel-control-icon-size, $position: calc(50% - $spacer * .1) 50%); // OUDS mod
+  @include button-icon($carousel-control-icon-bg, $carousel-control-icon-width, $size: $carousel-control-icon-size, $position: calc(50% - $spacer * .1) 50%);
 }
-
-// OUDS mod
 
 /* rtl:begin:remove */
 .carousel-control-next-icon {
@@ -170,8 +164,6 @@
 }
 */
 
-// End mod
-
 // Optional indicator pips/controls
 //
 // Add a container (such as a list) with the following class and add an item (ideally a focusable control,
@@ -181,15 +173,15 @@
 .carousel-indicators {
   position: absolute;
   bottom: 0;
-  left: 50%; // OUDS mod
+  left: 50%;
   z-index: 2;
   display: flex;
   justify-content: center;
-  padding: $carousel-indicators-padding-y 0; // OUDS mod
-  margin-bottom: $carousel-indicators-margin-bottom; // OUDS mod
-  background: rgba($carousel-indicator-active-bg, .5); // OUDS mod
-  transform: translateX(-50%); // OUDS mod
-  @include border-radius($spacer, $spacer); // OUDS mod
+  padding: $carousel-indicators-padding-y 0;
+  margin-bottom: $carousel-indicators-margin-bottom;
+  background: rgba($carousel-indicator-active-bg, .5);
+  transform: translateX(-50%);
+  @include border-radius($spacer, $spacer);
 
   [data-bs-target] {
     box-sizing: content-box;
@@ -201,13 +193,11 @@
     margin-left: $carousel-indicator-spacer;
     text-indent: -999px;
     cursor: pointer;
-    background-color: $carousel-control-color; // OUDS mod: instead of var(--#{$prefix}carousel-indicator-active-bg)
+    background-color: $carousel-control-color;
     border: 0;
-    // OUDS mod: use our own target-size() mixin instead of transparent borders
     opacity: $carousel-indicator-opacity;
     @include transition($carousel-indicator-transition);
 
-    // OUDS mod
     @include border-radius(50%, 50%);
     @include target-size($carousel-indicator-hit-area-height);
 
@@ -338,7 +328,6 @@
     transform: none;
   }
 }
-// End mod
 
 // Optional captions
 //
@@ -349,9 +338,7 @@
   right: (100% - $carousel-caption-width) * .5;
   bottom: $carousel-caption-spacer;
   left: (100% - $carousel-caption-width) * .5;
-  padding: $carousel-caption-padding-y $carousel-caption-padding-x; // OUDS mod
-  color: $carousel-caption-color; // OUDS mod: instead of var(--#{$prefix}carousel-caption-color)
-  background-color: $carousel-caption-bg; // OUDS mod
+  padding: $carousel-caption-padding-y $carousel-caption-padding-x;
+  color: $carousel-caption-color;
+  background-color: $carousel-caption-bg;
 }
-
-// OUDS mod: no specific rules for dark carousel or dark mode carousel

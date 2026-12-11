@@ -13,14 +13,14 @@
 
   &:focus-visible {
     outline: 0;
-    box-shadow: none; // OUDS mod
+    box-shadow: none;
 
     // Pseudo-elements must be split across multiple rulesets to have an effect.
     &::-webkit-slider-thumb {
-      @include focus-visible(); // OUDS mod: instead of `box-shadow`
+      @include focus-visible();
     }
     &::-moz-range-thumb {
-      @include focus-visible(); // OUDS mod: instead of `box-shadow`
+      @include focus-visible();
     }
   }
 
@@ -29,27 +29,25 @@
   }
 
   &::-webkit-slider-thumb {
-    box-sizing: content-box; // OUDS mod
+    box-sizing: content-box;
     width: $form-range-thumb-width;
     height: $form-range-thumb-height;
-    margin-top: calc((#{$form-range-track-height} - (#{$form-range-thumb-height} + var(--#{$prefix}border-width) * 2)) * .5); // Webkit specific // OUDS mod
+    margin-top: calc((#{$form-range-track-height} - (#{$form-range-thumb-height} + var(--#{$prefix}border-width) * 2)) * .5);
     appearance: none;
-    cursor: grab; // OUDS mod
+    cursor: grab;
     @include gradient-bg($form-range-thumb-bg);
     border: $form-range-thumb-border;
-    @include border-radius($form-range-thumb-border-radius, $form-range-thumb-border-radius); // OUDS mod: always rounded
+    @include border-radius($form-range-thumb-border-radius, $form-range-thumb-border-radius);
     @include box-shadow($form-range-thumb-box-shadow);
     @include transition($form-range-thumb-transition);
 
-    // OUDS mod
     &:hover {
       @include gradient-bg($form-range-thumb-hover-bg);
     }
-    // End mod
 
     &:active {
-      cursor: grabbing; // OUDS mod
-      border-color: $form-range-thumb-active-border; // OUDS mod
+      cursor: grabbing;
+      border-color: $form-range-thumb-active-border;
       @include gradient-bg($form-range-thumb-active-bg);
     }
   }
@@ -69,23 +67,21 @@
     width: $form-range-thumb-width;
     height: $form-range-thumb-height;
     appearance: none;
-    cursor: grab; // OUDS mod
+    cursor: grab;
     @include gradient-bg($form-range-thumb-bg);
     border: $form-range-thumb-border;
-    @include border-radius($form-range-thumb-border-radius, $form-range-thumb-border-radius); // OUDS mod: always rounded
+    @include border-radius($form-range-thumb-border-radius, $form-range-thumb-border-radius);
     @include box-shadow($form-range-thumb-box-shadow);
     @include transition($form-range-thumb-transition);
 
-    // OUDS mod
     &:hover {
       border: $form-range-thumb-border;
       @include gradient-bg($form-range-thumb-hover-bg);
     }
-    // End mod
 
     &:active {
-      cursor: grabbing; // OUDS mod
-      border-color: $form-range-thumb-active-border; // OUDS mod
+      cursor: grabbing;
+      border-color: $form-range-thumb-active-border;
       @include gradient-bg($form-range-thumb-active-bg);
     }
   }
@@ -101,19 +97,17 @@
     @include box-shadow($form-range-track-box-shadow);
   }
 
-  // OUDS mod: the same as ::-ms-fill-lower
+  // the same as ::-ms-fill-lower
   // @see https://developer.mozilla.org/fr/docs/Web/CSS/::-moz-range-progress
   &::-moz-range-progress {
     height: $form-range-track-height;
     background-color: $form-range-track-filled-bg;
     @include border-radius($form-range-track-border-radius);
   }
-  // End mod
 
   &:disabled {
     pointer-events: none;
 
-    // OUDS mod
     //// Custom disabled thumbs
     &::-webkit-slider-thumb {
       cursor: default;
@@ -129,6 +123,5 @@
     &::-moz-range-progress {
       background-color: $form-range-thumb-disabled-bg;
     }
-    // End mod
   }
 }

@@ -5,7 +5,7 @@
 .form-control {
   display: block;
   width: 100%;
-  padding: calc($input-padding-y - 1px) $input-padding-x calc($input-padding-y + 1px); // OUDS mod
+  padding: calc($input-padding-y - 1px) $input-padding-x calc($input-padding-y + 1px);
   font-family: $input-font-family;
   font-size: $input-font-size;
   font-weight: $input-font-weight;
@@ -31,7 +31,7 @@
   }
 
   // Customize the `:focus` state to imitate native WebKit styles.
-  &:not(.form-control-color):focus { // OUDS mod: instead of `&:focus`
+  &:not(.form-control-color):focus {
     color: $input-focus-color;
     background-color: $input-focus-bg;
     border-color: $input-focus-border-color !important; // stylelint-disable-line declaration-no-important
@@ -85,7 +85,7 @@
   // disabled if the fieldset is disabled. Due to implementation difficulty, we
   // don't honor that edge case; we style them as disabled anyway.
   &:disabled {
-    color: $input-disabled-color; // OUDS mod
+    color: $input-disabled-color;
     background-color: $input-disabled-bg;
     border-color: $input-disabled-border-color;
     // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
@@ -94,7 +94,7 @@
 
   // File input buttons theming
   &::file-selector-button {
-    padding: calc($input-padding-y - 1px) $input-padding-x calc($input-padding-y + 1px); // OUDS mod
+    padding: calc($input-padding-y - 1px) $input-padding-x calc($input-padding-y + 1px);
     margin: calc(-1 * (#{$input-padding-y} - 1px)) (-$input-padding-x) calc(-1 * (#{$input-padding-y} + 1px));
     margin-inline-end: $input-padding-x;
     color: $form-file-button-color;
@@ -108,13 +108,11 @@
     @include transition($btn-transition);
   }
 
-  // OUDS mod
   &:disabled::file-selector-button {
     color: $input-disabled-color;
     background-color: $input-disabled-bg;
     border-color: $input-disabled-border-color;
   }
-  // End mod
 
   &:hover:not(:disabled):not([readonly])::file-selector-button {
     background-color: $form-file-button-hover-bg;
@@ -158,14 +156,14 @@
 
 .form-control-sm {
   min-height: $input-height-sm;
-  padding: $input-padding-y-sm $input-padding-x-sm calc($input-padding-y-sm + 1px); // OUDS mod
+  padding: $input-padding-y-sm $input-padding-x-sm calc($input-padding-y-sm + 1px);
   font-size: $input-font-size-sm;
-  line-height: $line-height-sm; // OUDS mod
+  line-height: $line-height-sm;
   @include border-radius($input-border-radius-sm);
 
   &::file-selector-button {
-    padding: calc($input-padding-y-sm + 1px) $input-padding-x-sm calc($input-padding-y-sm + 3px); // OUDS mod
-    margin: calc(-1 * $input-padding-y-sm - 1px) calc(-1 * $input-padding-x-sm) calc(-1 * $input-padding-y-sm - 3px); // OUDS mod
+    padding: calc($input-padding-y-sm + 1px) $input-padding-x-sm calc($input-padding-y-sm + 3px);
+    margin: calc(-1 * $input-padding-y-sm - 1px) calc(-1 * $input-padding-x-sm) calc(-1 * $input-padding-y-sm - 3px);
     margin-inline-end: $input-padding-x-sm;
   }
 }
@@ -173,11 +171,11 @@
 .form-control-lg {
   min-height: $input-height-lg;
   font-size: $input-font-size-lg;
-  line-height: $input-line-height-lg; // OUDS mod
+  line-height: $input-line-height-lg;
   @include border-radius($input-border-radius-lg);
 
   &::file-selector-button {
-    padding: calc($input-padding-y-lg - 1px) $input-padding-x-lg calc($input-padding-y-lg + 1px); // OUDS mod
+    padding: calc($input-padding-y-lg - 1px) $input-padding-x-lg calc($input-padding-y-lg + 1px);
     margin: calc(-1 * (#{$input-padding-y} - 1px)) (-$input-padding-x) calc(-1 * (#{$input-padding-y} + 1px));
     margin-inline-end: $input-padding-x-lg;
   }
@@ -205,9 +203,8 @@ textarea {
   width: $form-color-width;
   height: $input-height;
   padding: $input-padding-y;
-  border-color: $form-color-border-color; // OUDS mod
+  border-color: $form-color-border-color;
 
-  // OUDS mod
   &:hover {
     background-color: $form-color-hover-bg-color;
   }
@@ -224,7 +221,6 @@ textarea {
       filter: $form-color-disabled-background-swatch;
     }
   }
-  // End mod
 
   &:not(:disabled):not([readonly]) {
     cursor: pointer;

@@ -1,4 +1,3 @@
-// OUDS mod
 // scss-docs-start ouds-maps-borders
 $ouds-border-radiuses: (
   null:       $ouds-border-radius-default,
@@ -230,7 +229,6 @@ $ouds-text-colors: (
   "reset": inherit,
 ) !default;
 // scss-docs-end ouds-maps-text-colors
-// End mod
 
 // Re-assigned maps
 //
@@ -285,11 +283,9 @@ $theme-colors-bg-subtle-dark: null !default;
 $theme-colors-border-subtle-dark: null !default;
 
 @if $enable-dark-mode {
-  // OUDS mod
   // scss-docs-start theme-colors-rgb-dark
   $theme-colors-rgb-dark: map-loop($theme-colors-dark, to-rgb, "$value") !default;
   // scss-docs-end theme-colors-rgb-dark
-  // End mod
 
   // scss-docs-start theme-text-dark-map
   $theme-colors-text-dark: (
@@ -344,20 +340,20 @@ $utilities-colors: $theme-colors-rgb !default;
 $utilities-text: map-merge(
   $utilities-colors,
   (
-    "primary":    var(--#{$prefix}color-content-brand-primary), // OUDS mod
-    "secondary":  var(--#{$prefix}color-content-muted), // OUDS mod
-    "success":    var(--#{$prefix}color-content-status-positive), // OUDS mod
-    "info":       var(--#{$prefix}color-content-status-info), // OUDS mod
-    "warning":    var(--#{$prefix}color-content-status-warning), // OUDS mod
-    "danger":     var(--#{$prefix}color-content-status-negative), // OUDS mod
-    "light":      var(--#{$prefix}color-content-disabled), // OUDS mod
-    "dark":       var(--#{$prefix}color-content-default), // OUDS mod
-    "black":      var(--#{$prefix}color-always-black), // OUDS mod: instead of `to-rgb($black)`
-    "white":      var(--#{$prefix}color-always-white), // OUDS mod: instead of `to-rgb($white)`
-    "body":       var(--#{$prefix}color-content-default) // OUDS mod: instead of `to-rgb($body-color)`
+    "primary":    var(--#{$prefix}color-content-brand-primary),
+    "secondary":  var(--#{$prefix}color-content-muted),
+    "success":    var(--#{$prefix}color-content-status-positive),
+    "info":       var(--#{$prefix}color-content-status-info),
+    "warning":    var(--#{$prefix}color-content-status-warning),
+    "danger":     var(--#{$prefix}color-content-status-negative),
+    "light":      var(--#{$prefix}color-content-disabled),
+    "dark":       var(--#{$prefix}color-content-default),
+    "black":      var(--#{$prefix}color-always-black),
+    "white":      var(--#{$prefix}color-always-white),
+    "body":       var(--#{$prefix}color-content-default)
   )
 ) !default;
-$utilities-text-colors: $utilities-text !default; // OUDS mod: instead of `map-loop($utilities-text, rgba-css-var, "$key", "text")`
+$utilities-text-colors: $utilities-text !default;
 
 $utilities-text-emphasis-colors: (
   "primary-emphasis": var(--#{$prefix}primary-text-emphasis),
@@ -375,20 +371,20 @@ $utilities-text-emphasis-colors: (
 $utilities-bg: map-merge(
   $utilities-colors,
   (
-    "primary":    var(--#{$prefix}color-surface-brand-primary), // OUDS mod
-    "secondary":  var(--#{$prefix}color-bg-secondary), // OUDS mod
-    "success":    var(--#{$prefix}color-surface-status-positive-emphasized), // OUDS mod
-    "info":       var(--#{$prefix}color-surface-status-info-emphasized), // OUDS mod
-    "warning":    var(--#{$prefix}color-surface-status-warning-emphasized), // OUDS mod
-    "danger":     var(--#{$prefix}color-surface-status-negative-emphasized), // OUDS mod
-    "light":      var(--#{$prefix}color-bg-secondary), // OUDS mod
-    "dark":       var(--#{$prefix}color-surface-inverse-high), // OUDS mod
-    "black":      var(--#{$prefix}color-always-black), // OUDS mod: instead of `to-rgb($black)`
-    "white":      var(--#{$prefix}color-always-white), // OUDS mod: instead of `to-rgb($white)`
-    "body":       var(--#{$prefix}color-bg-primary) // OUDS mod: instead of `to-rgb($body-bg)`
+    "primary":    var(--#{$prefix}color-surface-brand-primary),
+    "secondary":  var(--#{$prefix}color-bg-secondary),
+    "success":    var(--#{$prefix}color-surface-status-positive-emphasized),
+    "info":       var(--#{$prefix}color-surface-status-info-emphasized),
+    "warning":    var(--#{$prefix}color-surface-status-warning-emphasized),
+    "danger":     var(--#{$prefix}color-surface-status-negative-emphasized),
+    "light":      var(--#{$prefix}color-bg-secondary),
+    "dark":       var(--#{$prefix}color-surface-inverse-high),
+    "black":      var(--#{$prefix}color-always-black),
+    "white":      var(--#{$prefix}color-always-white),
+    "body":       var(--#{$prefix}color-bg-primary)
   )
 ) !default;
-$utilities-bg-colors: $utilities-bg !default; // OUDS mod: instead of `map-loop($utilities-bg, rgba-css-var, "$key", "bg")`
+$utilities-bg-colors: $utilities-bg !default;
 
 $utilities-bg-subtle: (
   "primary-subtle": var(--#{$prefix}primary-bg-subtle),
@@ -406,37 +402,34 @@ $utilities-bg-subtle: (
 $utilities-border: map-merge(
   $utilities-colors,
   (
-    "primary":    var(--#{$prefix}color-border-brand-primary), // OUDS mod
-    "secondary":  var(--#{$prefix}color-border-emphasized), // OUDS mod
-    "success":    var(--#{$prefix}color-border-status-positive), // OUDS mod
-    "info":       var(--#{$prefix}color-border-status-info), // OUDS mod
-    "warning":    var(--#{$prefix}color-border-status-warning), // OUDS mod
-    "danger":     var(--#{$prefix}color-border-status-negative), // OUDS mod
-    "light":      var(--#{$prefix}color-border-emphasized), // OUDS mod
-    "dark":       var(--#{$prefix}color-border-emphasized), // OUDS mod
-    "black":      var(--#{$prefix}color-always-black), // OUDS mod: instead of `to-rgb($black)`
-    "white":      var(--#{$prefix}color-always-white), // OUDS mod: instead of `to-rgb($white)`
+    "primary":    var(--#{$prefix}color-border-brand-primary),
+    "secondary":  var(--#{$prefix}color-border-emphasized),
+    "success":    var(--#{$prefix}color-border-status-positive),
+    "info":       var(--#{$prefix}color-border-status-info),
+    "warning":    var(--#{$prefix}color-border-status-warning),
+    "danger":     var(--#{$prefix}color-border-status-negative),
+    "light":      var(--#{$prefix}color-border-emphasized),
+    "dark":       var(--#{$prefix}color-border-emphasized),
+    "black":      var(--#{$prefix}color-always-black),
+    "white":      var(--#{$prefix}color-always-white),
   )
 ) !default;
-$utilities-border-colors: $utilities-border !default; // OUDS mod: instead of `map-loop($utilities-border, rgba-css-var, "$key", "border", "$value")`
+$utilities-border-colors: $utilities-border !default;
 
 $utilities-border-subtle: (
   "primary-subtle": var(--#{$prefix}primary-border-subtle),
   "secondary-subtle": var(--#{$prefix}secondary-border-subtle),
-  "success-subtle": var(--#{$prefix}color-border-status-positive), // OUDS mod: instead of var(--#{$prefix}success-border-subtle)
-  "info-subtle": var(--#{$prefix}color-border-status-info), // OUDS mod: instead of var(--#{$prefix}info-border-subtle)
-  "warning-subtle": var(--#{$prefix}color-border-status-warning), // OUDS mod: instead of var(--#{$prefix}warning-border-subtle)
-  "danger-subtle": var(--#{$prefix}color-border-status-negative), // OUDS mod: instead of var(--#{$prefix}danger-border-subtle)
+  "success-subtle": var(--#{$prefix}color-border-status-positive),
+  "info-subtle": var(--#{$prefix}color-border-status-info),
+  "warning-subtle": var(--#{$prefix}color-border-status-warning),
+  "danger-subtle": var(--#{$prefix}color-border-status-negative),
   "light-subtle": var(--#{$prefix}light-border-subtle),
   "dark-subtle": var(--#{$prefix}dark-border-subtle)
 ) !default;
 // scss-docs-end utilities-border-colors
 
-// OUDS mod : no $utilities-links-underline
-
 $negative-spacers: if($enable-negative-margins, negativify-map($spacers), null) !default;
 
-// OUDS mod
 // scss-docs-start grid-gutters
 $grid-gutter-widths: (
   2xs: $ouds-grid-2xs-column-gap, // 8px
@@ -449,4 +442,3 @@ $grid-gutter-widths: (
   3xl: $ouds-grid-3xl-column-gap // 40px
 ) !default;
 // scss-docs-end grid-gutters
-// End mod

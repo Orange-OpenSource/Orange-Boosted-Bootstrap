@@ -51,7 +51,6 @@ $enable-bootstrap-compatibility: true;
 @import "toc";
 @import "footer";
 @import "component-examples";
-// OUDS mod: no import "callouts";
 @import "clipboard-js";
 @import "placeholder-img";
 @import "scrolling";
@@ -60,7 +59,6 @@ $enable-bootstrap-compatibility: true;
 @import "syntax";
 @import "anchor";
 
-// OUDS mod
 @import "mixins";
 @import "ouds-web";
 @import "tarteaucitron";

@@ -21,11 +21,11 @@
 @import "@ouds/web-common/scss/grid";
 @import "@ouds/web-common/scss/table";
 @import "@ouds/web-common/scss/forms";
-@import "@ouds/web-common/scss/links"; // OUDS mod
-@import "@ouds/web-common/scss/bullet-list"; // OUDS mod
+@import "@ouds/web-common/scss/links";
+@import "@ouds/web-common/scss/bullet-list";
 @import "@ouds/web-common/scss/buttons";
-@import "@ouds/web-common/scss/button-assistant"; // OUDS mod
-@import "@ouds/web-common/scss/chips"; // OUDS mod
+@import "@ouds/web-common/scss/button-assistant";
+@import "@ouds/web-common/scss/chips";
 @import "@ouds/web-common/scss/transitions";
 @import "@ouds/web-common/scss/dropdown";
 @import "@ouds/web-common/scss/button-group";
@@ -40,7 +40,6 @@
 @import "@ouds/web-common/scss/alert";
 @import "@ouds/web-common/scss/progress";
 @import "@ouds/web-common/scss/items";
-// OUDS mod: no @import "@ouds/web-common/scss/close";
 @import "@ouds/web-common/scss/toasts";
 @import "@ouds/web-common/scss/modals";
 @import "@ouds/web-common/scss/tooltip";

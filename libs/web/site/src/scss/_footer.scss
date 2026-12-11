@@ -3,8 +3,6 @@
 //
 
 .bd-footer {
-  position: sticky; // OUDS mod
-  top: 100vh; // OUDS mod
-
-  // OUDS mod: no `a` selector since we use our OUDS Web footer component
+  position: sticky;
+  top: 100vh;
 }
