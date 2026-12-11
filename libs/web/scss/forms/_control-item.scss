@@ -12,8 +12,7 @@
     display: none;
   }
 
-  &:has(input:is(:user-invalid, [aria-invalid="true"]:not([type="radio"]))) .control-item-error-message,
-  &:has(> [role="radiogroup"][aria-invalid="true"]) > .control-item-error-message {
+  &:has(input:is(:user-invalid, [aria-invalid="true"])) .control-item-error-message{
     display: block;
   }
 }
@@ -32,18 +31,30 @@
 // Control item
 //
 
-%control-item {
+// stylelint-disable scss/dollar-variable-default
+$control-items: ".radio-button-item, .checkbox-item, .switch-item";
+$controls-standalone: ".radio-button-standalone, .checkbox-standalone, .switch-item-standalone";
+
+:where(#{$control-items}, #{$controls-standalone}) {
   --#{$prefix}control-item-label-color: #{$ouds-color-content-default};
-  --#{$prefix}control-item-error-icon-offset: #{$ouds-list-item-space-padding-inline + $ouds-list-item-space-padding-inline-error-icon};
+  --#{$prefix}control-item-error-icon-offset: calc(#{$ouds-list-item-space-padding-inline + $ouds-list-item-space-padding-inline-error-icon} - var(--#{$prefix}control-item-border-inline-width, 0px));
   --#{$prefix}control-item-error-icon-offset-right: var(--#{$prefix}control-item-error-icon-offset);
   --#{$prefix}control-item-error-icon-offset-left: unset;
+  --#{$prefix}control-item-padding-inline-start: calc(#{$ouds-list-item-space-padding-inline} - var(--#{$prefix}control-item-border-inline-width, 0px));
+  --#{$prefix}control-item-padding-inline-end: calc(#{$ouds-list-item-space-padding-inline} - var(--#{$prefix}control-item-border-inline-width, 0px));
 
   position: relative;
   display: flex;
   gap: $ouds-list-item-space-column-gap;
   min-width: px-to-rem($ouds-list-item-size-min-width);
   min-height: $form-check-min-height;
-  padding: $ouds-list-item-space-padding-block-default $ouds-list-item-space-padding-inline;
+  padding-block: $ouds-list-item-space-padding-block-default;
+  padding-inline: var(--#{$prefix}control-item-padding-inline-start) var(--#{$prefix}control-item-padding-inline-end);
+  border-color: var(--#{$prefix}control-item-color-invalid, var(--#{$prefix}control-item-border-color, $ouds-color-border-default));
+  border-style: solid;
+  border-inline-width: var(--#{$prefix}control-item-border-inline-width, 0);
+  border-block-start-width: var(--#{$prefix}control-item-border-block-start-width, 0);
+  border-block-end-width: var(--#{$prefix}control-item-border-block-end-width, 0);
   @include border-radius($ouds-list-item-border-radius-default);
 
   &.component-max-width {
@@ -84,37 +95,6 @@
     background-color: $ouds-list-item-color-bg-hover;
   }
 
-  // Handle invalid state
-  &:has(input:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)),
-  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]):where(:not(.radio-button-standalone)) {
-    --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-enabled};
-
-    padding-right: #{$ouds-list-item-space-padding-inline + $ouds-list-item-size-icon + $ouds-list-item-space-column-gap};
-
-    .control-item-assets-container:last-child {
-      display: none;
-    }
-
-    &::after {
-      content: "";
-    }
-  }
-
-  &:has(input:hover:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
-  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]:hover) {
-    --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-hover};
-  }
-
-  &:has(input:focus-visible:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
-  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]:focus-visible) {
-    --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-focus};
-  }
-
-  &:has(input:active:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
-  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]:active) {
-    --#{$prefix}control-item-label-color: #{$ouds-color-action-negative-pressed};
-  }
-
   &::after {
     position: absolute;
     top: $ouds-list-item-space-padding-block-default;
@@ -125,10 +105,37 @@
     max-height: px-to-rem($ouds-list-item-size-max-height-assets-container);
     font-size: $ouds-list-item-size-icon;
     line-height: 1;
-    color: var(--#{$prefix}control-item-label-color);
+    color: var(--#{$prefix}control-item-color-invalid);
     pointer-events: none;
     background-color: currentcolor;
     mask: var(--#{$prefix}alert-error-icon) no-repeat center;
+  }
+}
+
+// Handle invalid control items
+:where(#{$control-items}, #{$controls-standalone}):has(input:is([aria-invalid="true"], :user-invalid)),
+[role="radiogroup"][aria-invalid="true"] .radio-button-item  {
+  --#{$prefix}control-item-color-invalid: #{$ouds-color-action-negative-enabled};
+  --#{$prefix}control-item-assets-container-display: none;
+
+  &:not(#{$controls-standalone}) {
+    --#{$prefix}control-item-padding-inline-end: calc(#{$ouds-list-item-space-padding-inline + $ouds-list-item-size-icon + $ouds-list-item-space-column-gap} - var(--#{$prefix}control-item-border-inline-width, 0px));
+
+    &::after {
+      content: "";
+    }
+  }
+
+  &:has(input:hover) {
+    --#{$prefix}control-item-color-invalid: #{$ouds-color-action-negative-hover};
+  }
+
+  &:has(input:focus-visible) {
+    --#{$prefix}control-item-color-invalid: #{$ouds-color-action-negative-focus};
+  }
+
+  &:has(input:active) {
+    --#{$prefix}control-item-color-invalid: #{$ouds-color-action-negative-pressed};
   }
 }
 
@@ -142,6 +149,10 @@
   flex-shrink: 0;
   align-items: center;
   max-height: px-to-rem($ouds-list-item-size-max-height-assets-container);
+
+  &:last-child {
+    display: var(--#{$prefix}control-item-assets-container-display, initial);
+  }
 
   svg,
   img,
@@ -170,7 +181,7 @@
 // Label
 .control-item-label {
   margin: 0;
-  color: var(--#{$prefix}control-item-label-color, $ouds-color-content-default);
+  color: var(--#{$prefix}control-item-color-invalid, var(--#{$prefix}control-item-label-color));
   cursor: $form-check-label-cursor;
   @include get-font-size("label-large");
 
@@ -204,12 +215,12 @@
   width: $form-check-input-width;
   height: $form-check-input-width;
   overflow: hidden;
-  color: var(--#{$prefix}control-item-indicator-color);
+  color: var(--#{$prefix}control-item-color-invalid, var(--#{$prefix}control-item-indicator-color));
   vertical-align: middle;
   appearance: none;
   cursor: $form-check-label-cursor;
   background-color: transparent;
-  border: var(--#{$prefix}control-item-indicator-border-width) solid var(--#{$prefix}control-item-indicator-color);
+  border: var(--#{$prefix}control-item-indicator-border-width) solid var(--#{$prefix}control-item-color-invalid, var(--#{$prefix}control-item-indicator-color));
   print-color-adjust: exact;
 
   @media (prefers-contrast: more) or (forced-colors: active) {
@@ -231,23 +242,6 @@
   &:indeterminate:where([type="checkbox"]),
   &:checked {
     --#{$prefix}control-item-indicator-color: #{$ouds-color-action-selected};
-  }
-
-  &:is(:user-invalid, [aria-invalid="true"]:not([type="radio"])),
-  :where([role="radiogroup"][aria-invalid="true"]) &[type="radio"] {
-    --#{$prefix}control-item-indicator-color: #{$ouds-color-action-negative-enabled};
-
-    &:hover {
-      --#{$prefix}control-item-indicator-color: #{$ouds-color-action-negative-hover};
-    }
-
-    &:focus-visible {
-      --#{$prefix}control-item-indicator-color: #{$ouds-color-action-negative-focus};
-    }
-
-    &:active {
-      --#{$prefix}control-item-indicator-color: #{$ouds-color-action-negative-pressed};
-    }
   }
 
   &[type="checkbox"],
@@ -379,60 +373,23 @@
   }
 }
 
-// stylelint-disable selector-max-attribute
-[role="radiogroup"] .control-item-indicator[role="radio"]  {
-  @include border-radius($form-check-radio-border-radius);
-
-  &[aria-checked="true"] {
-    --#{$prefix}control-item-indicator-border-width: #{px-to-rem($ouds-radio-button-border-width-selected)};
-
-    &::before {
-      background-color: currentcolor;
-      mask-image: escape-svg($radio-button-selected-icon);
-    }
-  }
-
-  &:checked:focus-visible{
-    --#{$prefix}control-item-indicator-border-width: #{px-to-rem($ouds-radio-button-border-width-selected-focus)};
-  }
-}
-
-[role="radiogroup"][aria-readonly="true"] {
-  pointer-events: none;
-
-  .control-item-indicator[role="radio"] {
-    color: $ouds-color-action-read-only-primary;
-    border-color: $ouds-color-action-read-only-secondary;
-  }
-}
-// stylelint-enable selector-max-attribute
-
-
 //
 // Control item variants
 //
 
 .control-item-divider {
-  padding-bottom: calc($ouds-list-item-space-padding-block-default - $ouds-divider-border-width);
-  border-bottom: $ouds-divider-border-width solid $ouds-color-border-default;
+  --#{$prefix}control-item-border-block-end-width: #{$ouds-divider-border-width};
 
-  &:has(input:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
-  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]) {
-    border-color: var(--#{$prefix}control-item-label-color);
-  }
+  padding-bottom: calc($ouds-list-item-space-padding-block-default - $ouds-divider-border-width);
 }
 
 .control-item-reverse {
+  // switch the error icon side for reverse layout
+  --#{$prefix}control-item-error-icon-offset-right: unset;
+  --#{$prefix}control-item-error-icon-offset-left: var(--#{$prefix}control-item-error-icon-offset);
+
   flex-direction: row-reverse;
-
-  &:has(input:is([aria-invalid="true"]:not([type="radio"]), :user-invalid)),
-  :where([role="radiogroup"][aria-invalid="true"]) &:has([type="radio"]) {
-    --#{$prefix}control-item-error-icon-offset-right: unset;
-    --#{$prefix}control-item-error-icon-offset-left: var(--#{$prefix}control-item-error-icon-offset);
-
-    padding-right: $ouds-list-item-space-padding-inline;
-    padding-left: calc($ouds-list-item-space-padding-inline + $ouds-list-item-size-icon + $ouds-list-item-space-column-gap);
-  }
+  padding-inline: var(--#{$prefix}control-item-padding-inline-end) var(--#{$prefix}control-item-padding-inline-start);
 }
 
 
@@ -565,8 +522,7 @@
 // Control item standalone
 //
 
-%control-item-standalone {
-  @extend %control-item;
+:is(.radio-button-standalone, .checkbox-standalone, .switch-item-standalone) {
   @extend .control-item-label;
   display: inline-flex;
   gap: 0;
@@ -577,31 +533,9 @@
   @include border-radius($ouds-list-item-border-radius-item-only);
 }
 
-
-//
-// Checkbox
-//
-
-.checkbox-item {
-  @extend %control-item;
-}
-
-.checkbox-standalone {
-  @extend %control-item-standalone;
-}
-
-
 //
 // Radio button
 //
-
-.radio-button-item {
-  @extend %control-item;
-}
-
-.radio-button-standalone {
-  @extend %control-item-standalone;
-}
 
 .radio-button-extra-label {
   margin: 0;
@@ -610,50 +544,43 @@
   @include get-font-size("label-medium");
 }
 
-.radio-button-item-outlined {
-  &:hover,
-  &:active,
-  &:has(input:checked) {
-    padding-block: calc($ouds-list-item-space-padding-block-default - $ouds-divider-border-width);
-    padding-inline: calc($ouds-list-item-space-padding-inline - $ouds-divider-border-width);
-    border: $ouds-divider-border-width solid $ouds-color-border-default;
+.radio-button-item-outlined:is(:hover, :active, :has(input:checked:not(:focus-visible))) {
+  --#{$prefix}control-item-border-inline-width: #{$ouds-divider-border-width};
+  --#{$prefix}control-item-border-block-start-width: #{$ouds-divider-border-width};
+  --#{$prefix}control-item-border-block-end-width: #{$ouds-divider-border-width};
 
-    &:has(input:user-invalid),
-    [role="radiogroup"][aria-invalid="true"] & {
-      --#{$prefix}control-item-error-icon-offset: #{$ouds-list-item-space-padding-inline + $ouds-list-item-space-padding-inline-error-icon - $ouds-divider-border-width};
+  padding-block: calc($ouds-list-item-space-padding-block-default - $ouds-divider-border-width);
+}
+
+// stylelint-disable selector-max-attribute
+// handling read-only state for radio buttons through span with role="radio" within a radiogroup
+[role="radiogroup"] .control-item-indicator[role="radio"]  {
+  @include border-radius($form-check-radio-border-radius);
+  border-color: var(--#{$prefix}control-item-label-color);
+
+  &[aria-checked="true"] {
+    --#{$prefix}control-item-indicator-border-width: #{px-to-rem($ouds-radio-button-border-width-selected)};
+
+    &::before {
+      background-color: currentcolor;
+      mask-image: escape-svg($radio-button-selected-icon);
     }
   }
 
-  &:has(input:checked:not(:user-invalid)):not(:where([role="radiogroup"][aria-invalid="true"]) *) {
-    border-color: $ouds-color-action-selected;
-
-    &:hover {
-      border-color: $ouds-color-action-hover;
-    }
-
-    &:active {
-      border-color: $ouds-color-action-pressed;
-    }
-  }
-
-  &:hover {
-    border-color: $ouds-color-action-hover;
-  }
-
-  &:active {
-    border-color: $ouds-color-action-pressed;
-  }
-
-  &:has(input:user-invalid),
-  [role="radiogroup"][aria-invalid="true"] & {
-    border-color: var(--#{$prefix}control-item-label-color);
-  }
-
-  &:has(input:focus-visible) {
-    padding: $ouds-list-item-space-padding-block-default $ouds-list-item-space-padding-inline;
-    border-width: 0;
+  &:checked:focus-visible{
+    --#{$prefix}control-item-indicator-border-width: #{px-to-rem($ouds-radio-button-border-width-selected-focus)};
   }
 }
+
+[role="radiogroup"][aria-readonly="true"] {
+  pointer-events: none;
+
+  .control-item-indicator[role="radio"] {
+    color: $ouds-color-action-read-only-primary;
+    border-color: $ouds-color-action-read-only-secondary;
+  }
+}
+// stylelint-enable selector-max-attribute
 
 
 //
@@ -661,7 +588,6 @@
 //
 
 .switch-item {
-  @extend %control-item;
   flex-direction: row-reverse;
 
   &:has(input:is([aria-invalid="true"], :user-invalid)) {
@@ -686,7 +612,6 @@
 }
 
 .switch-standalone {
-  @extend %control-item-standalone;
   padding: 0;
 
   &:has(input:hover),
@@ -709,7 +634,7 @@
 
 @if $enable-bootstrap-compatibility {
   .form-check {
-    @extend %control-item;
+    @extend .checkbox-item;
     align-items: center;
   }
 

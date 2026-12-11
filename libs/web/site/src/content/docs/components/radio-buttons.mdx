@@ -316,8 +316,7 @@ Add the `disabled` attribute to the input, then the radio button item and the as
 
 To create a read only radio button item, the input should be replaced by a `span` element with `role="radio"` and `aria-disabled="true"` attributes. All the radio button items in the group must be surrounded by a container with `role="radiogroup"` and `aria-readonly="true"` attributes. This is the only way to be compliant with ARIA specifications. The radio button item will be accessible to keyboard navigation and assistive technologies, thanks to `aria-labelledby` and `tabindex`, but other interactions will be prevented.
 
-<Example buttonLabel="readonly radio button items" code={`<fieldset class="control-items-list">
-    <div role="radiogroup" aria-readonly="true">
+<Example buttonLabel="readonly radio button items" code={`<fieldset class="control-items-list" role="radiogroup" aria-readonly="true">
 
       <div class="radio-button-item">
         <div class="control-item-assets-container">
@@ -339,7 +338,6 @@ To create a read only radio button item, the input should be replaced by a `span
         </div>
       </div>
 
-    </div>
   </fieldset>`} />
 
 #### Invalid
@@ -352,32 +350,30 @@ To manually mark radio button items as invalid, surround all the items in the gr
 
 An error icon will be automatically shown for each item; if a decorative icon is specified, it will be hidden. Remove `aria-invalid` or set it to `"false"` on the group when the error is resolved. Native validation still works with `required` on radio inputs and does not require setting `aria-invalid`.
 
-<Example buttonLabel="invalid radio button items" code={`<fieldset class="control-items-list">
+<Example buttonLabel="invalid radio button items" code={`<fieldset class="control-items-list" role="radiogroup" aria-invalid="true" aria-labelledby="radioButtonItemInvalidLegend" aria-describedby="radioButtonItemInvalidErrorText">
     <legend id="radioButtonItemInvalidLegend">Choose an option</legend>
-    <div role="radiogroup" aria-invalid="true" aria-labelledby="radioButtonItemInvalidLegend" aria-describedby="radioButtonItemInvalidErrorText">
 
-      <div class="radio-button-item control-item-divider">
-        <div class="control-item-assets-container">
-          <input class="control-item-indicator" type="radio" value="" name="radioInvalid" id="radioButtonItemInvalid" aria-describedby="radioButtonItemInvalidExtraLabel radioButtonItemInvalidDescription" />
-        </div>
-        <div class="control-item-text-container">
-          <label class="control-item-label" for="radioButtonItemInvalid">Default invalid radio button item</label>
-          <p class="radio-button-extra-label" id="radioButtonItemInvalidExtraLabel">Extra label</p>
-          <p class="control-item-description" id="radioButtonItemInvalidDescription">Description text</p>
-        </div>
+    <div class="radio-button-item control-item-divider">
+      <div class="control-item-assets-container">
+        <input class="control-item-indicator" type="radio" value="" name="radioInvalid" id="radioButtonItemInvalid" aria-describedby="radioButtonItemInvalidExtraLabel radioButtonItemInvalidDescription" />
       </div>
-
-      <div class="radio-button-item control-item-divider">
-        <div class="control-item-assets-container">
-          <input class="control-item-indicator" type="radio" value="" name="radioInvalid" id="radioButtonItemInvalid2" aria-describedby="radioButtonItemInvalid2Description" checked />
-        </div>
-        <div class="control-item-text-container">
-          <label class="control-item-label" for="radioButtonItemInvalid2">Checked invalid radio button item</label>
-          <p class="control-item-description" id="radioButtonItemInvalid2Description">Description text</p>
-        </div>
+      <div class="control-item-text-container">
+        <label class="control-item-label" for="radioButtonItemInvalid">Default invalid radio button item</label>
+        <p class="radio-button-extra-label" id="radioButtonItemInvalidExtraLabel">Extra label</p>
+        <p class="control-item-description" id="radioButtonItemInvalidDescription">Description text</p>
       </div>
-
     </div>
+
+    <div class="radio-button-item control-item-divider">
+      <div class="control-item-assets-container">
+        <input class="control-item-indicator" type="radio" value="" name="radioInvalid" id="radioButtonItemInvalid2" aria-describedby="radioButtonItemInvalid2Description" checked />
+      </div>
+      <div class="control-item-text-container">
+        <label class="control-item-label" for="radioButtonItemInvalid2">Checked invalid radio button item</label>
+        <p class="control-item-description" id="radioButtonItemInvalid2Description">Description text</p>
+      </div>
+    </div>
+
     <p class="control-item-error-message" id="radioButtonItemInvalidErrorText">There is an error.</p>
 
   </fieldset>`} />
@@ -398,29 +394,27 @@ To display an invalid radio button item, add `.is-invalid` to a `.form-check-inp
 
 This also works for outlined variant of the component.
 
-<Example buttonLabel="outlined invalid radio button items" code={`<fieldset class="control-items-list">
+<Example buttonLabel="outlined invalid radio button items" code={`<fieldset class="control-items-list" role="radiogroup" aria-invalid="true" aria-labelledby="radioButtonItemOutlinedInvalidLegend" aria-describedby="radioButtonItemOutlinedInvalidErrorText">
     <legend id="radioButtonItemOutlinedInvalidLegend">Choose an option</legend>
-    <div role="radiogroup" aria-invalid="true" aria-labelledby="radioButtonItemOutlinedInvalidLegend" aria-describedby="radioButtonItemOutlinedInvalidErrorText">
 
-      <div class="radio-button-item radio-button-item-outlined">
-        <div class="control-item-assets-container">
-          <input class="control-item-indicator" type="radio" value="" name="outlinedInvalid" id="radioButtonItemOutlinedInvalid1" />
-        </div>
-        <div class="control-item-text-container">
-          <label class="control-item-label" for="radioButtonItemOutlinedInvalid1">Default invalid outlined radio button item</label>
-        </div>
+    <div class="radio-button-item radio-button-item-outlined">
+      <div class="control-item-assets-container">
+        <input class="control-item-indicator" type="radio" value="" name="outlinedInvalid" id="radioButtonItemOutlinedInvalid1" />
       </div>
-
-      <div class="radio-button-item radio-button-item-outlined">
-        <div class="control-item-assets-container">
-          <input class="control-item-indicator" type="radio" value="" name="outlinedInvalid" id="radioButtonItemOutlinedInvalid2" checked />
-        </div>
-        <div class="control-item-text-container">
-          <label class="control-item-label" for="radioButtonItemOutlinedInvalid2">Checked invalid outlined radio button item</label>
-        </div>
+      <div class="control-item-text-container">
+        <label class="control-item-label" for="radioButtonItemOutlinedInvalid1">Default invalid outlined radio button item</label>
       </div>
-
     </div>
+
+    <div class="radio-button-item radio-button-item-outlined">
+      <div class="control-item-assets-container">
+        <input class="control-item-indicator" type="radio" value="" name="outlinedInvalid" id="radioButtonItemOutlinedInvalid2" checked />
+      </div>
+      <div class="control-item-text-container">
+        <label class="control-item-label" for="radioButtonItemOutlinedInvalid2">Checked invalid outlined radio button item</label>
+      </div>
+    </div>
+
     <p class="control-item-error-message" id="radioButtonItemOutlinedInvalidErrorText">Forbidden choice.</p>
 
   </fieldset>`} />
