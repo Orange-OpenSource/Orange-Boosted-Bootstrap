@@ -179,6 +179,8 @@ We recommend using client-side validation before server-side validation. If serv
 
 For invalid fields, ensure that the invalid feedback/error message is associated with the relevant form field using `aria-describedby` (noting that this attribute allows more than one `id` to be referenced, in case the field already points to additional description/helper text).
 
+For radio buttons, put `aria-invalid="true"` and the shared error `aria-describedby` on a named parent with `role="radiogroup"`, not on the individual inputs. Read more about [invalid radio button items]([[docsref:/components/radio-buttons#invalid]]).
+
 <Example buttonLabel="example server-side form" code={`<form novalidate>
     <p>
       This form simulates server-side validation with custom validation styles.
@@ -186,11 +188,11 @@ For invalid fields, ensure that the invalid feedback/error message is associated
     <p class="fw-bold">
       All fields are mandatory.
     </p>
-    <fieldset class="control-items-list mb-large">
-      <legend>Title</legend>
+    <fieldset class="control-items-list mb-large" role="radiogroup" aria-invalid="true" aria-labelledby="title2Legend" aria-describedby="title2Feedback">
+      <legend id="title2Legend">Title</legend>
       <div class="radio-button-item component-max-width">
         <div class="control-item-assets-container">
-          <input class="control-item-indicator" aria-invalid="true" type="radio" value="" name="title" id="mr2" aria-describedby="title2Feedback" required />
+          <input class="control-item-indicator" type="radio" value="" name="title" id="mr2" required />
         </div>
         <div class="control-item-text-container">
           <label class="control-item-label" for="mr2">Mr.</label>
@@ -198,7 +200,7 @@ For invalid fields, ensure that the invalid feedback/error message is associated
       </div>
       <div class="radio-button-item component-max-width">
         <div class="control-item-assets-container">
-          <input class="control-item-indicator" aria-invalid="true" type="radio" value="" name="title" id="ms2" aria-describedby="title2Feedback" required />
+          <input class="control-item-indicator" type="radio" value="" name="title" id="ms2" required />
         </div>
         <div class="control-item-text-container">
           <label class="control-item-label" for="ms2">Ms.</label>
@@ -206,7 +208,7 @@ For invalid fields, ensure that the invalid feedback/error message is associated
       </div>
       <div class="radio-button-item component-max-width">
         <div class="control-item-assets-container">
-          <input class="control-item-indicator" aria-invalid="true" type="radio" value="" name="title" id="other2" aria-describedby="title2Feedback" required />
+          <input class="control-item-indicator" type="radio" value="" name="title" id="other2" required />
         </div>
         <div class="control-item-text-container">
           <label class="control-item-label" for="other2">Other or prefer not to choose</label>
