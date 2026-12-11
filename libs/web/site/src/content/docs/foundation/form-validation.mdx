@@ -188,32 +188,30 @@ For radio buttons, put `aria-invalid="true"` and the shared error `aria-describe
     <p class="fw-bold">
       All fields are mandatory.
     </p>
-    <fieldset class="control-items-list mb-large">
+    <fieldset class="control-items-list mb-large" role="radiogroup" aria-invalid="true" aria-labelledby="title2Legend" aria-describedby="title2Feedback">
       <legend id="title2Legend">Title</legend>
-      <div role="radiogroup" aria-invalid="true" aria-labelledby="title2Legend" aria-describedby="title2Feedback">
-        <div class="radio-button-item component-max-width">
-          <div class="control-item-assets-container">
-            <input class="control-item-indicator" type="radio" value="" name="title" id="mr2" required />
-          </div>
-          <div class="control-item-text-container">
-            <label class="control-item-label" for="mr2">Mr.</label>
-          </div>
+      <div class="radio-button-item component-max-width">
+        <div class="control-item-assets-container">
+          <input class="control-item-indicator" type="radio" value="" name="title" id="mr2" required />
         </div>
-        <div class="radio-button-item component-max-width">
-          <div class="control-item-assets-container">
-            <input class="control-item-indicator" type="radio" value="" name="title" id="ms2" required />
-          </div>
-          <div class="control-item-text-container">
-            <label class="control-item-label" for="ms2">Ms.</label>
-          </div>
+        <div class="control-item-text-container">
+          <label class="control-item-label" for="mr2">Mr.</label>
         </div>
-        <div class="radio-button-item component-max-width">
-          <div class="control-item-assets-container">
-            <input class="control-item-indicator" type="radio" value="" name="title" id="other2" required />
-          </div>
-          <div class="control-item-text-container">
-            <label class="control-item-label" for="other2">Other or prefer not to choose</label>
-          </div>
+      </div>
+      <div class="radio-button-item component-max-width">
+        <div class="control-item-assets-container">
+          <input class="control-item-indicator" type="radio" value="" name="title" id="ms2" required />
+        </div>
+        <div class="control-item-text-container">
+          <label class="control-item-label" for="ms2">Ms.</label>
+        </div>
+      </div>
+      <div class="radio-button-item component-max-width">
+        <div class="control-item-assets-container">
+          <input class="control-item-indicator" type="radio" value="" name="title" id="other2" required />
+        </div>
+        <div class="control-item-text-container">
+          <label class="control-item-label" for="other2">Other or prefer not to choose</label>
         </div>
       </div>
       <p class="control-item-error-message" id="title2Feedback">

@@ -12,7 +12,7 @@
     display: none;
   }
 
-  &:has(input:is(:user-invalid, [aria-invalid="true"])) .control-item-error-message{
+  &:has(input:is(:user-invalid, [aria-invalid="true"])) .control-item-error-message {
     display: block;
   }
 }
