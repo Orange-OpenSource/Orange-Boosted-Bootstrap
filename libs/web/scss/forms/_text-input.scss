@@ -310,8 +310,7 @@
       z-index: 3;
     }
 
-    &:has(> button),
-    &:has(.loading-indeterminate, .loading-determinate) {
+    &:has(> button, .loading-indeterminate, .loading-determinate) {
       padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-left) + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap));
     }
 
@@ -322,8 +321,7 @@
 
       padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-left) + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap));
 
-      &:has(> button),
-      &:has(.loading-indeterminate, .loading-determinate) {
+      &:has(> button, .loading-indeterminate, .loading-determinate) {
         padding-right: calc($ouds-button-size-icon-only-default + var(--#{$prefix}text-input-column-gap-trailing-error) + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap));
       }
 
@@ -342,8 +340,7 @@
         mask: var(--#{$prefix}alert-error-icon) no-repeat 50% / px-to-rem($ouds-button-size-icon-only-default);
       }
 
-      &:has(> button)::after,
-      &:has(.loading-indeterminate, .loading-determinate)::after {
+      &:has(> button, .loading-indeterminate, .loading-determinate)::after {
         right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap-trailing-error) - var(--#{$prefix}text-input-border-width-left));
         width: px-to-rem($ouds-button-size-icon-only-default);
       }
