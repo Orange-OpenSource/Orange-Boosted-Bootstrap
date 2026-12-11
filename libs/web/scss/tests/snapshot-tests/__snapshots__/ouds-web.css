@@ -4989,6 +4989,9 @@ textarea.form-control-lg {
   color: var(--bs-color-content-muted);
   pointer-events: none;
 }
+.select-input-container > .icon:is(img) {
+  aspect-ratio: 1;
+}
 .select-input-container > label {
   position: absolute;
   top: 50%;
@@ -5028,7 +5031,7 @@ textarea.form-control-lg {
 .select-input-container:has(.select-input-field:disabled) > label::after {
   color: currentcolor;
 }
-.select-input-container:is(:has(:open), :not(:has(:disabled:checked))) > label {
+.select-input-container:is(:has(:open), :not(:has(:disabled:checked))) > label, .select-input-container:has(> .select-input-field:disabled :checked[value]:not([value=""])) > label {
   top: calc(var(--bs-text-input-padding-y) + 0.5 * var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small) + 0.5 * (var(--bs-text-input-min-height) - 2 * var(--bs-text-input-padding-y) - var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small) - var(--bs-font-size-label-large) * var(--bs-font-line-height-label-large)));
   white-space: nowrap;
   font-size: var(--bs-font-size-label-small);
@@ -5351,6 +5354,9 @@ optgroup {
   min-width: var(--bs-text-input-icon-size);
   height: var(--bs-text-input-icon-size);
   color: var(--bs-color-content-muted);
+}
+.text-input .text-input-container > .icon:is(img) {
+  aspect-ratio: 1;
 }
 .text-input .text-input-container:has(> .icon:not(.loader)) > .text-input-field,
 .text-input .text-input-container:has(> .icon:not(.loader)) > .input-container,

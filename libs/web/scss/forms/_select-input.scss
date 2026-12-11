@@ -117,6 +117,10 @@
     height: var(--#{$prefix}text-input-icon-size);
     color: var(--#{$prefix}color-content-muted);
     pointer-events: none;
+
+    &:is(img) {
+      aspect-ratio: 1;
+    }
   }
 
   > label {
@@ -165,7 +169,8 @@
   }
 
   // Forgive Safari's selectors list
-  &:is(:has(:open), :not(:has(:disabled:checked))) {
+  &:is(:has(:open), :not(:has(:disabled:checked))),
+  &:has(> .select-input-field:disabled :checked[value]:not([value=""])) {
     > label {
       top: calc(var(--#{$prefix}text-input-padding-y) + .5 * (var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small)) + .5 * (var(--#{$prefix}text-input-min-height) - 2 * var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small) - var(--#{$prefix}font-size-label-large) * var(--#{$prefix}font-line-height-label-large)));
       white-space: nowrap;

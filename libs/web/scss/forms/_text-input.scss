@@ -288,6 +288,10 @@
       min-width: var(--#{$prefix}text-input-icon-size);
       height: var(--#{$prefix}text-input-icon-size);
       color: $ouds-color-content-muted;
+
+      &:is(img) {
+        aspect-ratio: 1;
+      }
     }
 
     &:has(> .icon:not(.loader)) {
