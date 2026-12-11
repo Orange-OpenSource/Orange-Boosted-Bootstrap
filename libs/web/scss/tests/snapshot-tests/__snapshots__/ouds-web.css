@@ -4011,7 +4011,7 @@ textarea.form-control-lg {
 .switch-item:has(input:disabled) *::after, .radio-button-item:has(input:disabled) *::after, .checkbox-item:has(input:disabled) *::after, .switch-standalone:has(input:disabled) *::after, .radio-button-standalone:has(input:disabled) *::after, .checkbox-standalone:has(input:disabled) *::after {
   color: currentcolor;
 }
-.switch-item:has(input:hover, input:focus-visible, input:active), .radio-button-item:has(input:hover, input:focus-visible, input:active), .checkbox-item:has(input:hover, input:focus-visible, input:active), .switch-standalone:has(input:hover, input:focus-visible, input:active), .radio-button-standalone:has(input:hover, input:focus-visible, input:active), .checkbox-standalone:has(input:hover, input:focus-visible, input:active) {
+.switch-item:has(input:is(:hover, :focus-visible, :active)), .radio-button-item:has(input:is(:hover, :focus-visible, :active)), .checkbox-item:has(input:is(:hover, :focus-visible, :active)), .switch-standalone:has(input:is(:hover, :focus-visible, :active)), .radio-button-standalone:has(input:is(:hover, :focus-visible, :active)), .checkbox-standalone:has(input:is(:hover, :focus-visible, :active)) {
   background-color: var(--bs-list-item-color-bg-hover);
 }
 .switch-item:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .radio-button-item:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .checkbox-item:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .switch-standalone:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .radio-button-standalone:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .checkbox-standalone:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)) {
@@ -5096,7 +5096,7 @@ textarea.form-control-lg {
 .select-input-container:has(:user-invalid, [aria-invalid=true]):has(:focus-visible) {
   color: var(--bs-color-action-negative-focus);
 }
-.select-input-container:has(:user-invalid, [aria-invalid=true]):is(:has(:open), :has(:active)) {
+.select-input-container:has(:user-invalid, [aria-invalid=true]):has(:is(:open, :active)) {
   color: var(--bs-color-action-negative-pressed);
 }
 .select-input-container:has(:user-invalid, [aria-invalid=true]) > label {

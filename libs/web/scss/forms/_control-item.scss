@@ -73,7 +73,7 @@
   }
 
   // Handle interactive background
-  &:has(input:hover, input:focus-visible, input:active) {
+  &:has(input:is(:hover, :focus-visible, :active)) {
     background-color: $ouds-list-item-color-bg-hover;
   }
 
