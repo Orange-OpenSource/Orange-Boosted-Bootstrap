@@ -4011,7 +4011,7 @@ textarea.form-control-lg {
 .switch-item:has(input:disabled) *::after, .radio-button-item:has(input:disabled) *::after, .checkbox-item:has(input:disabled) *::after, .switch-standalone:has(input:disabled) *::after, .radio-button-standalone:has(input:disabled) *::after, .checkbox-standalone:has(input:disabled) *::after {
   color: currentcolor;
 }
-.switch-item:has(input:hover), .radio-button-item:has(input:hover), .checkbox-item:has(input:hover), .switch-standalone:has(input:hover), .radio-button-standalone:has(input:hover), .checkbox-standalone:has(input:hover), .switch-item:has(input:focus-visible), .radio-button-item:has(input:focus-visible), .checkbox-item:has(input:focus-visible), .switch-standalone:has(input:focus-visible), .radio-button-standalone:has(input:focus-visible), .checkbox-standalone:has(input:focus-visible), .switch-item:has(input:active), .radio-button-item:has(input:active), .checkbox-item:has(input:active), .switch-standalone:has(input:active), .radio-button-standalone:has(input:active), .checkbox-standalone:has(input:active) {
+.switch-item:has(input:hover, input:focus-visible, input:active), .radio-button-item:has(input:hover, input:focus-visible, input:active), .checkbox-item:has(input:hover, input:focus-visible, input:active), .switch-standalone:has(input:hover, input:focus-visible, input:active), .radio-button-standalone:has(input:hover, input:focus-visible, input:active), .checkbox-standalone:has(input:hover, input:focus-visible, input:active) {
   background-color: var(--bs-list-item-color-bg-hover);
 }
 .switch-item:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .radio-button-item:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .checkbox-item:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .switch-standalone:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .radio-button-standalone:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)), .checkbox-standalone:has(input:is([aria-invalid=true], :user-invalid)):where(:not(.checkbox-standalone, .switch-standalone, .radio-button-standalone)) {
@@ -4459,7 +4459,7 @@ textarea.form-control-lg {
 .switch-standalone {
   padding: 0;
 }
-.switch-standalone:has(input:hover), .switch-standalone:has(input:active), .switch-standalone:has(input:focus-visible) {
+.switch-standalone:has(input:hover, input:active, input:focus-visible) {
   background-color: transparent;
   outline: 0;
   box-shadow: none;
@@ -5369,7 +5369,7 @@ optgroup {
   right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-left));
   z-index: 3;
 }
-.text-input .text-input-container:has(> button), .text-input .text-input-container:has(.loading-indeterminate, .loading-determinate) {
+.text-input .text-input-container:has(> button, .loading-indeterminate, .loading-determinate) {
   padding-right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-left) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap));
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])) {
@@ -5377,7 +5377,7 @@ optgroup {
   --bs-text-input-label-color: var(--bs-color-action-negative-enabled);
   padding-right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-left) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap));
 }
-.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button), .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(.loading-indeterminate, .loading-determinate) {
+.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button, .loading-indeterminate, .loading-determinate) {
   padding-right: calc(24px + var(--bs-text-input-column-gap-trailing-error) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap));
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true]))::after {
@@ -5395,7 +5395,7 @@ optgroup {
   -webkit-mask: var(--bs-alert-error-icon) no-repeat 50%/1.5rem;
   mask: var(--bs-alert-error-icon) no-repeat 50%/1.5rem;
 }
-.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button)::after, .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(.loading-indeterminate, .loading-determinate)::after {
+.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button, .loading-indeterminate, .loading-determinate)::after {
   right: calc(var(--bs-text-input-trailing-action-padding-right) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap-trailing-error) - var(--bs-text-input-border-width-left));
   width: 1.5rem;
 }
@@ -6170,11 +6170,11 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-loading-dasharray: 96;
   --bs-loading-animation: 2.1875s infinite linear rotate1-indeterminate, 1.25s linear infinite rotate2-indeterminate;
 }
-.btn:has(.icon:not(.loader)), .btn-close:has(.icon:not(.loader)) {
+.btn:has(.icon), .btn-close:has(.icon) {
   --bs-btn-padding-start: 20px;
   --bs-btn-padding-end: 28px;
 }
-.btn.btn-icon.btn-icon, .btn-close {
+.btn.btn-icon.btn-icon, .btn.btn-close, .btn-close {
   --bs-btn-padding-start: 12px;
   --bs-btn-padding-end: 12px;
   --bs-btn-padding-y: 12px;
@@ -6195,7 +6195,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
 }
-.btn.btn-small:has(.icon:not(.loader)), .btn-small.btn-close:has(.icon:not(.loader)) {
+.btn.btn-small:has(.icon), .btn-small.btn-close:has(.icon) {
   --bs-btn-padding-start: 16px;
   --bs-btn-padding-end: 24px;
 }
@@ -6597,7 +6597,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-icon-size: 1rem;
 }
 
-.chip-suggestion .chip-interactive:where(:has(.icon)):where(:has(.icon)) {
+.chip-suggestion .chip-interactive:where(:has(.icon)) {
   --bs-chip-padding-start: 10px;
 }
 
@@ -9379,7 +9379,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-tag-background-color: var(--bs-color-surface-status-negative-muted);
   --bs-tag-asset-color: var(--bs-color-content-status-negative);
 }
-.tag:has(> .icon), .tag:has(> .status-icon), .tag:has(> .tag-bullet), .tag.loading:has(> .tag-loader) {
+.tag:has(> .icon, > .status-icon, > .tag-bullet), .tag.loading:has(> .tag-loader) {
   padding-left: calc(var(--bs-tag-padding-asset) - var(--bs-tag-border-width));
 }
 .tag > .icon,
@@ -9395,16 +9395,16 @@ ol.bullet-list > li > ol > li > ol > li::before {
   line-height: 1;
   color: var(--bs-tag-asset-color);
 }
-.tag .icon {
+.tag > .icon {
   --bs-icon-size: var(--bs-tag-font-size-icon);
   width: var(--bs-tag-size-decorative-asset);
   height: var(--bs-tag-size-decorative-asset);
   padding: var(--bs-tag-icon-padding);
 }
-.tag .icon:is(img) {
+.tag > .icon:is(img) {
   width: auto;
 }
-.tag .status-icon {
+.tag > .status-icon {
   width: calc(var(--bs-tag-size-asset) - 2 * var(--bs-tag-icon-padding));
   height: calc(var(--bs-tag-size-asset) - 2 * var(--bs-tag-icon-padding));
   margin: var(--bs-tag-icon-padding);
@@ -9617,7 +9617,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   position: relative;
   display: block;
   flex-shrink: 0;
-  width: 1.5rem;
+  min-width: 1.5rem;
   height: 1.5rem;
   color: var(--bs-alert-icon-color);
 }
@@ -12935,7 +12935,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   box-shadow: var(--bs-focus-ring-x, 0) var(--bs-focus-ring-y, 0) var(--bs-focus-ring-blur, 0) var(--bs-focus-ring-width) var(--bs-focus-ring-color);
 }
 
-.decorative-2xlarge-icon, .decorative-xlarge-icon, .decorative-large-icon, .decorative-medium-icon, .decorative-small-icon, .decorative-xsmall-icon, .decorative-2xsmall-icon, .decorative-3xsmall-icon, .decorative-4xsmall-icon, .icon, .dl-large-icon, .dl-medium-icon, .dl-small-icon, .dm-large-icon, .dm-medium-icon, .dm-small-icon, .ds-large-icon, .ds-medium-icon, .ds-small-icon, .hxl-large-icon, .hxl-medium-icon, .hxl-small-icon, .hl-large-icon, .hl-medium-icon, .hl-small-icon, .hm-large-icon, .hm-medium-icon, .hm-small-icon, .hs-large-icon, .hs-medium-icon, .hs-small-icon, .bl-large-icon, .bl-medium-icon, .bl-small-icon, .bm-large-icon, .bm-medium-icon, .bm-small-icon, .bs-large-icon, .bs-medium-icon, .bs-small-icon, .ls-large-icon, .ls-medium-icon, .ls-small-icon, .lm-large-icon, .lm-medium-icon, .lm-small-icon, .ll-large-icon, .ll-medium-icon, .ll-small-icon, .lxl-large-icon, .lxl-medium-icon, .lxl-small-icon {
+.decorative-2xlarge-icon, .decorative-xlarge-icon, .decorative-large-icon, .decorative-medium-icon, .decorative-small-icon, .decorative-xsmall-icon, .decorative-2xsmall-icon, .decorative-3xsmall-icon, .decorative-4xsmall-icon, .icon, .dl-large-icon, .dl-medium-icon, .dl-small-icon, .dm-large-icon, .dm-medium-icon, .dm-small-icon, .ds-large-icon, .ds-medium-icon, .ds-small-icon, .hxl-large-icon, .hxl-medium-icon, .hxl-small-icon, .hl-large-icon, .hl-medium-icon, .hl-small-icon, .hm-large-icon, .hm-medium-icon, .hm-small-icon, .hs-large-icon, .hs-medium-icon, .hs-small-icon, .bl-large-icon, .bl-medium-icon, .bl-small-icon, .bm-large-icon, .bm-medium-icon, .bm-small-icon, .bs-large-icon, .bs-medium-icon, .bs-small-icon, .ls-large-icon, .ls-medium-icon, .ls-small-icon, .lm-large-icon, .lm-medium-icon, .lm-small-icon, .ll-large-icon, .ll-medium-icon, .ll-small-icon, .lxl-large-icon, .lxl-medium-icon, .lxl-small-icon, .btn .loader, .btn-close .loader {
   flex-shrink: 0;
   width: 1em;
   height: 1em;
