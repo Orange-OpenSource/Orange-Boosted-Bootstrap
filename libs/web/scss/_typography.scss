@@ -39,7 +39,7 @@
 }
 
 .lead {
-  @include get-font-size("body-large"); // OUDS mod: instead of `font-size: $lead-font-size`
+  @include get-font-size("body-large");
   font-weight: $lead-font-weight;
 }
 
@@ -50,8 +50,8 @@
     font-style: $display-font-style;
     font-weight: $display-font-weight;
     line-height: $display-line-height;
-    @extend %heading; // OUDS mod
-    @include get-font-size($font-size); // OUDS mod: instead of `font-size: $font-size`
+    @extend %heading;
+    @include get-font-size($font-size);
   }
 }
 

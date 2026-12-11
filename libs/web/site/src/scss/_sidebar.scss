@@ -1,11 +1,11 @@
 .bd-sidebar {
   @include media-breakpoint-up(lg) {
     position: sticky;
-    top: $offset-top; // OUDS mod: instead of `5rem`
+    top: $offset-top;
     // Override collapse behaviors
     // stylelint-disable-next-line declaration-no-important
     display: block !important;
-    height: $sidebar-height; // OUDS mod: instead of `calc(100vh - 6rem)`
+    height: $sidebar-height;
     // Prevent focus styles to be cut off:
     padding-left: .25rem;
     margin-left: -.25rem;
@@ -14,7 +14,6 @@
 
   @include media-breakpoint-down(lg) {
     .lg\:offcanvas {
-      // OUDS mod: no `border-right-color`
       box-shadow: $ouds-elevation-emphasized;
     }
   }
@@ -23,15 +22,13 @@
 .bd-links-heading {
   color: var(--bs-emphasis-color);
 
-  // OUDS mod
   svg {
     font-size: var(--#{$prefix}icon-medium-with-body-medium);
   }
-  // End mod
 }
 
 .bd-links-nav {
-  @include get-font-size("body-medium"); // OUDS mod: instead of media query
+  @include get-font-size("body-medium");
 
   li {
     display: flex;
@@ -57,10 +54,9 @@
 .bd-links-link {
   padding: .1875rem .5rem;
   margin-top: .125rem;
-  margin-left: 1.375rem; // OUDS mod: changed value
-  @include get-font-size("body-medium"); // OUDS mod: instead of `1rem`
-  font-weight: $ouds-font-weight-web-body-default; // OUDS mod: no 'bold' for the sidebar links
-  // OUDS mod: no `color`
+  margin-left: 1.375rem;
+  @include get-font-size("body-medium");
+  font-weight: $ouds-font-weight-web-body-default;
   text-decoration: if($link-decoration == none, null, none);
 
   &.active {

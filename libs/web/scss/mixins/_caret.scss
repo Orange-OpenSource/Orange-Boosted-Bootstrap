@@ -31,23 +31,21 @@
   $width: $caret-width,
   $spacing: $caret-spacing,
   $vertical-align: $caret-vertical-align,
-  $accordion: false // OUDS mod: $accordion param only there in OUDS Web
+  $accordion: false
 ) {
   @if $enable-caret {
     &::after {
       display: inline-block;
-      // OUDS mod: flexbox FTW!
       align-self: $vertical-align;
       @if ($accordion == false) {
         margin-left: $spacing;
       } @else {
         margin: 0 $spacing 0 auto;
       }
-      // End mod
       content: "";
       @if $direction == down {
         @include caret-down($width);
-        transform: translateY(calc(var(--#{$prefix}border-width) * .5)); // OUDS mod
+        transform: translateY(calc(var(--#{$prefix}border-width) * .5));
       } @else if $direction == up {
         @include caret-up($width);
       } @else if $direction == end {
@@ -62,12 +60,12 @@
 
       &::before {
         // stylelint-disable-next-line declaration-no-important
-        position: static !important; // OUDS mod: prevent custom split buttons to interfere
+        position: static !important;
         display: inline-block;
-        align-self: $vertical-align; // OUDS mod: flexbox FTW!
+        align-self: $vertical-align;
         margin-right: $spacing;
         // stylelint-disable-next-line declaration-no-important
-        color: unset !important; // OUDS mod: prevent custom split buttons to interfere
+        color: unset !important;
         content: "";
         @include caret-start($width);
       }

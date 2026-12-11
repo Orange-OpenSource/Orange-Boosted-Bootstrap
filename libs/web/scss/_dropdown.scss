@@ -19,7 +19,6 @@
   // scss-docs-start dropdown-css-vars
   --#{$prefix}dropdown-zindex: #{$zindex-dropdown};
   --#{$prefix}dropdown-min-width: #{$dropdown-min-width};
-  // OUDS mod: no --#{$prefix}dropdown-padding-x
   --#{$prefix}dropdown-padding-y: #{$dropdown-padding-y};
   --#{$prefix}dropdown-spacer: #{$dropdown-spacer};
   --#{$prefix}dropdown-color: #{$dropdown-color};
@@ -167,7 +166,7 @@
   height: 0;
   margin: var(--#{$prefix}dropdown-divider-margin-y) 0;
   overflow: hidden;
-  border-top: var(--#{$prefix}border-width) solid var(--#{$prefix}dropdown-divider-bg); // OUDS mod
+  border-top: var(--#{$prefix}border-width) solid var(--#{$prefix}dropdown-divider-bg);
   opacity: 1; // Revisit in v6 to de-dupe styles that conflict with <hr /> element
 }
 
@@ -177,7 +176,7 @@
 .dropdown-item {
   display: block;
   width: 100%; // For `<button>`s
-  padding: var(--#{$prefix}dropdown-item-padding-y) var(--#{$prefix}dropdown-item-padding-x); // OUDS mod
+  padding: var(--#{$prefix}dropdown-item-padding-y) var(--#{$prefix}dropdown-item-padding-x);
   clear: both;
   font-weight: $ouds-font-weight-web-label-default;
   color: var(--#{$prefix}dropdown-link-color);
@@ -188,7 +187,6 @@
   border: 0; // For `<button>`s
   @include border-radius(var(--#{$prefix}dropdown-item-border-radius, 0));
 
-  // OUDS mod: no focus
   &:hover {
     color: var(--#{$prefix}dropdown-link-hover-color);
     text-decoration: if($link-hover-decoration == underline, none, null);
@@ -211,12 +209,10 @@
     background-image: if($enable-gradients, none, null);
   }
 
-  // OUDS mod: focus
   &:focus-visible {
     outline-offset: -$focus-visible-outer-width;
     box-shadow: inset 0 0 0 calc($focus-visible-inner-width + $focus-visible-outer-width) var(--#{$prefix}color-border-focus-inset);
   }
-  // End mod
 }
 
 .dropdown-menu.show {
@@ -226,7 +222,7 @@
 // Dropdown section headers
 .dropdown-header {
   display: block;
-  padding: var(--#{$prefix}dropdown-header-padding-y) var(--#{$prefix}dropdown-header-padding-x); // OUDS mod
+  padding: var(--#{$prefix}dropdown-header-padding-y) var(--#{$prefix}dropdown-header-padding-x);
   margin-bottom: 0; // for use with heading elements
   font-weight: $ouds-font-weight-web-label-moderate;
   color: var(--#{$prefix}dropdown-header-color);

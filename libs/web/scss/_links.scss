@@ -144,20 +144,20 @@
     --#{$prefix}link-chevron-color: var(--#{$prefix}link-color);
 
     &:hover {
-      --#{$prefix}link-color: #{$ouds-link-mono-color-content-hover}; // OUDS mod
+      --#{$prefix}link-color: #{$ouds-link-mono-color-content-hover};
     }
 
     &:focus-visible {
-      --#{$prefix}link-color: #{$ouds-link-mono-color-content-focus}; // OUDS mod
+      --#{$prefix}link-color: #{$ouds-link-mono-color-content-focus};
     }
 
     &:active {
-      --#{$prefix}link-color: #{$ouds-link-mono-color-content-pressed}; // OUDS mod
+      --#{$prefix}link-color: #{$ouds-link-mono-color-content-pressed};
     }
 
     &[aria-disabled="true"],
     &:disabled {
-      --#{$prefix}link-color: #{$ouds-link-mono-color-content-disabled}; // OUDS mod
+      --#{$prefix}link-color: #{$ouds-link-mono-color-content-disabled};
     }
   }
 }

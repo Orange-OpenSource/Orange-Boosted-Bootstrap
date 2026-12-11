@@ -2,7 +2,7 @@
 //
 // Rows contain your columns.
 
-#{$ouds-root-selector} { // OUDS mod: instead of `:root`
+#{$ouds-root-selector} {
   @each $name, $value in $grid-breakpoints {
     --#{$prefix}breakpoint-#{$name}: #{$value};
   }

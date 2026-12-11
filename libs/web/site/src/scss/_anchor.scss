@@ -1,7 +1,7 @@
 .anchor-link {
   padding: 0 .175rem;
   font-weight: 400;
-  color: rgba(var(--bs-link-color), .5); // OUDS mod
+  color: rgba(var(--bs-link-color), .5);
   text-decoration: none;
   opacity: 0;
   @include transition(color .15s ease-in-out, opacity .15s ease-in-out);
@@ -12,7 +12,7 @@
 
   &:focus,
   &:hover {
-    color: var(--bs-link-color); // OUDS mod
+    color: var(--bs-link-color);
     text-decoration: none;
     opacity: 1;
   }
@@ -20,7 +20,7 @@
 
 :hover > .anchor-link,
 :target > .anchor-link {
-  color: var(--bs-link-color); // OUDS mod
+  color: var(--bs-link-color);
   text-decoration: none;
   opacity: 1;
 }

@@ -3,10 +3,9 @@
 @import "forms/form-control";
 @import "forms/control-item";
 @import "forms/form-range";
-// OUDS mod: no floating-labels
 @import "forms/input-group";
-@import "forms/star-rating"; // OUDS mod
+@import "forms/star-rating";
 @import "forms/validation";
-@import "forms/quantity-selector"; // OUDS mod
-@import "forms/select-input"; // OUDS mod
-@import "forms/text-input"; // OUDS mod
+@import "forms/quantity-selector";
+@import "forms/select-input";
+@import "forms/text-input";
