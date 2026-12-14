@@ -6,7 +6,7 @@
 
 Radio buttons have two component types: [Radio button item](#radio-button-item), a row with a visible label and optional extra label, description, or icon, and [Radio button](#radio-button), a standalone control for integration inside other components.
 
-Use " radio button item" for the row component and include `Item` in its example IDs and matching label/ARIA references. Keep "radio button indicator" when referring to the indicator within an item.
+Use "radio button item" for the row component and include `Item` in its example IDs and matching label/ARIA references. Keep "radio button indicator" when referring to the indicator within an item.
 
 ## Radio button item
 
