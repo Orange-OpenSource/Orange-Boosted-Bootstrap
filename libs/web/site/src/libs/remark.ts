@@ -155,7 +155,9 @@ export const remarkCodeBlockToExample: Plugin<[], Root> = function () {
       switch (node.type) {
         case 'code': {
           const type = (node.meta?.includes('markupOnly')) ? 'Code' : 'Example';
-          const replacement = fromMarkdown(`<${type} ${node.meta} code={\`${node.value}\`} lang="${node.lang}" />`, {
+          // Indent each line of the code block for proper formatting within the JSX component.
+          const value = node.value.split('\n').join('\n  ')
+          const replacement = fromMarkdown(`<${type} ${node.meta} code={\`${value}\`} lang="${node.lang}" />`, {
             extensions: [mdxjs()],
             mdastExtensions: [mdxFromMarkdown()]
           }).children[0]
