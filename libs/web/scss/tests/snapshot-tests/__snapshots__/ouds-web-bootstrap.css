@@ -12810,41 +12810,26 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 
 .modal-icon {
+  position: relative;
+  flex-shrink: 0;
   width: var(--bs-modal-icon-size);
   height: var(--bs-modal-icon-size);
-}
-
-.modal-icon-positive,
-.modal-icon-negative,
-.modal-icon-info,
-.modal-icon-warning {
-  position: relative;
   color: var(--bs-modal-icon-color);
 }
-.modal-icon-positive::before, .modal-icon-positive::after,
-.modal-icon-negative::before,
-.modal-icon-negative::after,
-.modal-icon-info::before,
-.modal-icon-info::after,
-.modal-icon-warning::before,
-.modal-icon-warning::after {
+.modal-icon::before, .modal-icon::after {
   position: absolute;
   inset: 0;
   display: block;
   content: "";
+  -webkit-mask: no-repeat center/contain;
+  mask: no-repeat center/contain;
 }
-.modal-icon-positive::before,
-.modal-icon-negative::before,
-.modal-icon-info::before,
-.modal-icon-warning::before {
+.modal-icon::before {
   background-color: currentcolor;
   -webkit-mask-image: var(--bs-modal-icon);
   mask-image: var(--bs-modal-icon);
 }
-.modal-icon-positive::after,
-.modal-icon-negative::after,
-.modal-icon-info::after,
-.modal-icon-warning::after {
+.modal-icon::after {
   background-color: var(--bs-modal-icon-internal-color);
   -webkit-mask-image: var(--bs-modal-icon-internal);
   mask-image: var(--bs-modal-icon-internal);
