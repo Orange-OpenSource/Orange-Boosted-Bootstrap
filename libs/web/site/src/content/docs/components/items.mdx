@@ -378,7 +378,7 @@ You can navigate through the different assets using the tabs below.
   <AssetsTab name="Image">
     ##### Image
 
-    Images can be sized with `item-leading-large` (only if not [small item](#sizes)) or `item-leading-xlarge` (only if not [small item](#sizes)).
+    Images can be sized (only if not [small accordion item](#sizes)) with `item-leading-large` or `item-leading-xlarge`.
 
     [Ratio utilities]([[docsref:/utilities/aspect-ratio]]) may also be used along with `.item-leading-rounded`.
 
@@ -658,7 +658,7 @@ You can navigate through the different assets using the tabs below.
   <AssetsTab name="Image">
     ##### Image
 
-    Images can be sized with `item-trailing-large` (only if not [small item](#sizes)) or `item-trailing-xlarge` (only if not [small item](#sizes)).
+    Images can be sized (only if not [small item](#sizes)) with `item-trailing-large` or `item-trailing-xlarge`.
 
     [Ratio utilities]([[docsref:/utilities/aspect-ratio]]) may also be used along with `.item-trailing-rounded`.
 
@@ -849,7 +849,7 @@ You can remove the divider by using `.item-no-divider` on the `.item` or `.item-
 
 ### Outlined
 
-<Callout type="warning" title="Card item only" action="Card item" actionHref="#card-items">
+<Callout type="warning" title="Card item only">
   Since the [list items](#list-items) are sticked together, this variant should only be used on [card items](#card-items).
 </Callout>
 
@@ -939,7 +939,7 @@ Rounded corners items is a project-wide option therefore all your items should e
 
 #### Disabled
 
-Items can be disabled by using `[aria-disabled="true"]` on the `.item` element or any ancestors.
+Items can be disabled by using `[aria-disabled="true"]` on the `.item` element or any [ancestors with compatible role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled#associated_roles).
 
 If the item is in a disabled context, with an ancestor element that has the `[disabled]` attribute or the `[aria-disabled="true"]` attribute, the item will automatically adapt.
 
