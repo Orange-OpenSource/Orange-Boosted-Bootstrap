@@ -89,9 +89,7 @@ $controls-standalone: ".radio-button-standalone, .checkbox-standalone, .switch-i
   }
 
   // Handle interactive background
-  &:has(input:hover),
-  &:has(input:focus-visible),
-  &:has(input:active) {
+  &:has(input:hover, input:focus-visible, input:active) {
     background-color: $ouds-list-item-color-bg-hover;
   }
 
@@ -614,9 +612,7 @@ $controls-standalone: ".radio-button-standalone, .checkbox-standalone, .switch-i
 .switch-standalone {
   padding: 0;
 
-  &:has(input:hover),
-  &:has(input:active),
-  &:has(input:focus-visible) {
+  &:has(input:hover, input:active, input:focus-visible) {
     background-color: transparent;
     outline: 0;
     box-shadow: none;

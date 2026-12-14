@@ -51,17 +51,15 @@ toc: true
   After:
 
   ```html markupOnly
-  <fieldset class="control-items-list">
+  <fieldset class="control-items-list" role="radiogroup" aria-invalid="true" aria-labelledby="choice-legend" aria-describedby="choice-error">
     <legend id="choice-legend">Choose an option</legend>
-    <div role="radiogroup" aria-invalid="true" aria-labelledby="choice-legend" aria-describedby="choice-error">
-      <div class="radio-button-item">
-        <div class="control-item-assets-container">
-          <input class="control-item-indicator" type="radio" name="choice" id="choice" aria-describedby="choice-description">
-        </div>
-        <div class="control-item-text-container">
-          <label class="control-item-label" for="choice">Option</label>
-          <p class="control-item-description" id="choice-description">Option description</p>
-        </div>
+    <div class="radio-button-item">
+      <div class="control-item-assets-container">
+        <input class="control-item-indicator" type="radio" name="choice" id="choice" aria-describedby="choice-description">
+      </div>
+      <div class="control-item-text-container">
+        <label class="control-item-label" for="choice">Option</label>
+        <p class="control-item-description" id="choice-description">Option description</p>
       </div>
     </div>
     <p class="control-item-error-message" id="choice-error">Choose an available option.</p>

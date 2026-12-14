@@ -4023,7 +4023,7 @@ textarea.form-control-lg {
 :where(.radio-button-item, .checkbox-item, .switch-item, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:disabled) *::after {
   color: currentcolor;
 }
-:where(.radio-button-item, .checkbox-item, .switch-item, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:hover), :where(.radio-button-item, .checkbox-item, .switch-item, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:focus-visible), :where(.radio-button-item, .checkbox-item, .switch-item, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:active) {
+:where(.radio-button-item, .checkbox-item, .switch-item, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:hover, input:focus-visible, input:active) {
   background-color: var(--bs-list-item-color-bg-hover);
 }
 :where(.radio-button-item, .checkbox-item, .switch-item, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone)::after {
@@ -4446,7 +4446,7 @@ textarea.form-control-lg {
 .switch-standalone {
   padding: 0;
 }
-.switch-standalone:has(input:hover), .switch-standalone:has(input:active), .switch-standalone:has(input:focus-visible) {
+.switch-standalone:has(input:hover, input:active, input:focus-visible) {
   background-color: transparent;
   outline: 0;
   box-shadow: none;
