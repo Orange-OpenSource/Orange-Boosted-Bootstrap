@@ -12,7 +12,7 @@ export default context => {
         cascade: false
       },
       rtlcss: context.env === 'RTL',
-      cssnano: context.env === 'MINIFY' ? { preset: 'default' } : false
+      cssnano: context.env === 'MINIFY' ? {} : false
     }
   }
 }
