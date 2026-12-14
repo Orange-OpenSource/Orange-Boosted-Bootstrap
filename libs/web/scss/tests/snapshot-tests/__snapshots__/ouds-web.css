@@ -5149,22 +5149,12 @@ optgroup {
   --bs-text-input-border-width-right: 0px;
   --bs-text-input-border-width-bottom: 1px;
   --bs-text-input-border-width-left: 0px;
-  --bs-text-input-border-width-focus: 0px;
-  --bs-text-input-padding-x: 16px;
-  --bs-text-input-padding-y: 6px;
-  --bs-text-input-icon-size: 24px;
-  --bs-text-input-trailing-action-width: 48px;
-  --bs-text-input-trailing-action-height: 48px;
-  --bs-text-input-trailing-action-padding-right: 6px;
   --bs-text-input-label-color: var(--bs-color-content-muted);
-  --bs-text-input-column-gap: 12px;
-  --bs-text-input-column-gap-trailing-error: 6px;
 }
 
 .text-input {
   --bs-text-input-min-width: 15rem;
   --bs-text-input-min-height: 3.75rem;
-  --bs-text-input-column-row-gap: 0px;
 }
 .text-input.component-max-width {
   max-width: 30rem;
@@ -5173,14 +5163,14 @@ optgroup {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--bs-text-input-column-row-gap);
+  gap: 0px;
   justify-content: center;
   min-width: var(--bs-text-input-min-width);
   min-height: var(--bs-text-input-min-height);
-  padding-top: calc(var(--bs-text-input-padding-y) - var(--bs-text-input-border-width-top));
-  padding-right: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-right));
-  padding-bottom: calc(var(--bs-text-input-padding-y) - var(--bs-text-input-border-width-bottom));
-  padding-left: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  padding-top: calc(6px - var(--bs-text-input-border-width-top));
+  padding-right: calc(16px - var(--bs-text-input-border-width-right));
+  padding-bottom: calc(6px - var(--bs-text-input-border-width-bottom));
+  padding-left: calc(16px - var(--bs-text-input-border-width-left));
   background-color: var(--bs-text-input-background-color);
   background-clip: padding-box;
   border-color: var(--bs-text-input-border-color);
@@ -5219,7 +5209,7 @@ optgroup {
 .text-input .text-input-container .text-input-field {
   position: absolute;
   top: 50%;
-  left: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  left: calc(16px - var(--bs-text-input-border-width-left));
   z-index: 3;
   width: 100%;
   padding: 0;
@@ -5250,7 +5240,7 @@ optgroup {
 .text-input .text-input-container .input-container {
   position: absolute;
   top: 50%;
-  left: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  left: calc(16px - var(--bs-text-input-border-width-left));
   z-index: 1;
   display: flex;
   gap: 6px;
@@ -5357,42 +5347,42 @@ optgroup {
 .text-input .text-input-container > svg,
 .text-input .text-input-container > .icon {
   position: absolute;
-  top: calc(var(--bs-text-input-min-height) / 2 - var(--bs-text-input-icon-size) / 2 - var(--bs-text-input-border-width-top));
-  left: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  top: calc(var(--bs-text-input-min-height) / 2 - 12px - var(--bs-text-input-border-width-top));
+  left: calc(16px - var(--bs-text-input-border-width-left));
   z-index: 2;
-  width: var(--bs-text-input-icon-size);
-  min-width: var(--bs-text-input-icon-size);
-  height: var(--bs-text-input-icon-size);
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
   color: var(--bs-color-content-muted);
 }
 .text-input .text-input-container:has(> svg:not(.loader), > img, > .icon) > .text-input-field,
 .text-input .text-input-container:has(> svg:not(.loader), > img, > .icon) > .input-container,
 .text-input .text-input-container:has(> svg:not(.loader), > img, > .icon) > label {
-  padding-left: calc(var(--bs-text-input-icon-size) + var(--bs-text-input-column-gap));
+  padding-left: 36px;
 }
 .text-input .text-input-container > button {
   position: absolute;
-  top: calc(var(--bs-text-input-min-height) / 2 - var(--bs-text-input-trailing-action-height) / 2 - var(--bs-text-input-border-width-top));
-  right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-left));
+  top: calc(var(--bs-text-input-min-height) / 2 - 24px - var(--bs-text-input-border-width-top));
+  right: calc(6px - var(--bs-text-input-border-width-left));
   z-index: 3;
 }
 .text-input .text-input-container:has(> button), .text-input .text-input-container:has(.loading-indeterminate, .loading-determinate) {
-  padding-right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-left) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap));
+  padding-right: calc(6px - var(--bs-text-input-border-width-left) + 48px + 12px);
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])) {
   --bs-text-input-border-color: var(--bs-color-action-negative-enabled);
   --bs-text-input-label-color: var(--bs-color-action-negative-enabled);
-  padding-right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-left) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap));
+  padding-right: calc(6px - var(--bs-text-input-border-width-left) + 48px + 12px);
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button), .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(.loading-indeterminate, .loading-determinate) {
-  padding-right: calc(24px + var(--bs-text-input-column-gap-trailing-error) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap));
+  padding-right: 90px;
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true]))::after {
   position: absolute;
-  top: calc(var(--bs-text-input-min-height) / 2 - var(--bs-text-input-trailing-action-height) / 2 - var(--bs-text-input-border-width-top));
-  right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-left));
-  width: var(--bs-text-input-trailing-action-width);
-  height: var(--bs-text-input-trailing-action-height);
+  top: calc(var(--bs-text-input-min-height) / 2 - 24px - var(--bs-text-input-border-width-top));
+  right: calc(6px - var(--bs-text-input-border-width-left));
+  width: 48px;
+  height: 48px;
   overflow: hidden;
   font-size: 1.5rem;
   line-height: 1;
@@ -5403,7 +5393,7 @@ optgroup {
   mask: var(--bs-alert-error-icon) no-repeat 50%/1.5rem;
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button)::after, .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(.loading-indeterminate, .loading-determinate)::after {
-  right: calc(var(--bs-text-input-trailing-action-padding-right) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap-trailing-error) - var(--bs-text-input-border-width-left));
+  right: calc(60px - var(--bs-text-input-border-width-left));
   width: 1.5rem;
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):not(.text-input-container-outlined) {
@@ -5421,7 +5411,7 @@ optgroup {
 .text-input .text-input-container .loader {
   position: absolute;
   top: 50%;
-  right: calc(var(--bs-text-input-trailing-action-padding-right) + 12px);
+  right: 18px;
   left: auto;
   display: none;
   width: 1.25rem;
@@ -5529,7 +5519,7 @@ optgroup {
   z-index: 2;
   width: 100%;
   padding-top: calc(12px - var(--bs-text-input-border-width-top));
-  padding-right: calc(6px + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap) - var(--bs-text-input-border-width-right));
+  padding-right: calc(66px - var(--bs-text-input-border-width-right));
   padding-left: calc(16px - var(--bs-text-input-border-width-left));
   overflow: hidden;
   color: var(--bs-text-input-label-color);
@@ -5556,7 +5546,7 @@ optgroup {
   background-color: transparent;
 }
 .text-area .text-area-container > label.is-required {
-  padding-right: calc(14px + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap) - var(--bs-text-input-border-width-right));
+  padding-right: calc(74px - var(--bs-text-input-border-width-right));
 }
 .text-area .text-area-container > label.is-required::after {
   margin-left: 3px;
@@ -5575,7 +5565,7 @@ optgroup {
   letter-spacing: var(--bs-font-letter-spacing-label-small);
 }
 .text-area .text-area-container:has(.text-area-field:placeholder-shown:not([placeholder=" "]), .text-area-field[placeholder]:not(:placeholder-shown), .text-area-field:focus:not(:read-only)):not(:has(label.visually-hidden)) > label.is-required::after {
-  right: calc(6px + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap) - var(--bs-text-input-border-width-right));
+  right: calc(66px - var(--bs-text-input-border-width-right));
 }
 .text-area .text-area-container:hover:has(.text-area-field:not(:focus, :disabled, :read-only, :user-invalid, [aria-invalid=true])) {
   --bs-text-input-border-color: var(--bs-color-action-hover);
@@ -5639,7 +5629,7 @@ optgroup {
   position: absolute;
   top: calc(12px - var(--bs-text-input-border-width-top));
   right: calc(6px - var(--bs-text-input-border-width-right));
-  width: var(--bs-text-input-trailing-action-width);
+  width: 48px;
   height: calc(1.5rem + 12px);
   overflow: hidden;
   font-size: 1.5rem;
@@ -5679,13 +5669,12 @@ optgroup {
 .text-input .text-input-container ~ .link-expand, .text-area .text-area-container ~ .link, .text-area .text-area-container ~ .link-chevron,
 .text-area .text-area-container ~ .link-external,
 .text-area .text-area-container ~ .link-expand {
-  --bs-text-input-message-margin-top: 8px;
-  padding-right: var(--bs-text-input-padding-x);
-  padding-left: var(--bs-text-input-padding-x);
+  padding-right: 16px;
+  padding-left: 16px;
 }
 
 .helper-text {
-  margin-top: var(--bs-text-input-message-margin-top);
+  margin-top: 8px;
   margin-bottom: 0;
   color: var(--bs-color-content-muted);
   font-size: var(--bs-font-size-label-medium);
@@ -5696,7 +5685,7 @@ optgroup {
 
 .error-text {
   display: none;
-  margin-top: var(--bs-text-input-message-margin-top);
+  margin-top: 8px;
   margin-bottom: 0;
   color: var(--bs-color-content-status-negative);
   font-size: var(--bs-font-size-label-medium);
@@ -6062,7 +6051,6 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 .btn, .btn-close {
   --bs-btn-padding-y: 12px;
-  --bs-btn-font-weight: 700;
   --bs-btn-color: var(--bs-color-action-enabled);
   --bs-btn-bg: transparent;
   --bs-btn-border-width: 1px;
@@ -6087,7 +6075,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   max-width: 30rem;
   min-height: var(--bs-btn-min-height);
   padding: calc(var(--bs-btn-padding-y) - var(--bs-btn-border-width)) calc(var(--bs-btn-padding-end) - var(--bs-btn-border-width)) calc(var(--bs-btn-padding-y) - var(--bs-btn-border-width)) calc(var(--bs-btn-padding-start) - var(--bs-btn-border-width));
-  font-weight: var(--bs-btn-font-weight);
+  font-weight: 700;
   color: var(--bs-btn-color);
   text-align: center;
   text-decoration: none;
@@ -8928,9 +8916,6 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 
 .breadcrumb {
-  --bs-breadcrumb-divider-color: var(--bs-color-content-default);
-  --bs-breadcrumb-divider: var(--bs-breadcrumb-divider-icon) /* rtl: var(--bs-breadcrumb-divider-icon) */;
-  --bs-breadcrumb-item-gap: 4px;
   max-width: initial;
   padding-left: 0;
   margin-bottom: 0;
@@ -8944,8 +8929,8 @@ ol.bullet-list > li > ol > li > ol > li::before {
 .breadcrumb .breadcrumb-item {
   display: none;
   align-items: center;
-  min-width: calc(32px + 2 * var(--bs-breadcrumb-item-gap) + 16px);
-  padding-right: var(--bs-breadcrumb-item-gap);
+  min-width: calc(32px + 8px + 16px);
+  padding-right: 4px;
   white-space: nowrap;
 }
 .breadcrumb .breadcrumb-item::after {
@@ -8953,12 +8938,12 @@ ol.bullet-list > li > ol > li > ol > li::before {
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  margin-left: var(--bs-breadcrumb-item-gap);
-  color: var(--bs-breadcrumb-divider-color);
+  margin-left: 4px;
+  color: var(--bs-color-content-default);
   content: "";
   background-color: currentcolor;
-  -webkit-mask-image: var(--bs-breadcrumb-divider);
-  mask-image: var(--bs-breadcrumb-divider);
+  -webkit-mask-image: var(--bs-breadcrumb-divider-icon);
+  mask-image: var(--bs-breadcrumb-divider-icon);
   /* rtl:raw:
   transform: scaleX(-1);
   */
@@ -9354,13 +9339,6 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-tag-border-width: 0px;
   --bs-tag-background-color: var(--bs-color-surface-inverse-high);
   --bs-tag-asset-color: currentcolor;
-  --bs-tag-loading-dasharray: 92;
-  --bs-tag-loading-animation: 2.1875s infinite linear rotate1-indeterminate, 1.25s linear infinite rotate2-indeterminate;
-  --bs-tag-positive-icon: var(--bs-alert-success-icon);
-  --bs-tag-info-icon: var(--bs-alert-info-icon);
-  --bs-tag-warning-external-icon: var(--bs-alert-warning-icon);
-  --bs-tag-warning-internal-icon: var(--bs-alert-warning-internal-icon);
-  --bs-tag-negative-icon: var(--bs-alert-error-icon);
   position: relative;
   display: inline-flex;
   gap: var(--bs-tag-asset-gap);
@@ -9467,16 +9445,16 @@ ol.bullet-list > li > ol > li > ol > li::before {
   border-radius: 2000px;
 }
 .tag.tag-positive .tag-status-icon {
-  -webkit-mask-image: var(--bs-tag-positive-icon);
-  mask-image: var(--bs-tag-positive-icon);
+  -webkit-mask-image: var(--bs-alert-success-icon);
+  mask-image: var(--bs-alert-success-icon);
 }
 .tag.tag-info .tag-status-icon {
-  -webkit-mask-image: var(--bs-tag-info-icon);
-  mask-image: var(--bs-tag-info-icon);
+  -webkit-mask-image: var(--bs-alert-info-icon);
+  mask-image: var(--bs-alert-info-icon);
 }
 .tag.tag-warning:not(.tag-muted) .tag-status-icon {
-  -webkit-mask-image: var(--bs-tag-warning-external-icon);
-  mask-image: var(--bs-tag-warning-external-icon);
+  -webkit-mask-image: var(--bs-alert-warning-icon);
+  mask-image: var(--bs-alert-warning-icon);
 }
 .tag.tag-warning.tag-muted .tag-status-icon {
   position: relative;
@@ -9495,17 +9473,17 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 .tag.tag-warning.tag-muted .tag-status-icon::before {
   background-color: var(--bs-icon-color-content-status-warning-external-shape);
-  -webkit-mask-image: var(--bs-tag-warning-external-icon);
-  mask-image: var(--bs-tag-warning-external-icon);
+  -webkit-mask-image: var(--bs-alert-warning-icon);
+  mask-image: var(--bs-alert-warning-icon);
 }
 .tag.tag-warning.tag-muted .tag-status-icon::after {
   background-color: var(--bs-icon-color-content-status-warning-internal-shape);
-  -webkit-mask-image: var(--bs-tag-warning-internal-icon);
-  mask-image: var(--bs-tag-warning-internal-icon);
+  -webkit-mask-image: var(--bs-alert-warning-internal-icon);
+  mask-image: var(--bs-alert-warning-internal-icon);
 }
 .tag.tag-negative .tag-status-icon {
-  -webkit-mask-image: var(--bs-tag-negative-icon);
-  mask-image: var(--bs-tag-negative-icon);
+  -webkit-mask-image: var(--bs-alert-error-icon);
+  mask-image: var(--bs-alert-error-icon);
 }
 .tag:not(.loading) .tag-loader {
   display: none;
@@ -9527,10 +9505,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
 .tag .tag-loader > .tag-loader-inner {
   fill: none;
   stroke: var(--bs-tag-asset-color);
-  stroke-dasharray: var(--bs-tag-loading-dasharray);
+  stroke-dasharray: 92;
   stroke-width: 8;
   transform-origin: center;
-  animation: var(--bs-tag-loading-animation);
+  animation: 2.1875s infinite linear rotate1-indeterminate, 1.25s linear infinite rotate2-indeterminate;
 }
 
 [aria-disabled=true] .tag,
