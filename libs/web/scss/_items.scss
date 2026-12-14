@@ -371,12 +371,12 @@
 //
 
 :is(.item-accordion, .item-navigation) {
-  .item-container {
+  > .item-container {
     position: relative;
   }
 
   // Handle nesting in accordions
-  > * > .item-content::after {
+  > .item-container > .item-content::after {
     display: flex;
     flex-shrink: 0;
     order: var(--#{$prefix}list-item-nav-order, 1);
@@ -387,17 +387,17 @@
     mask: var(--#{$prefix}list-item-nav-icon, $list-item-next-icon) center / contain no-repeat;
   }
 
-  &:where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover):not(:has(.item-slot:hover))) {
+  &:where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover)) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-hover};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-hover};
   }
 
-  &:where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible):not(:has(.item-slot:focus-visible))) {
+  &:where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible)) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-focus};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-focus};
   }
 
-  &:where(:has(> .item-interactive:active, > .item-container .item-interactive:active):not(:has(.item-slot:active))) {
+  &:where(:has(> .item-interactive:active, > .item-container .item-interactive:active)) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-pressed};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-pressed};
   }
