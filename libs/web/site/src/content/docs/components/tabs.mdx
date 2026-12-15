@@ -1,0 +1,99 @@
+---
+title: Tabs
+description: Documentation and examples for how to use OUDS Web’s included navigation components.
+aliases:
+  - "/docs/components/navs/"
+  - "/docs/components/nav/"
+  - "/docs/components/navs-tabs/"
+  - "/docs/components/nav-tab/"
+  - "/docs/[[config:docs_version]]/components/navs-tabs/"
+  - "/docs/[[config:docs_version]]/components/nav-tab/"
+  - "/docs/components/tabs/"
+toc: true
+types:
+  - Line tabs
+---
+
+import { getVersionedDocsPath } from '@libs/path'
+
+```html class="" buttonLabel=""
+<nav class="tabs line-tabs">
+  <div class="container-fluid container-max-width optional">
+    <ul class="tabs-list" role="tablist">
+      <li class="tab-item" role="presentation"><button class="tabs-interactive active" role="tab">Tab 1 link ou button</button></li>
+      <li class="tab-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 2</button></li>
+      <li class="tab-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 3</button></li>
+      <li class="tab-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 4</button></li>
+    </ul>
+  </div>
+</nav>
+<div class="tabs-content" id="myTabContent">
+  <div class="tabs-pane show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Home tab’s</strong> associated content.</p>
+  </div>
+  <div class="tabs-pane" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Profile tab’s</strong> associated content.</p>
+  </div>
+  <div class="tabs-pane" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Contact tab’s</strong> associated content.</p>
+  </div>
+  <div class="tabs-pane" id="disabled-tab-pane" role="tabpanel" aria-labelledby="disabled-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Disabled tab’s</strong> associated content.</p>
+  </div>
+</div>
+
+<nav class="tabs line-tabs">
+  <div class="container-fluid container-max-width optional">
+    <ul class="tabs-list">
+      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs line-tabs">
+    <ul class="tabs-list">
+      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs line-tabs tabs-start-aligned">
+    <ul class="tabs-list">
+      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs line-tabs tabs-no-divider">
+    <ul class="tabs-list">
+      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs line-tabs">
+    <ul class="tabs-list">
+      <li class="tab-item"><a href="#" class="tabs-interactive active"><svg></svg><span><span>Tab 1</span><span>Description</span></span></a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+```
