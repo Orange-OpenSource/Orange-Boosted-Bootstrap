@@ -1,0 +1,403 @@
+---
+title: Spacing
+description: OUDS Web includes a wide range of shorthand responsive margin, padding, and gap utility classes to modify an element’s appearance.
+aliases:
+  - "/docs/utilities/spacing/"
+toc: true
+---
+import { getTokenValue } from '@libs/sass-variables'
+
+export const fixedSpacingLevel = [
+  "none",
+  "3xsmall",
+  "2xsmall",
+  "xsmall",
+  "small",
+  "medium",
+  "large",
+  "xlarge",
+  "2xlarge",
+  "3xlarge",
+  "4xlarge",
+  "5xlarge",
+]
+
+export const scaledSpacingLevel = [
+  "none",
+  "3xsmall",
+  "2xsmall",
+  "xsmall",
+  "small",
+  "medium",
+  "large",
+  "xlarge",
+  "2xlarge",
+  "3xlarge"
+]
+
+
+export const screenSize = [
+  "mobile",
+  "tablet",
+  "desktop"
+]
+
+## Margin and padding
+
+Assign responsive-friendly `margin` or `padding` values to an element or a subset of its sides with shorthand classes. Includes support for individual properties, all properties, and vertical and horizontal properties. Classes are built from a default Sass map ranging from `none` to `5xlarge`. Classes include fixed values on zoom (using `px`).
+
+### Notation for fixed values
+
+Spacing utilities that apply to all breakpoints, from `2xs` to `3xl`, have no breakpoint abbreviation in them. This is because those classes are applied from `min-width: 0` and up, and thus are not bound by a media query. The remaining breakpoints, however, do include a breakpoint abbreviation.
+
+The classes are named using the format `{property}{sides}-{size}` for `2xs` and `{breakpoint}:{property}{sides}-{size}` for `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, and `3xl`.
+
+Where *property* is one of:
+
+- `m` - for classes that set `margin`
+- `p` - for classes that set `padding`
+
+Where *sides* is one of:
+
+- `t` - for classes that set `margin-top` or `padding-top`
+- `b` - for classes that set `margin-bottom` or `padding-bottom`
+- `s` - (start) for classes that set `margin-left` or `padding-left` in LTR, `margin-right` or `padding-right` in RTL
+- `e` - (end) for classes that set `margin-right` or `padding-right` in LTR, `margin-left` or `padding-left` in RTL
+- `x` - for classes that set `margin-inline` or `padding-inline`
+- `y` - for classes that set `margin-block` or `padding-block`
+- blank - for classes that set a `margin` or `padding` on all 4 sides of the element
+
+Where *size* is one of:
+
+<ul>
+  {
+    fixedSpacingLevel.map((level) => (
+      <li><code>{level}</code> - for classes that set
+        the <code>margin</code> or <code>padding</code> to <code>{getTokenValue(`$ouds-space-fixed-${level}`)}</code>
+      </li>
+    ))
+  }
+  <li>`auto` - for classes that set the `margin` to `auto`</li>
+  <li>`gridgap` - for classes that set the `margin` to `var(--bs-grid-gap)` [see below](#grid-measures)</li>
+  <li>`gridmargin` - for classes that set the `margin` to `var(--bs-grid-margin)` [see below](#grid-measures)</li>
+</ul>
+
+(You can but shouldn’t add more sizes by adding entries to the `$ouds-dimension-space-fixed` Sass map variable.)
+
+<BootstrapCompatibility>
+
+Spacing utilities that apply to all breakpoints, from `xs` to `xxl`, have no breakpoint abbreviation in them. This is because those classes are applied from `min-width: 0` and up, and thus are not bound by a media query. The remaining breakpoints, however, do include a breakpoint abbreviation.
+
+The classes are named using the format `{property}{sides}-{size}` for `xs` and `{property}{sides}-{breakpoint}-{size}` for `sm`, `md`, `lg`, `xl`, and `xxl`.
+
+Where *property* is one of:
+
+- `m` - for classes that set `margin`
+- `p` - for classes that set `padding`
+
+Where *sides* is one of:
+
+- `t` - for classes that set `margin-top` or `padding-top`
+- `b` - for classes that set `margin-bottom` or `padding-bottom`
+- `s` - (start) for classes that set `margin-left` or `padding-left` in LTR, `margin-right` or `padding-right` in RTL
+- `e` - (end) for classes that set `margin-right` or `padding-right` in LTR, `margin-left` or `padding-left` in RTL
+- `x` - for classes that set both `*-left` and `*-right`
+- `y` - for classes that set both `*-top` and `*-bottom`
+- blank - for classes that set a `margin` or `padding` on all 4 sides of the element
+
+Where *size* is one of:
+
+- `0` - for classes that eliminate the `margin` or `padding` by setting it to `0`
+- `1` - (by default) for classes that set the `margin` or `padding` to `.25rem`
+- `2` - (by default) for classes that set the `margin` or `padding` to `.75rem`
+- `3` - (by default) for classes that set the `margin` or `padding` to `1.5rem`
+- `4` - (by default) for classes that set the `margin` or `padding` to `2.5rem`
+- `5` - (by default) for classes that set the `margin` or `padding` to `3.5rem`
+- `auto` - for classes that set the `margin` to auto
+
+(You can add more sizes by adding entries to the `$spacers` Sass map variable.)
+
+</BootstrapCompatibility>
+
+### Notation for scaled values
+
+Spacing utilities that evolve across all breakpoints, from `2xs` to `3xl`, have no breakpoint abbreviation in them since they are auto-sufficient from a responsive point of view.
+
+The classes are named using the format `{property}{sides}-scaled-{size}`.
+
+Where *property* is one of:
+
+- `m` - for classes that set `margin`
+- `p` - for classes that set `padding`
+
+Where *sides* is one of:
+
+- `t` - for classes that set `margin-top` or `padding-top`
+- `b` - for classes that set `margin-bottom` or `padding-bottom`
+- `s` - (start) for classes that set `margin-left` or `padding-left` in LTR, `margin-right` or `padding-right` in RTL
+- `e` - (end) for classes that set `margin-right` or `padding-right` in LTR, `margin-left` or `padding-left` in RTL
+- `x` - for classes that set both `*-left` and `*-right`
+- `y` - for classes that set both `*-top` and `*-bottom`
+- blank - for classes that set a `margin` or `padding` on all 4 sides of the element
+
+Where *size* is one of:
+
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+    <tr>
+      <th>Size name</th>
+      <th>Size for mobile (`2xs` to `sm`)</th>
+      <th>Size for tablet (`md` to `lg`)</th>
+      <th>Size for desktop (`xl` and upper)</th>
+    </tr>
+    </thead>
+    <tbody>
+    {
+      scaledSpacingLevel.map((level) => (
+        <tr>
+          <td>
+            <code>{level}</code>
+          </td>
+          {
+            screenSize.map((size) => (
+              <td>
+                <code>{getTokenValue(`$ouds-space-scaled-${level}-${size}`)}</code>
+              </td>
+            ))
+          }
+        </tr>
+      ))
+    }
+    </tbody>
+  </table>
+</div>
+
+(You can but shouldn’t add more sizes by adding entries to the `$ouds-dimension-space-scaled` Sass map variable.)
+
+### Examples
+
+Here are some representative examples of these classes:
+
+```scss buttonLabel="spacing examples" markupOnly
+.mt-none {
+  margin-top: $ouds-space-fixed-none !important;
+}
+
+.ms-scaled-large {
+  margin-left: var(--bs-space-scaled-large) !important;
+}
+
+.px-scaled-2xsmall {
+  padding-right: var(--bs-space-scaled-2xsmall) !important;
+  padding-left: var(--bs-space-scaled-2xsmall) !important;
+}
+
+.p-2xlarge {
+  padding: $ouds-space-fixed-2xlarge !important;
+}
+```
+
+<BootstrapCompatibility>
+
+```scss buttonLabel="bootstrap spacing examples" markupOnly
+.mt-0 {
+  margin-top: 0 !important;
+}
+
+.ms-1 {
+  margin-left: ($spacer * .25) !important;
+}
+
+.px-2 {
+  padding-left: ($spacer * .5) !important;
+  padding-right: ($spacer * .5) !important;
+}
+
+.p-3 {
+  padding: $spacer !important;
+}
+```
+
+</BootstrapCompatibility>
+
+The first two examples show the scaled and fixed margin classes in action. The last one shows how to recreate an equivalent of `.mx-scaled-large` by combining other responsive margin classes.
+
+Please note that if you mix the scaled and fixed classes, the fixed classes will override the scaled ones.
+
+```html buttonLabel="scaled and fixed margin example" class="bd-example-spacings"
+<div class="mx-scaled-large">Large scaled x margin</div>
+<div class="mx-large">Large x margin (fixed)</div>
+<div class="mx-large md:mx-xlarge xl:mx-2xlarge">Large scaled x margin (manually)</div>
+```
+
+### Horizontal centering
+
+Additionally, OUDS Web also includes an `.mx-auto` class for horizontally centering fixed-width block level content—that is, content that has `display: block` and a `width` set—by setting the horizontal margins to `auto`.
+
+```html showMarkup={false}
+<div class="mx-auto p-small" style="width: 200px; background-color: rgba(var(--bd-primary-light-rgb), .15); border: rgba(var(--bd-primary-light-rgb), .3) solid 1px;">
+  Centered element
+</div>
+```
+
+```html buttonLabel="horizontal centering" markupOnly
+<div class="mx-auto p-small" style="width: 200px;">
+  Centered element
+</div>
+```
+
+## Negative margin
+
+In CSS, `margin` properties can utilize negative values (`padding` cannot). These negative margins are **disabled by default**, but can be enabled in Sass by setting `$enable-negative-margins: true`.
+
+<Callout type="info">
+ The [negative margins for grid measures](#grid-measures) are always available, irrespective of `$enable-negative-margins` value.
+</Callout>
+
+The syntax is nearly the same as the default, positive margin utilities, but with the addition of `n` before the requested size. Here are some example classes that are the opposite of `.mt-small` and `.ms-scaled-large`:
+
+```scss buttonLabel="negative margin examples" markupOnly
+.mt-nsmall {
+  margin-top: -$ouds-space-fixed-small !important;
+}
+
+.ms-scaled-nlarge {
+  margin-top: calc(-1 * var(--bs-space-scaled-large)) !important;
+}
+```
+
+<BootstrapCompatibility>
+
+Here’s an example class that’s the opposite of `.mt-1`:
+
+```scss buttonLabel="Bootstrap negative margin example" markupOnly
+.mt-n1 {
+  margin-top: -0.25rem !important;
+}
+```
+
+</BootstrapCompatibility>
+
+## Gap
+
+When using `display: grid` or `display: flex`, you can make use of `gap` utilities on the parent element. This can save on having to add margin utilities to individual children of a grid or flex container. Gap utilities are responsive by default, and are generated via our utilities API, based on the `$ouds-dimension-space-fixed` Sass map.
+
+```html buttonLabel="gap utility example" class="bd-example-cssgrid"
+<div style="grid-template-columns: 1fr 1fr;" class="d-grid gap-large">
+  <div class="p-small">Grid item 1</div>
+  <div class="p-small">Grid item 2</div>
+  <div class="p-small">Grid item 3</div>
+  <div class="p-small">Grid item 4</div>
+</div>
+```
+
+Support includes responsive options for all of OUDS Web’s grid breakpoints, as well as sizes from the `$ouds-dimension-space-fixed` map (`none`–`5xlarge`). There is no `.gap-auto` utility class as it’s effectively the same as `.gap-none`.
+
+<BootstrapCompatibility>
+
+Gap utilities are responsive by default, and are generated via our utilities API, based on the `$spacers` Sass map.
+
+```html buttonLabel="bootstrap gap utility example" class="bd-example-cssgrid"
+<div style="grid-template-columns: 1fr 1fr;" class="d-grid gap-3">
+  <div class="p-2">Grid item 1</div>
+  <div class="p-2">Grid item 2</div>
+  <div class="p-2">Grid item 3</div>
+  <div class="p-2">Grid item 4</div>
+</div>
+```
+
+Support includes responsive options for all of OUDS Web’s grid breakpoints, as well as six sizes from the `$spacers` map (`0`–`5`). There is no `.gap-auto` utility class as it’s effectively the same as `.gap-0`.
+
+</BootstrapCompatibility>
+
+### `row-gap`
+
+`row-gap` sets the vertical space between children items in the specified container.
+
+```html buttonLabel="row-gap utility example" class="bd-example-cssgrid"
+<div style="grid-template-columns: 1fr 1fr;" class="d-grid row-gap-large">
+  <div class="p-small">Grid item 1</div>
+  <div class="p-small">Grid item 2</div>
+  <div class="p-small">Grid item 3</div>
+  <div class="p-small">Grid item 4</div>
+</div>
+```
+
+<BootstrapCompatibility>
+
+```html buttonLabel="bootstrap row-gap utility example" class="bd-example-cssgrid"
+<div style="grid-template-columns: 1fr 1fr;" class="d-grid row-gap-3">
+  <div class="p-2">Grid item 1</div>
+  <div class="p-2">Grid item 2</div>
+  <div class="p-2">Grid item 3</div>
+  <div class="p-2">Grid item 4</div>
+</div>
+```
+
+</BootstrapCompatibility>
+
+### `column-gap`
+
+`column-gap` sets the horizontal space between children items in the specified container.
+
+```html buttonLabel="column-gap utility example" class="bd-example-cssgrid"
+<div style="grid-template-columns: 1fr 1fr;" class="d-grid column-gap-large">
+  <div class="p-small">Grid item 1</div>
+  <div class="p-small">Grid item 2</div>
+  <div class="p-small">Grid item 3</div>
+  <div class="p-small">Grid item 4</div>
+</div>
+```
+
+<BootstrapCompatibility>
+
+```html buttonLabel="bootstrap column-gap utility example" class="bd-example-cssgrid"
+<div style="grid-template-columns: 1fr 1fr;" class="d-grid column-gap-3">
+  <div class="p-2">Grid item 1</div>
+  <div class="p-2">Grid item 2</div>
+  <div class="p-2">Grid item 3</div>
+  <div class="p-2">Grid item 4</div>
+</div>
+```
+
+</BootstrapCompatibility>
+
+### Scaled gap
+
+We also provide scaled versions of the gap (including `row-gap` and `column-gap`). These are generated via our Utilities API, based on the `$ouds-dimension-space-scaled` Sass map.
+
+```html buttonLabel="scaled gap utility example" class="bd-example-cssgrid"
+<div style="grid-template-columns: 1fr 1fr;" class="d-grid gap-scaled-medium">
+  <div class="p-small">Grid item 1</div>
+  <div class="p-small">Grid item 2</div>
+  <div class="p-small">Grid item 3</div>
+  <div class="p-small">Grid item 4</div>
+</div>
+```
+
+## Grid measures
+
+OUDS web provides two specific sizes based on grid measures: `gridgap` and `gridmargin` which use the custom properties `--bs-grid-gap` and `--bs-grid-margin`, respectively. These custom properties are responsive so the values will depend on the current viewport breakpoint. These utilities are available as `margin`, `padding` or `gap` and can be applied on a specific breakpoint, they use the [same notation as fixed values](#notation-for-fixed-values).
+
+```html buttonLabel="grid measures example" class="bd-example-spacings"
+<div class="px-gridgap">Gridgap padding</div>
+<div class="xl:px-gridgap">Grid-gap padding for xl viewports</div>
+<div class="mt-gridmargin">Grid-margin margin viewports</div>
+```
+
+### Edge to edge containers
+
+<Callout type="info">
+  The negative margins for grid measures are always available, unlike [the other negative margins](#negative-margin).
+</Callout>
+
+The negative `gridmargin` `margin` utility can be used to create edge to edge containers, the following example creates an edge to edge container on the smaller breakpoints.
+
+<div class="mx-ngridmargin lg:mx-none py-small lg:px-small px-gridmargin mb-small" style="background-color: rgba(var(--bd-primary-light-rgb), 0.15);">Edge to edge container on smaller breakpoints</div>
+
+```html buttonLabel="edge to edge container" markupOnly
+<div class="mx-ngridmargin lg:mx-none px-gridmargin py-small lg:px-small">
+  Edge to edge container on smaller breakpoints
+</div>
+```

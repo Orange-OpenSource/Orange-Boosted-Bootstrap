@@ -1,0 +1,133 @@
+---
+title: Containers
+description: Containers are a fundamental building block of OUDS Web that contain, pad, and align your content within a given device or viewport.
+aliases:
+  - "/docs/layout/containers/"
+toc: true
+---
+
+import { getConfig } from '@libs/config'
+import { getTokenValue } from '@libs/sass-variables'
+
+## How they work
+
+Containers are the most basic layout element in OUDS Web and are **required when using our default grid system**. Containers are used to contain, pad, and (sometimes) center the content within them. While containers *can* be nested, most layouts do not require a nested container.
+
+OUDS Web provides a single responsive container, `.container-fluid`, which ensures a `width: 100%` at all breakpoints. To optimize its use, pair it with the `.container-max-width` or `.container-max-width-wide` classes. For further details, refer to the [Fluid containers](#fluid-containers) section.
+
+The table below compares `.container-fluid`'s `max-width` with `.container-max-width` or `.container-max-width-wide` or none across each breakpoint.
+
+<Callout type="info" name="containers-max-width" />
+
+See them in action and compare them in our [Grid example]([[docsref:/examples/grid/#containers]]) and [Grid system example]([[docsref:/examples/grid-system/]]).
+
+Please note that we apply an extra-padding on our containers (see [our mixin](#sass-mixins)).
+
+<BsTable class="table">
+|  | 2x-small<div class="fw-normal">&lt;{getTokenValue('$ouds-grid-xs-min-width')}</div> | X-small<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-xs-min-width')}</div> | Small<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-sm-min-width')}</div> | Medium<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-md-min-width')}</div> | Large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-lg-min-width')}</div> | X-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-xl-min-width')}</div> | 2x-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-2xl-min-width')}</div> | 3x-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-3xl-min-width')}</div> |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `.container-fluid` with `.container-max-width`  | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xl-margin')})</span> | {getTokenValue('$ouds-grid-2xl-max-width-alt').slice(0, -2) - 2 * getTokenValue('$ouds-grid-2xl-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-2xl-max-width-alt').slice(0, -2) - 2 * getTokenValue('$ouds-grid-2xl-margin').slice(0, -2)}px |
+| `.container-fluid` with `.container-max-width-wide`  | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xl-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xl-margin')})</span> | {getTokenValue('$ouds-grid-3xl-max-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-3xl-margin').slice(0, -2)}px |
+| `.container-fluid` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xl-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xl-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-3xl-margin')})</span> |
+</BsTable>
+
+<BootstrapCompatibility>
+
+<Callout type="negative">
+  **These containers should not be used for {getConfig().display_brand} websites.** Instead, use the containers provided by OUDS Web: `.container-fluid` associated or not with `.container-max-width`.
+</Callout>
+
+Bootstrap compatibility enables the use of three different containers:
+
+- `.container`, which sets a static `max-width` between each responsive breakpoint.
+- `.container-{breakpoint}`, which follow the `.container-fluid` behavior until the specified breakpoint, then it follows the `.container` one.
+- `.container-fluid`, which sets the `width: 100%` at all breakpoints.
+
+Moreover, Bootstrap compatibility includes the support for xxl breakpoint, defined like 2xl, making `.container-xxl` class available.
+
+The table below illustrates how each container’s `max-width` compares to the original `.container` and `.container-fluid` across each breakpoint.
+
+Please note that we apply an extra-padding on our containers (see [our mixin](#sass-mixins)).
+
+<BsTable class="table">
+|  | 2x-small<div class="fw-normal">&lt;{getTokenValue('$ouds-grid-xs-min-width')}</div> | X-small<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-xs-min-width')}</div> | Small<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-sm-min-width')}</div> | Medium<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-md-min-width')}</div> | Large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-lg-min-width')}</div> | X-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-xl-min-width')}</div> | 2x-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-2xl-min-width')}</div> | 3x-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-3xl-min-width')}</div> |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `.container` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | {getTokenValue('$ouds-grid-xs-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xs-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-sm-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-sm-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-md-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-md-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-lg-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-lg-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-xl-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xl-margin').slice(0, -2)}px | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-xs` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | {getTokenValue('$ouds-grid-xs-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xs-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-sm-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-sm-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-md-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-md-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-lg-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-lg-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-xl-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xl-margin').slice(0, -2)}px | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-sm` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | {getTokenValue('$ouds-grid-sm-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-sm-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-md-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-md-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-lg-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-lg-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-xl-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xl-margin').slice(0, -2)}px | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-md` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | {getTokenValue('$ouds-grid-md-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-md-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-lg-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-lg-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-xl-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xl-margin').slice(0, -2)}px | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-lg` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | {getTokenValue('$ouds-grid-lg-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-lg-margin').slice(0, -2)}px | {getTokenValue('$ouds-grid-xl-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xl-margin').slice(0, -2)}px | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-xl` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | {getTokenValue('$ouds-grid-xl-min-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-xl-margin').slice(0, -2)}px | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-2xl` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xl-margin')})</span> | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-xxl` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xl-margin')})</span> | 1{getTokenValue('$ouds-grid-sm-min-width')} | 1656px |
+| `.container-3xl` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xl-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xl-margin')})</span> | 1656px |
+| `.container-fluid` | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xs-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-sm-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-md-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-lg-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-xl-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-2xl-margin')})</span> | <span class="text-muted">100% -<br />(2 * {getTokenValue('$ouds-grid-3xl-margin')})</span> |
+</BsTable>
+
+## Default container
+
+Our default `.container` class is a responsive, fixed-width container, meaning its `max-width` changes at each breakpoint.
+
+**This container should not be used for {getConfig().display_brand} websites.**
+
+<Code lang="html" buttonLabel="default container (Bootstrap compatibility)" code={`<div class="container-fluid">
+    <!-- Content here -->
+  </div>`} />
+
+## Responsive containers
+
+Responsive containers allow you to specify a class that follows the `.container-fluid` behavior until the specified breakpoint is reached, after which we apply `max-width`s for each of the higher breakpoints. For example, `.container-sm` behaves like the `.container-fluid` to start until the `sm` breakpoint is reached, where it will scale up with `md`, `lg`, `xl`, `2xl`, `xxl` and `3xl`.
+
+<Code lang="html" buttonLabel="responsive containers (Bootstrap compatibility)" code={`
+  <div class="container-xs">100% wide until x-small breakpoint</div>
+  <div class="container-sm">100% wide until small breakpoint</div>
+  <div class="container-md">100% wide until medium breakpoint</div>
+  <div class="container-lg">100% wide until large breakpoint</div>
+  <div class="container-xl">100% wide until x-large breakpoint</div>
+  <div class="container-2xl">100% wide until 2x-large breakpoint</div>
+  <div class="container-xxl">100% wide until 2x-large breakpoint</div>
+  <div class="container-3xlarge">100% wide until 3x-large breakpoint</div>`} />
+
+</BootstrapCompatibility>
+
+## Fluid containers
+
+Use `.container-fluid` for a full width container with minimum margins, spanning almost the entire width of the viewport.
+
+<Code lang="html" buttonLabel="fluid container" code={`<div class="container-fluid">
+    ...
+  </div>`} />
+
+### Default max width
+
+Most of the time, this container should be associated by default with the class `.container-max-width`. After breakpoint `2xl`, this class:
+- limits the container width to {getTokenValue('$ouds-grid-2xl-max-width-alt')} (including margins),
+- limits container margin to {getTokenValue('$ouds-grid-2xl-margin')} each side,
+- limits gutters width to {getTokenValue('$ouds-grid-2xl-column-gap')}.
+
+It is defined as follows:
+
+<ScssDocs name="containers-max-default" file="scss/_containers.scss" buttonLabel="container max width"/>
+
+### Alternative max width
+
+If you need even more space, consider using the `.container-max-width-wide` class instead. After breakpoint `3xl`, this class:
+- limits the container width to {getTokenValue('$ouds-grid-3xl-max-width')} (including margins),
+- limits container margin to {getTokenValue('$ouds-grid-3xl-margin')} each side,
+- limits gutters width to {getTokenValue('$ouds-grid-3xl-column-gap')}.
+
+<ScssDocs name="containers-max-alt" file="scss/_containers.scss" buttonLabel="container max width"/>
+
+### Comparison of fluid and max-width containers
+
+<Callout type="info" name="containers-max-width" />
+
+Comparison between `.container-fluid` with `.container-max-width` or `.container-max-width-wide` and `.container-fluid` alone can be seen in the following table:
+
+<BsTable class="table">
+|  | X-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-xl-min-width')}</div> | 2x-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-2xl-min-width')}</div> | 3x-large<div class="fw-normal">&ge;{getTokenValue('$ouds-grid-3xl-min-width')}</div> |
+| --- | --- | --- | --- |
+| `.container-fluid` with <br />`.container-max-width` | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-xl-margin')})</code></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-xl-column-gap')}</code></li></ul> | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-2xl-margin')})</code></li><li><b>Max-width <code>{getTokenValue('$ouds-grid-2xl-max-width-alt').slice(0, -2) - 2 * getTokenValue('$ouds-grid-2xl-margin').slice(0, -2)}px</code></b></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-2xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-2xl-column-gap')}</code></li></ul> | <ul class="mb-none"><li><b>Width <code>{getTokenValue('$ouds-grid-2xl-max-width-alt').slice(0, -2) - 2 * getTokenValue('$ouds-grid-2xl-margin').slice(0, -2)}px</code></b></li><li><b>Margin <code>2 * {getTokenValue('$ouds-grid-2xl-margin')}</code></b></li><li><b>Gutter <code>{getTokenValue('$ouds-grid-2xl-column-gap')}</code></b></li></ul> |
+| `.container-fluid` with <br />`.container-max-width-wide` | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-xl-margin')})</code></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-xl-column-gap')}</code></li></ul> | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-2xl-margin')})</code></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-2xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-2xl-column-gap')}</code></li></ul> | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-3xl-margin')})</code></li><li><b>Max-width <code>{getTokenValue('$ouds-grid-3xl-max-width').slice(0, -2) - 2 * getTokenValue('$ouds-grid-3xl-margin').slice(0, -2)}px</code></b></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-3xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-3xl-column-gap')}</code></li></ul> |
+| `.container-fluid` | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-xl-margin')})</code></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-xl-column-gap')}</code></li></ul> | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-2xl-margin')})</code></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-2xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-2xl-column-gap')}</code></li></ul> | <ul class="mb-none"><li>Width <code>100% - (2 * {getTokenValue('$ouds-grid-3xl-margin')})</code></li><li>Margin <code>2 * {getTokenValue('$ouds-grid-3xl-margin')}</code></li><li>Gutter <code>{getTokenValue('$ouds-grid-3xl-column-gap')}</code></li></ul> |
+</BsTable>

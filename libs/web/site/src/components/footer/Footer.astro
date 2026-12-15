@@ -1,0 +1,315 @@
+---
+import { getConfig } from '@libs/config'
+import { getVersionedDocsPath } from '@libs/path'
+import type { Layout } from '@libs/layout'
+
+interface Props {
+  layout: Layout
+  title: string
+}
+
+const { layout } = Astro.props
+const { title } = Astro.props
+---
+
+<footer class="footer navbar bd-footer" data-bs-theme="dark">
+  <h2 class="visually-hidden">OUDS Web sitemap & information</h2>
+  <div class="container-fluid container-max-width footer-nav">
+    <nav class="accordion" id="sitemapAccordion" aria-label="OUDS Web sitemap footer">
+      <div class="row">
+        <div class="footer-column md:col-6 lg:col-2">
+          <h3 class="accordion-header footer-heading" id="headingGuides">
+            <button
+              class="accordion-button collapsed container-fluid container-max-width px-gridmargin md:d-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseGuides"
+              aria-expanded="false"
+              aria-controls="collapseGuides"
+            >
+              Guides
+            </button>
+            <span class="d-none md:d-flex">Guides</span>
+          </h3>
+          <div
+            id="collapseGuides"
+            class="container-fluid container-max-width accordion-collapse collapse"
+            data-bs-parent="#sitemapAccordion"
+          >
+            <ul class="navbar-nav ps-large md:ps-none">
+              <li>
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('getting-started') }]}
+                  {...Astro.url.pathname.includes('getting-started') && { 'aria-current': 'true' }}
+                  href={getVersionedDocsPath('getting-started')}
+                  aria-describedby="headingGuides"
+                >
+                  Getting started
+                </a>
+              </li>
+              <li>
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('customize') }]}
+                  {...Astro.url.pathname.includes('customize') && { 'aria-current': 'true' }}
+                  href={getVersionedDocsPath('customize')}
+                  aria-describedby="headingGuides"
+                >
+                  Customize
+                </a>
+              </li>
+              <li>
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('dual-mode') }]}
+                  {...Astro.url.pathname.includes('dual-mode') && { 'aria-current': 'true' }}
+                  href={getVersionedDocsPath('dual-mode')}
+                  aria-describedby="headingGuides"
+                >
+                  Dual Mode
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-column md:col-6 lg:col-2">
+          <h3 class="accordion-header footer-heading" id="headingProjects">
+            <button
+              class="accordion-button collapsed container-fluid container-max-width px-gridmargin md:d-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseProjects"
+              aria-expanded="false"
+              aria-controls="collapseProjects"
+            >
+              Projects
+            </button>
+            <span class="d-none md:d-flex">Projects</span>
+          </h3>
+          <div
+            id="collapseProjects"
+            class="container-fluid container-max-width accordion-collapse collapse"
+            data-bs-parent="#sitemapAccordion"
+          >
+            <ul class="navbar-nav ps-large md:ps-none">
+              <li>
+                <a
+                  class="nav-link"
+                  href={`${getConfig().repo}/tree/main`}
+                  aria-describedby="headingProjects"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  OUDS Web
+                </a>
+              </li>
+              <li>
+                <a
+                  class="nav-link"
+                  href={getConfig().bootstrap}
+                  aria-describedby="headingProjects"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Bootstrap
+                </a>
+              </li>
+              <li>
+                <a
+                  class="nav-link"
+                  href={`https://ouds-main--boosted.netlify.app/${getConfig().brand}`}
+                  aria-describedby="headingProjects"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Pre-release on Netlify
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-column md:col-6 lg:col-2 md:mt-xlarge lg:mt-none">
+          <h3 class="accordion-header footer-heading" id="headingCommunity">
+            <button
+              class="accordion-button collapsed container-fluid container-max-width px-gridmargin md:d-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseCommunity"
+              aria-expanded="false"
+              aria-controls="collapseCommunity"
+            >
+              Community
+            </button>
+            <span class="d-none md:d-flex">Community</span>
+          </h3>
+          <div
+            id="collapseCommunity"
+            class="container-fluid container-max-width accordion-collapse collapse"
+            data-bs-parent="#sitemapAccordion"
+          >
+            <ul class="navbar-nav ps-large md:ps-none">
+              <li>
+                <a
+                  class="nav-link"
+                  href={`${getConfig().repo}/issues`}
+                  aria-describedby="headingCommunity"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Issues
+                </a>
+              </li>
+              <li>
+                <a
+                  class="nav-link"
+                  href={`${getConfig().repo}/discussions`}
+                  aria-describedby="headingCommunity"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Discussions
+                </a>
+              </li>
+              <li>
+                <a
+                  class="nav-link"
+                  href="https://teams.microsoft.com/l/channel/19%3Aed6a64c0c22d4b2084d304d0e33a1168%40thread.tacv2/PR04%20-%20%F0%9F%96%A5%EF%B8%8F%20Web%20Browsing?groupId=a9581e9e-6775-46f5-9e4a-3ce57096e6be&tenantId=90c7a20a-f34b-40bf-bc48-b9253b6f5d20"
+                  aria-describedby="headingCommunity"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Teams channel
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-column md:col-6 lg:col-2 md:mt-xlarge lg:mt-none">
+          <h3 class="accordion-header footer-heading" id="headingAbout">
+            <button
+              class="accordion-button collapsed container-fluid container-max-width px-gridmargin md:d-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseAbout"
+              aria-expanded="false"
+              aria-controls="collapseAbout"
+            >
+              About
+            </button>
+            <span class="d-none md:d-flex">About</span>
+          </h3>
+          <div
+            id="collapseAbout"
+            class="container-fluid container-max-width accordion-collapse collapse"
+            data-bs-parent="#sitemapAccordion"
+          >
+            <ul class="navbar-nav ps-large md:ps-none">
+              <li>
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('resources') }]}
+                  {...Astro.url.pathname.includes('resources') && { 'aria-current': 'page' }}
+                  href="/resources"
+                  aria-describedby="headingAbout"
+                >
+                  Resources
+                </a>
+              </li>
+              <li class="d-none">
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('about/overview') }]}
+                  {...Astro.url.pathname.includes('about/overview') && { 'aria-current': 'page' }}
+                  href={getVersionedDocsPath('/about/overview')}
+                  aria-describedby="headingAbout"
+                >
+                  Overview
+                </a>
+              </li>
+              <li>
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('about/team') }]}
+                  {...Astro.url.pathname.includes('about/team') && { 'aria-current': 'page' }}
+                  href={getVersionedDocsPath('/about/team')}
+                  aria-describedby="headingAbout"
+                >
+                  Team
+                </a>
+              </li>
+              <li class="d-none">
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('about/brand') }]}
+                  {...Astro.url.pathname.includes('about/brand') && { 'aria-current': 'page' }}
+                  href={getVersionedDocsPath('/about/brand')}
+                  aria-describedby="headingAbout"
+                >
+                  Brand
+                </a>
+              </li>
+              <li>
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('about/license') }]}
+                  {...Astro.url.pathname.includes('about/license') && { 'aria-current': 'page' }}
+                  href={getVersionedDocsPath('/about/license')}
+                  aria-describedby="headingAbout"
+                >
+                  License
+                </a>
+              </li>
+              <li>
+                <a
+                  class:list={['nav-link', { active: Astro.url.pathname.includes('about/cookies') }]}
+                  {...Astro.url.pathname.includes('about/cookies') && { 'aria-current': 'page' }}
+                  href={getVersionedDocsPath('/about/cookies')}
+                  aria-describedby="headingAbout"
+                >
+                  Cookies
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- OUDS mod: footer specific adaptations -->
+        <div
+          class="footer-column accordion-header md:col-12 lg:col-4 mb-large fw-normal small pt-medium md:pt-2xlarge lg:pt-none"
+        >
+          <p class="px-gridmargin md:px-none">
+            This documentation is an adaptation made by Orange. Original version designed and built with all the love in
+            the world by the <a href="https://github.com/orgs/twbs/people" target="_blank" rel="noopener"
+              >Bootstrap core team</a
+            > with the help of <a
+              href="https://github.com/twbs/bootstrap/graphs/contributors"
+              target="_blank"
+              rel="noopener">their contributors</a
+            >.
+          </p>
+          <p class="px-gridmargin md:px-none">
+            Orange modified code licensed <a
+              href={`${getConfig().repo}/blob/main/LICENSE`}
+              target="_blank"
+              rel="license noopener">MIT</a
+            >-&nbsp;just like <a
+              href="https://github.com/twbs/bootstrap/blob/main/LICENSE"
+              target="_blank"
+              rel="license noopener"
+              title="Bootstrap’s license"
+              aria-label="Bootstrap’s license">Bootstrap</a
+            >, docs <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener"
+              >CC BY 3.0</a
+            >.
+          </p>
+          <p class="px-gridmargin md:px-none">Currently v{getConfig().current_version}.</p>
+          {import.meta.env.NETLIFY && (
+            <p class="px-gridmargin md:px-none">
+              <a href="https://www.netlify.com" target="_blank" rel="noopener">
+                <img
+                  src="https://www.netlify.com/assets/badges/netlify-badge-dark.svg"
+                  alt="Deployed by Netlify"
+                  width="89"
+                  height="40"
+                />
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
+      <!-- End mod -->
+    </nav>
+  </div>
+</footer>

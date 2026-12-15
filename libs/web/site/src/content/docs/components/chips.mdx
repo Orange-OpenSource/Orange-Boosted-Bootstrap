@@ -1,0 +1,730 @@
+---
+title: Chips
+description: A chip is a UI element that captures filtering decisions across a series, a defined list of options, or recommended and predictive choices.
+aliases:
+  - "/docs/components/chips/"
+  - "/docs/components/chip/"
+  - "/docs/[[config:docs_version]]/components/chip/"
+toc: true
+types:
+  - Filter chip
+  - Suggestion chip
+---
+
+import { getVersionedDocsPath } from '@libs/path'
+
+<Callout type="info" title="Design guidelines">
+  For usage guidance, please refer to the [filter chip guidelines](https://r.orange.fr/r/S-ouds-doc-filter-chip) and the [suggestion chip guidelines](https://r.orange.fr/r/S-ouds-doc-suggestion-chip).
+</Callout>
+
+## Overview
+
+### Component types
+
+<ul class="list-unstyled row row-cols-1 sm:row-cols-2 mb-medium">
+  <li class="col">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary" inert>
+        <div class="d-flex align-items-center justify-content-center ratio-16x9">
+          <p class="chip chip-filter mb-none">
+            <input type="checkbox" id="filterCheck" checked tabindex="-1" />
+            <label class="chip-interactive" for="filterCheck">Filter</label>
+          </p>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#filter-chip">Filter chip</a> is a UI element that enables users to select or deselect options within a series, commonly used to capture filtering decisions.</div>
+    </div>
+  </li>
+  <li class="col">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary" inert>
+        <div class="d-flex align-items-center justify-content-center ratio-16x9">
+          <p class="chip chip-suggestion mb-none">
+            <button class="chip-interactive" tabindex="-1" type="button">Suggestion</button>
+          </p>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#suggestion-chip">Suggestion chip</a> is a UI element that presents recommended or predictive options based on the user's input or context, often utilised to capture filtering decisions.</div>
+    </div>
+  </li>
+</ul>
+
+### Approach
+
+Chip components are always displayed in a containing `<ul>` list with a `.chips-container` class.
+
+`.chips-container` manages the overall chip list layout.
+
+`.chip` is the main class defining the chip component. It controls the placement inside the container and the click area.
+
+`.chip-interactive` is the element that carries the interactive part of the component.
+
+### Accessibility
+
+#### Semantics
+
+For accessibility reasons, any informative element, must either be a semantic element itself or be wrapped in an appropriate semantic HTML element. Chips are always displayed as a list so they will always appear as `<li>`s inside a `<ul>` element.
+
+#### Information for visually impaired users
+
+Keep in mind that visually impaired and blind users will lack the visual context that permits to understand the chips list purpose on the page especially if chips' labels are not self-explanatory. Thus it's mandatory to *add a semantically informative title to describe the chips' list purpose* if possible, otherwise an `aria-label` on the containing `ul` must be added. To improve accessibility and denote the chips' list uniqueness of purpose, it's possible to add `role=group` on a parent container (but not the `ul` as it would lose its semantics).
+
+Several examples are provided below but they will need to be adapted for actual use cases.
+
+### Pseudo elements
+
+Here is a table summarizing the pseudo elements that are used by the different variants of the chip.
+
+<BsTable>
+| chip variant    | `.chip-interactive::before` | `.chip-interactive::after` |
+| ---| --- | --- |
+| Filter chip     | Used       | Used      |
+| Suggestion chip | –          | Used      |
+</BsTable>
+
+{/* | Filter expand chip | Used       | Used      | */}
+
+## [[comp]] Filter chip
+
+Filter chip is a UI element that enables users to select or deselect options within a series, commonly used to capture filtering decisions.
+
+Filter chip allows users to refine content by selecting or deselecting options. It can be toggled 'On' or 'Off' to adjust the displayed results, and selected filter chips remain visually distinct to show which filters are active.
+
+They are based on checkbox inputs, but we also have [button based](#using-buttons) or [radio button based](#using-radio-buttons) filter chips.
+
+To create a filter chip, add `.chip-filter` to the `.chip`.
+
+<Callout type="warning">
+  If possible, display a semantically informative title to describe the chips' list purpose like in the following example, otherwise an `aria-label` must be added to the `.chips-container` to explain the function of the chips. [Read more about chips accessibility here.](#accessibility)
+</Callout>
+
+<Example buttonLabel="basic filter chips" code={`
+  <h4 id="filtersHeader">Filter by brands</h4>
+  <div role="group" aria-labelledby="filtersHeader">
+    <ul class="chips-container">
+
+      <li class="chip chip-filter">
+        <input type="checkbox" id="appleCheck" checked />
+        <label class="chip-interactive" for="appleCheck">
+          Apple
+        </label>
+      </li>
+
+      <li class="chip chip-filter">
+        <input type="checkbox" id="samsungCheck" />
+        <label class="chip-interactive" for="samsungCheck">
+          Samsung
+        </label>
+      </li>
+
+      <li class="chip chip-filter">
+        <input type="checkbox" id="xiaomiCheck" />
+        <label class="chip-interactive" for="xiaomiCheck">
+          Xiaomi
+        </label>
+      </li>
+
+    </ul>
+  </div>`} />
+
+### Technical implementation
+
+#### Using radio buttons
+
+To have only one active filter chip at a time, use the radio button version. All the rules explained in this page about filter chips apply on this variant as well.
+
+<Example buttonLabel="filter chips using radio buttons" code={`<ul class="chips-container" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <input type="radio" id="radioCheck" name="radio" />
+      <label class="chip-interactive" for="radioCheck">
+        Filter with radio 1
+      </label>
+    </li>
+
+    <li class="chip chip-filter">
+      <input type="radio" id="radioCheck2" name="radio" />
+      <label class="chip-interactive" for="radioCheck2">
+        Filter with radio 2
+      </label>
+    </li>
+
+    <li class="chip chip-filter">
+      <input type="radio" id="radioCheck3" name="radio" checked />
+      <label class="chip-interactive" for="radioCheck3">
+        Filter with radio 3
+      </label>
+    </li>
+
+  </ul>`} />
+
+#### Using buttons
+
+If you need to trigger a dynamic interaction directly on the page, `<button>` markup is also supported. All the rules explained in this page about filter chips apply on this variant as well.
+
+Use our [button JS plugin](#javascript) through `data-bs-toggle="button"` attribute, or handle interactivity on your side, but make sure to use `aria-pressed` to ensure a good level of accessibility:
+- The presence of `aria-pressed` (`true` or `false`) is mandatory to indicate to assistive technologies that this is a toggle button.
+- The selected styles of the filter chip rely on `aria-pressed="true"`.
+
+<Example buttonLabel="filter chips using buttons" code={`<ul class="chips-container" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Filter label using button 1
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Filter label using button 2
+      </button>
+    </li>
+
+  </ul>`} />
+
+### Variants
+
+#### Text and icon
+
+To display an icon add the icon as the last child of the `.chip-interactive`.
+
+<Callout type="info" name="info-icons-svg-sprite" />
+
+<Example buttonLabel="text and icon filter chips" code={`<ul class="chips-container" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <input type="checkbox" id="filterWithIcon" />
+      <label class="chip-interactive" for="filterWithIcon">
+        Filter with icon
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+      </label>
+    </li>
+
+    <li class="chip chip-filter">
+      <input type="checkbox" id="filterWithIcon2" checked />
+      <label class="chip-interactive" for="filterWithIcon2">
+        Another filter with icon
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+      </label>
+    </li>
+
+  </ul>`} />
+
+#### Icon only
+
+To display a chip with only an icon, add `.chip-icon` to the interactive part of the component.
+
+<Callout type="info" name="info-icons-svg-sprite" />
+
+Make sure to provide an accessible text for each chip.
+
+<Example buttonLabel="icon only filter chips" code={`<ul class="chips-container" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <input type="checkbox" id="filterIconOnly1" />
+      <label class="chip-interactive chip-icon" for="filterIconOnly1">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+        <span class="visually-hidden">Favorites</span>
+      </label>
+    </li>
+
+    <li class="chip chip-filter">
+      <input type="checkbox" id="filterIconOnly2" checked />
+      <label class="chip-interactive chip-icon" for="filterIconOnly2">
+        <span class="icon si si-settings" aria-hidden="true"></span>
+        <span class="visually-hidden">Technical</span>
+      </label>
+    </li>
+
+  </ul>`} />
+
+### States
+
+#### Disabled
+
+Add `disabled` attribute either on the input or on the button element to disable the chip.
+
+The following example shows every possible renderings depending on the filter chip type but it is not recommended to mix different types in a real use case.
+
+<Example buttonLabel="disabled filter chips" code={`<ul class="chips-container" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <input type="checkbox" id="disabledFilter" checked disabled />
+      <label class="chip-interactive" for="disabledFilter">
+        Disabled checked filter
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+      </label>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" disabled type="button">
+        Disabled unchecked filter
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+      </button>
+    </li>
+
+  </ul>`} />
+
+#### Skeleton
+
+<SkeletonRedirect component="filter chip" />
+
+<Example buttonLabel="filter chip skeleton" code={`<div aria-busy="true" inert>
+    <ul class="chips-container">
+
+      <li class="chip chip-filter">
+        <input type="checkbox" id="skeletonFilter" checked />
+        <label class="chip-interactive" for="skeletonFilter">
+          Filter chip
+        </label>
+      </li>
+
+      <li class="chip chip-filter">
+        <button class="chip-interactive" type="button">
+          Filter chip
+        </button>
+      </li>
+
+    </ul>
+  </div>`} />
+
+### JavaScript
+
+The button plugin allows you to create simple on/off toggle buttons.
+
+#### Toggle states
+
+Adding the attribute `data-bs-toggle="button"` enables the button JS plugin. Upon initialization, manually add `aria-pressed="false"` or `aria-pressed="true"` to indicate assistive technologies this is a toggle button, and its current state. When the state changes, the plugin will automatically update the `aria-pressed` value.
+
+#### Methods
+
+You can create a button instance with the button constructor, for example:
+
+<Code buttonLabel="JavaScript to create a button instance" lang="js" code={`const bsButton = new oudsWeb.Button('#myButton')`} />
+
+<BsTable>
+| Method | Description |
+| --- | --- |
+| `dispose` | Destroys an element’s button. (Removes stored data on the DOM element) |
+| `getInstance` | Static method which allows you to get the button instance associated with a DOM element, you can use it like this: `oudsWeb.Button.getInstance(element)`. |
+| `getOrCreateInstance` | Static method which returns a button instance associated with a DOM element or creates a new one in case it wasn’t initialized. You can use it like this: `oudsWeb.Button.getOrCreateInstance(element)`. |
+| `toggle` | Toggles push state. Gives the button the appearance that it has been activated. |
+</BsTable>
+
+For example, to toggle all chips:
+
+<Code buttonLabel="JavaScript to toggle all chips" lang="js" code={`document.querySelectorAll('.chip-suggestion').forEach(chipElement => {
+    const chip = oudsWeb.Button.getOrCreateInstance(chipElement)
+    chip.toggle()
+  })`} />
+
+## [[comp]] Suggestion chip
+
+Suggestion chip is a UI element that presents recommended or predictive options based on the user's input or context, often utilised to capture filtering decisions.
+
+Suggestion chip is usually unselected by default and can be tapped or clicked to apply the suggestion, making input easier and improving usability.
+
+To create a suggestion chip, add `.chip-suggestion` to the `.chip`.
+
+<Callout type="warning">
+  If possible, display a semantically informative title to describe the chips' list purpose, otherwise an `aria-label` must be added to the `.chips-container` to explain the function of the chips, like in the following example. [Read more about chips accessibility here.](#accessibility)
+</Callout>
+
+<Example buttonLabel="basic suggestion chips" code={`<ul class="chips-container" aria-label="Answer with">
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" type="button">
+        Thanks.
+      </button>
+    </li>
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" type="button">
+        Looks good to me.
+      </button>
+    </li>
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" type="button">
+        Can we talk about it later ?
+      </button>
+    </li>
+
+  </ul>`} />
+
+### Variants
+
+#### Text and icon
+
+To display an icon, add the icon as the first child of the `.chip-interactive`.
+
+<Callout type="info" name="info-icons-svg-sprite" />
+
+<Example buttonLabel="text and icon suggestion chips" code={`<ul class="chips-container" aria-label="Answer with">
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" type="button">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+        Suggestion with icon 1
+      </button>
+    </li>
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" type="button">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+        Suggestion with icon 2
+      </button>
+    </li>
+
+  </ul>`} />
+
+#### Icon only
+
+To display a chip with only an icon, add `.chip-icon` to the `<button>`.
+
+<Callout type="info" name="info-icons-svg-sprite" />
+
+Make sure to provide an accessible text for each chip.
+
+<Example buttonLabel="icon only suggestion chips" code={`<ul class="chips-container" aria-label="Answer with">
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive chip-icon" type="button">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+        <span class="visually-hidden">I love it.</span>
+      </button>
+    </li>
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive chip-icon" type="button">
+        <span class="icon si si-settings" aria-hidden="true"></span>
+        <span class="visually-hidden">Go to parameters.</span>
+      </button>
+    </li>
+
+  </ul>`} />
+
+### States
+
+#### Disabled
+
+Add `disabled` attribute on the button element to disable the chip.
+
+The following example shows every possible renderings depending on the suggestion chip type but it is not recommended to mix different types in a real use case.
+
+<Example buttonLabel="disabled suggestion chips" code={`<ul class="chips-container" aria-label="Answer with">
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" disabled type="button">
+        Thanks.
+      </button>
+    </li>
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive" disabled type="button">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+        </svg>
+        Suggestion with icon 1
+      </button>
+    </li>
+
+    <li class="chip chip-suggestion">
+      <button class="chip-interactive chip-icon" disabled type="button">
+        <span class="icon si si-settings" aria-hidden="true"></span>
+        <span class="visually-hidden">Send "Go to parameters."</span>
+      </button>
+    </li>
+
+  </ul>`} />
+
+#### Skeleton
+
+<SkeletonRedirect component="suggestion chip" />
+
+<Example buttonLabel="suggestion chip skeleton" code={`<div aria-busy="true" inert>
+    <ul class="chips-container">
+
+      <li class="chip chip-suggestion">
+        <button class="chip-interactive" type="button">
+          Thanks.
+        </button>
+      </li>
+
+      <li class="chip chip-suggestion">
+        <button class="chip-interactive" type="button">
+          Suggestion chip
+        </button>
+      </li>
+
+    </ul>
+  </div>`} />
+
+## Layout
+
+This layout section applies to both chip component types.
+
+### Overflowing
+
+By default when using `.chips-container` the chip list will scroll horizontally on one line.
+
+<Example buttonLabel="overflowing suggestion chips" code={`<ul class="chips-container" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+  </ul>`} />
+
+### Wrapping
+
+Add `.flex-wrap` on the `.chips-container` element to display a wrapping list of chips. Beware with this option as it could take too much vertical space on mobile viewports, as a rule there should not be more than 2 or 3 lines of chips displayed.
+
+<Example buttonLabel="wrapping suggestion chips" code={`<ul class="chips-container flex-wrap" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+  </ul>`} />
+
+### Mix of both
+
+For some use cases, mixing wrapping and overflowing can lead to a better UX.
+
+This layout combines wrapping and vertical scrolling, please note that a `style="max-height: 115px;"` is added since we don’t want to display more than 2 or 3 lines, and still show part of the following line as a visual clue when the scrollbar is not displayed.
+
+<Example buttonLabel="wrapping and overflowing suggestion chips" code={`<ul class="chips-container flex-wrap" style="max-height: 115px;" aria-label="Filter by">
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="true" type="button">
+        Quite long label
+      </button>
+    </li>
+
+    <li class="chip chip-filter">
+      <button class="chip-interactive" data-bs-toggle="button" aria-pressed="false" type="button">
+        Quite long label
+      </button>
+    </li>
+
+  </ul>`} />
+
+### Text wrapping
+
+A chip's text should not exceed one line. When needed, it also supports `<br/>` tags to break the text into multiple lines. Read more about [text wrapping in a filter chip](https://r.orange.fr/r/S-ouds-doc-filter-chip/t/75dd4ff373).
+
+<Example buttonLabel="multiline filter chip" class="d-flex flex-wrap gap-medium" code={`<div class="chip chip-filter">
+    <input type="checkbox" id="wrappingChip" checked />
+    <label class="chip-interactive" for="wrappingChip">
+      Filter chip<br/>
+      with a very long label
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+      </svg>
+    </label>
+  </div>
+
+  <div class="chip chip-suggestion">
+    <button class="chip-interactive" type="button">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}" />
+      </svg>
+      Suggestion chip<br/>
+      with a very long label
+    </button>
+  </div>`} />

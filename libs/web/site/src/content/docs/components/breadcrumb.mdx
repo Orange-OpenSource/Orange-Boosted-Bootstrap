@@ -1,0 +1,107 @@
+---
+title: Breadcrumb
+description: Breadcrumb is a UI element that aids in navigation and identifies the current location on a website by displaying a hierarchical path of web pages.
+aliases:
+  - "/docs/components/breadcrumb/"
+toc: true
+---
+
+<Callout type="info" title="Design guidelines">
+  For usage guidance, please refer to the [breadcrumb design guidelines](https://r.orange.fr/r/S-ouds-doc-breadcrumb).
+</Callout>
+
+## Overview
+
+Breadcrumb is a UI element that aids in navigation and identifies the current location on a website by displaying a hierarchical path of web pages.
+
+Use an ordered or unordered list with linked list items to create a minimally styled breadcrumb. It is strongly advised to add `title` attributes on each items.
+
+<Example buttonLabel="basic breadcrumbs" code={`<nav aria-label="basic breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#" title="Home">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><span title="Library">Library</span></li>
+    </ol>
+  </nav>
+
+  <nav aria-label="full breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#" title="Home">Home</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Category 1">Category 1</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Sub category B">Sub category B</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Sub sub category IV">Sub sub category IV</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><span title="Products">Products</span></li>
+    </ol>
+  </nav>`} />
+
+<BootstrapCompatibility>
+<Example buttonLabel="Bootstrap compatibility: basic breadcrumbs" code={`<nav aria-label="breadcrumb bs l2">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Library</li>
+    </ol>
+  </nav>
+
+  <nav aria-label="breadcrumb bs l3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Home</a></li>
+      <li class="breadcrumb-item"><a href="#">Library</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Item</li>
+    </ol>
+  </nav>
+
+  <nav aria-label="breadcrumb bs l4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Home</a></li>
+      <li class="breadcrumb-item"><a href="#">Very long subcategory to test responsive</a></li>
+      <li class="breadcrumb-item"><a href="#">Very long subcategory to test responsive 1</a></li>
+      <li class="breadcrumb-item"><a href="#">Very long subcategory to test responsive A</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Very long page to show off responsiveness behavior</li>
+    </ol>
+  </nav>`} />
+</BootstrapCompatibility>
+
+## Layout
+
+### Breakpoints behavior
+
+Breadcrumb will never wrap, the number of displayed items depends on the available width, the final two items will always be shown.
+
+<Callout type="negative" title="Breadcrumb items should not be this long">
+  The following examples are for small viewport demonstration purpose only.
+</Callout>
+
+<Example buttonLabel="breadcrumbs breakpoints behavior" code={`<nav aria-label="large breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/" title="Home">Home</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Very long subcategory to test responsive">Very long subcategory to test responsive</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><span title="Long current page to test responsive">Long current page to test responsive</span></li>
+    </ol>
+  </nav>
+
+  <nav aria-label="very large breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#" title="Home">Home</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Very long subcategory to test responsive">Very long subcategory to test responsive</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Very long subcategory to test responsive 1">Very long subcategory to test responsive 1</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Very long subcategory to test responsive A">Very long subcategory to test responsive A</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><span title="Very long page to show off responsiveness behavior">Very long page to show off responsiveness behavior</span></li>
+    </ol>
+  </nav>`} />
+
+### Avoiding truncation
+
+To prevent a specific item from being truncated, add `.flex-shrink-0` on the `<li>`, this could be useful for brand names like Orange which should never be truncated. The penultimate item has this option set by default so it's not useful to add it.  The items will still be hidden on smaller screens.
+
+<Callout type="negative">
+  Be aware that adding this utility to all items would result in an overflow.
+</Callout>
+
+<Example buttonLabel="breadcrumbs avoiding truncation" code={`<nav aria-label="very large breadcrumb with no truncation on some items">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item flex-shrink-0"><a href="#" title="Home">Home</a></li>
+      <li class="breadcrumb-item flex-shrink-0"><a href="#" title="Very long subcategory to test responsive">Very long subcategory to test responsive</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Very long subcategory to test responsive 1">Very long subcategory to test responsive 1</a></li>
+      <li class="breadcrumb-item"><a href="#" title="Very long subcategory to test responsive A">Very long subcategory to test responsive A</a></li>
+      <li class="breadcrumb-item active" aria-current="page"><span title="Very long page to show off responsiveness behavior">Very long page to show off responsiveness behavior</span></li>
+    </ol>
+  </nav>`} />

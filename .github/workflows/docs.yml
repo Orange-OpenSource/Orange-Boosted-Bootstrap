@@ -4,9 +4,9 @@ on:
     branches:
       - main
     paths:
-      - 'js/**'
-      - 'scss/**'
-      - 'site/**'
+      - 'libs/web/js/**'
+      - 'libs/web/scss/**'
+      - 'libs/web/site/**'
   pull_request:
     types: [opened, reopened, synchronize]
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "${{ env.NODE }}"
           cache: npm
@@ -52,7 +52,7 @@ jobs:
       - name: Run linkinator
         uses: JustinBeckwith/linkinator-action@12f7a61a56e5e75d659f0dfd6357e2d852ede281 # v2.5.0
         with:
-          paths: _site
+          paths: libs/web/_site
           recurse: true
           verbosity: error
           skip: "^http://localhost"

@@ -1,0 +1,41 @@
+- title: Components
+  icon: module-molecule
+  icon_color: body-color
+  pages:
+    - title: All components
+    - title: Alerts
+    - title: Badges
+    - title: Breadcrumb
+    - title: Bullet list
+    - title: Buttons
+    - title: Checkboxes
+    - title: Chips
+    - title: Divider
+    - title: Dropdown
+      draft: true
+    - title: Footer
+      draft: true
+    - title: Header
+      draft: true
+    - title: Icons
+    - title: Items
+    - title: Links
+    - title: Modals
+    - title: Password input
+    - title: Radio buttons
+    - title: Select input
+    - title: Skeleton
+    - title: Switches
+    - title: Table
+      draft: true
+    - title: Tags
+    - title: Text area
+    - title: Text input
+    - title: Typography
+
+- title: Coming soon
+  icon: calendar-month
+  icon_color: body-color
+  pages:
+    - title: Component roadmap
+      direct_url: 'https://oran.ge/ouds-component-roadmap'

@@ -143,8 +143,8 @@ and/or [`/ouds-web/js/src/`](https://github.com/Orange-OpenSource/Orange-Boosted
 Similarly, when contributing to OUDS Web’s documentation, you should edit the
 documentation source files in
 [the `/ouds-web/site/src/content/docs/` directory of the `main` branch](https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap/tree/main/site/src/content/docs).
-**Do not edit the `gh-pages` branch.** That branch is generated from the
-documentation source files and is managed separately by the OUDS Web Core Team.
+
+If working on a component, please read the [component creation guide](https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap/tree/main/dev-docs/component-creation-guide.md).
 
 Adhering to the following process is the best way to get your work
 included in the project:
@@ -207,7 +207,7 @@ included in the project:
    git push origin <topic-branch-name>
    ```
 
-9. [Open a pull pequest](https://help.github.com/articles/about-pull-requests/)
+9. [Open a pull request](https://help.github.com/articles/about-pull-requests/)
    with a clear title and description against the `main` branch.
 
 **IMPORTANT**: By submitting a patch, you agree to allow the project owners to
