@@ -1,10 +1,14 @@
 ---
 title: Progress
-description: A progress indicator shows how far a process, such as an upload, an installation or a synchronization, has advanced.
+description: A progress indicator is a UI element that shows the progress of a task.
 aliases:
   - "/docs/components/progress/"
   - "/docs/components/progress-indicator/"
 toc: true
+types:
+  - Linear progress indicator
+added:
+  version: "1.7"
 ---
 
 <Callout type="info" title="Design guidelines">
@@ -17,18 +21,58 @@ toc: true
 
 ## Overview
 
-The linear progress indicator is a non-interactive element that displays the progression of a process in a page, a section or a wider layout. Two types are available: **determinate**, when a reliable progress value is available, and [**indeterminate**](#indeterminate), when the progression cannot be measured.
+### Component types
+
+<ul class="list-unstyled row row-cols-1 sm:row-cols-2 mb-medium">
+  <li class="col">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary" inert>
+        <div class="d-flex align-items-center justify-content-center ratio-16x9">
+          <div class="progress w-75" role="progressbar" aria-label="Linear progress indicator" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 40%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#linear-progress-indicator">Linear progress indicator</a> is a UI element that shows the progress of a task using a horizontal bar.</div>
+    </div>
+  </li>
+</ul>
+
+### Approach
+
+A progress indicator is a non-interactive element. Its container, `.progress`, defines the track, and the indicator is either a `.progress-bar` child or, with the native `<progress>` element, the value of the element itself.
 
 Two structures are available, they share the same classes, custom properties and tokens:
 
 - the **`<div role="progressbar">`** structure follows the design strictly: the gap between the indicator and the track is truly transparent, whatever the background is;
 - the **`<progress>`** structure keeps native semantics, but the gap is only simulated (see [native `<progress>` element](#native-progress-element)).
 
-### Approach
+OUDS Web doesn't provide any JavaScript to update a progress indicator: it is up to you to update the value (and the matching ARIA attributes) in your own code.
 
-`.progress` is the container, it defines the track. `.progress-bar` is the indicator and its width is the progression. When the value is `0`, the indicator remains visible as a small square, as the design requires.
+### Accessibility
 
-Set the width of `.progress-bar` according to `aria-valuenow`, `aria-valuemin` and `aria-valuemax`: OUDS Web doesn't provide any JavaScript to update the progress.
+Progress indicators are not interactive: do not make them focusable and use separate buttons or links for related actions.
+
+- Give an accessible name to `.progress` with `aria-label` or `aria-labelledby`.
+- With the `<div>` structure, `role="progressbar"` is **mandatory**, as well as `aria-valuenow`, `aria-valuemin` and `aria-valuemax` for a determinate progress. They must be kept in sync with the width of `.progress-bar`.
+- If the displayed text is not enough to understand the progression, add `aria-valuetext` (for example `40 % uploaded`).
+- Screen readers should announce the same essential information that sighted users perceive: what is happening, how far the process has progressed, and what remains. For example: "Uploading file, 40 percent complete".
+- The status colors are not enough to convey a meaning: the progression must be understandable without color.
+- The width of the determinate indicator changes immediately, without any animation. The [indeterminate](#indeterminate) type is animated.
+
+## [[comp]] Linear progress indicator
+
+A linear progress indicator is a UI element that shows the progress of a task using a horizontal bar.
+
+The linear progress indicator can display a specific value (determinate) or just that something is in progress (indeterminate). It is useful when more visual focus is needed or when space is limited.
+
+It is intended to be integrated into a page, a section or a wider layout, for tasks such as uploads, installations or synchronizations.
+
+### Determinate
+
+Use a determinate progress indicator whenever a reliable progress value is available. `.progress` is the container, it defines the track. `.progress-bar` is the indicator and its width is the progression. When the value is `0`, the indicator remains visible as a small square, as the design requires.
+
+Set the width of `.progress-bar` according to `aria-valuenow`, `aria-valuemin` and `aria-valuemax`.
 
 ```html showToolbar={false}
 <div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
@@ -36,17 +80,7 @@ Set the width of `.progress-bar` according to `aria-valuenow`, `aria-valuemin` a
 </div>
 ```
 
-### Accessibility
-
-Progress indicators are not interactive: do not make them focusable and use separate buttons or links for related actions.
-
-- Give an accessible name to `.progress` with `aria-label` or `aria-labelledby`.
-- With the `<div>` structure, `role="progressbar"` and `aria-valuenow`, `aria-valuemin`, `aria-valuemax` are **mandatory** and must be kept in sync with the width of `.progress-bar`.
-- If the displayed text is not enough to understand the progression, add `aria-valuetext` (for example `40 % uploaded`).
-- The status colors are not enough to convey a meaning: the progression must be understandable without color.
-- The width of the determinate indicator changes immediately, without any animation. The [indeterminate](#indeterminate) type is animated.
-
-## Indeterminate
+### Indeterminate
 
 Use an indeterminate progress indicator to show that a process is active when its progression cannot be reliably calculated, for example when the duration depends on external factors such as a server response. It reassures users that the system is working and that the interface is not frozen.
 
@@ -67,23 +101,23 @@ The statuses, the gap size and the rounded corners work like for the determinate
 
 On the native `<progress>` element, Firefox only displays one indicator instead of two.
 
-### Helper text
+#### Helper text for indeterminate progress
 
-For an indeterminate progress indicator, use an action-oriented label with a progressive verb, such as "Verifying identity" or "Connecting to server". Do not display numbers or percentages when the completion time is unknown. An ellipsis (…) may be added when the process is expected to complete within one or two seconds.
+Use an action-oriented label with a progressive verb, such as "Verifying identity" or "Connecting to server". Do not display numbers or percentages when the completion time is unknown. An ellipsis (…) may be added when the process is expected to complete within one or two seconds.
 
 If the process takes longer than expected, update the message to reassure users, for example "Still verifying your identity. This may take a few minutes."
 
-### Transition to determinate
+#### Transition to determinate
 
 An indeterminate progress indicator may become determinate as soon as enough information is available to calculate the progress: remove `.progress-indeterminate`, add `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and add a `.progress-bar` with its width (or set the `value` attribute of the `<progress>`).
 
-### Motion and accessibility
+#### Motion and accessibility
 
 - The animation is automatically replaced by a static partial indicator when the user enables the **reduced motion** setting (`prefers-reduced-motion: reduce`), as the movement is not essential. The loading state must remain understandable without the animation: always provide an accessible name and, when possible, a visible helper text.
 - When an animated loader starts automatically and remains active for more than **5 seconds** ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)), users must be able to pause, stop or hide it. OUDS Web doesn't provide any script for this: after 5 seconds, replace the indicator with a static one accompanied by a descriptive text such as "Loading…", or hide it.
 - The accessible name should say what is happening (for example "Connecting to server, please wait"), and the affected content can be marked with `aria-busy="true"`.
 
-## Statuses
+### Statuses
 
 The default indicator color is the accent one. Add a status class on `.progress` to change it.
 
@@ -113,7 +147,7 @@ The default indicator color is the accent one. Add a status class on `.progress`
 </div>
 ```
 
-## Gap size
+### Gap size
 
 The gap between the indicator and the track is `4px` by default. Add `.progress-gap-small` to reduce it to `1px`.
 
@@ -123,7 +157,7 @@ The gap between the indicator and the track is `4px` by default. Add `.progress-
 </div>
 ```
 
-## Rounded corners
+### Rounded corners
 
 Rounded corners progress indicators are a project-wide option, therefore all your progress indicators should either be rounded or not. Add `.use-rounded-corner-progress-indicator` on a top container (for example `<body>`) to use rounded corners.
 
@@ -135,7 +169,7 @@ Rounded corners progress indicators are a project-wide option, therefore all you
 </div>
 ```
 
-## Helper text
+### Helper text
 
 A helper text provides some context about the process or shows the current value. It is displayed under the progress indicator, in a `.progress-helper` element that follows `.progress`.
 
@@ -182,7 +216,7 @@ To display both the percentage and a description, use `.progress-helper-split` w
 </div>
 ```
 
-## Native `<progress>` element
+### Native `<progress>` element
 
 If you want to keep the native semantics, `.progress` can also be used on a `<progress>` element. There is no `.progress-bar` in this structure, and the status and gap classes go on the `<progress>` itself.
 
@@ -199,6 +233,24 @@ This structure is **not fully compliant with the design**, because the pseudo-el
 ```html buttonLabel="native progress element on a custom background"
 <div class="p-large bg-secondary">
   <progress class="progress" value="40" max="100" aria-label="Upload" style="--bs-progress-gap-color: var(--bs-color-surface-secondary)"></progress>
+</div>
+```
+
+### Layout
+
+The progress indicator scales horizontally with its container: it takes the whole available width and never grows beyond it. To constrain it, set a width on the progress indicator itself or on a parent (for example with our [sizing utilities]([[docsref:/utilities/sizing/]])). Its height is defined by a design token and is not meant to be changed.
+
+The helper text stays aligned with the progress indicator. When the space is limited, it wraps on several lines instead of overflowing, and the progress indicator expands vertically if needed, without any truncation. It must remain readable when the text is zoomed up to 200%.
+
+```html buttonLabel="helper text in a narrow container"
+<div style="width: 12rem">
+  <div class="progress mb-none" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 40%"></div>
+  </div>
+  <div class="progress-helper progress-helper-split">
+    <span>40 %</span>
+    <span>Uploading files from your computer</span>
+  </div>
 </div>
 ```
 

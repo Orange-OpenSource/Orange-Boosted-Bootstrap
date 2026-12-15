@@ -12259,6 +12259,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 .progress-helper {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
   padding-top: 8px;

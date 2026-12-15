@@ -232,6 +232,7 @@
 // Helper text
 .progress-helper {
   display: flex;
+  flex-wrap: wrap; // The text wraps instead of overflowing when the space is limited
   gap: $ouds-progress-indicator-space-column-gap;
   justify-content: center;
   padding-top: $ouds-progress-indicator-space-padding-block;

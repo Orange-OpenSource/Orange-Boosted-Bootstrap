@@ -21,6 +21,24 @@ toc: true
   ```
 </Callout>
 
+## v1.7.0 [[version-changelog-link]]
+
+<hr />
+
+### Components
+
+#### Progress
+
+- <span class="tag tag-small tag-negative"><span class="tag-status-icon"></span>Breaking</span> The progress component has been redesigned. Stripes (`.progress-bar-striped`, `.progress-bar-animated`), stacked bars (`.progress-stacked`), sizes (`.progress-xs`, `.progress-sm`) and labels inside the bar have been removed. The color of the indicator is now set with a status class on `.progress` (e.g. `.progress-positive`) instead of a background utility on `.progress-bar`, and the width of `.progress-bar` must now be set with `style="width: …"` along with the ARIA attributes. Read more in our [progress page]([[docsref:/components/progress]]).
+
+- <span class="tag tag-small tag-positive"><span class="tag-status-icon"></span>New</span> Linear progress indicator has been implemented, with its determinate and indeterminate types, its statuses, its gap sizes, its rounded corners and its helper text. It is also available on the native `<progress>` element. Read more in our [progress page]([[docsref:/components/progress#linear-progress-indicator]]).
+
+- <span class="tag tag-small tag-info"><span class="tag-status-icon"></span>Info</span> Linear progress indicator component is based on the design version 1.1.0. Read more in the [linear progress indicator design changelog](https://r.orange.fr/r/S-ouds-doc-linear-progress-indicator_changelog).
+
+### Dual mode
+
+- <span class="tag tag-small tag-warning"><span class="tag-status-icon"></span>Warning</span> Use `@import "boosted/scss/progress";` in the Boosted custom import stack if you need the previous progress component.
+
 ## v1.6.0 [[version-changelog-link]]
 
 <hr />

@@ -49,6 +49,11 @@ export const boostedReplacements = [
   // List group
   [...warnForClass('list-group', { link: 'https://web.unified-design-system.orange.com/docs/components/items' })],
 
+  // Progress
+  [...warnForClass('progress-bar-(striped|animated)', { remove: true, link: 'https://web.unified-design-system.orange.com/docs/components/progress' })],
+  [...warnForClass('progress-stacked', { remove: true, link: 'https://web.unified-design-system.orange.com/docs/components/progress' })],
+  [...warnForClass('progress-(xs|sm)', { remove: true, link: 'https://web.unified-design-system.orange.com/docs/components/progress' })],
+
   // Skeleton
   [...warnForClass('placeholder-(wave|glow)', { link: 'https://web.unified-design-system.orange.com/docs/components/skeleton' })],
   ['placeholder', 'skeleton'],
