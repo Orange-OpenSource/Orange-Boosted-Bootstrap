@@ -1502,6 +1502,8 @@ $modal-scale-transform:             scale(1.02) !default;
 // TODO: replace these temporary values with design tokens once the gap size tokens exist
 $progress-gap-default:              4px !default;
 $progress-gap-small:                1px !default;
+$progress-indeterminate-duration:   2s !default; // TODO: to be refined with the design team
+$progress-indeterminate-static-width: 40% !default; // Indicator displayed when the user prefers reduced motion
 // End mod
 // scss-docs-end progress-variables
 

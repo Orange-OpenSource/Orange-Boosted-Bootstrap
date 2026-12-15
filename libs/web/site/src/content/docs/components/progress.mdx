@@ -17,7 +17,7 @@ toc: true
 
 ## Overview
 
-The linear progress indicator is a non-interactive element that displays the progression of a process in a page, a section or a wider layout. This documentation covers the **determinate** type, for which a reliable progress value is available.
+The linear progress indicator is a non-interactive element that displays the progression of a process in a page, a section or a wider layout. Two types are available: **determinate**, when a reliable progress value is available, and [**indeterminate**](#indeterminate), when the progression cannot be measured.
 
 Two structures are available, they share the same classes, custom properties and tokens:
 
@@ -44,7 +44,44 @@ Progress indicators are not interactive: do not make them focusable and use sepa
 - With the `<div>` structure, `role="progressbar"` and `aria-valuenow`, `aria-valuemin`, `aria-valuemax` are **mandatory** and must be kept in sync with the width of `.progress-bar`.
 - If the displayed text is not enough to understand the progression, add `aria-valuetext` (for example `40 % uploaded`).
 - The status colors are not enough to convey a meaning: the progression must be understandable without color.
-- This version of the component doesn't use any animation. The width of the indicator changes immediately.
+- The width of the determinate indicator changes immediately, without any animation. The [indeterminate](#indeterminate) type is animated.
+
+## Indeterminate
+
+Use an indeterminate progress indicator to show that a process is active when its progression cannot be reliably calculated, for example when the duration depends on external factors such as a server response. It reassures users that the system is working and that the interface is not frozen.
+
+Add `.progress-indeterminate` on a `.progress` `<div>` and do not add any `aria-valuenow`: for `role="progressbar"`, a missing value means that the progress is indeterminate. There is no `.progress-bar` in this structure.
+
+```html buttonLabel="indeterminate progress indicator"
+<div class="progress progress-indeterminate" role="progressbar" aria-label="Connecting to server"></div>
+<p class="progress-helper">Connecting to server…</p>
+```
+
+A `<progress>` element without the `value` attribute is also indeterminate and needs no extra class.
+
+```html buttonLabel="native indeterminate progress element"
+<progress class="progress" aria-label="Connecting to server"></progress>
+```
+
+The statuses, the gap size and the rounded corners work like for the determinate type. As the indicators move over the track, the gap is **painted** with the `--bs-progress-gap-color` custom property (the primary background color by default): set it to the background color behind the progress indicator when it differs.
+
+On the native `<progress>` element, Firefox only displays one indicator instead of two.
+
+### Helper text
+
+For an indeterminate progress indicator, use an action-oriented label with a progressive verb, such as "Verifying identity" or "Connecting to server". Do not display numbers or percentages when the completion time is unknown. An ellipsis (…) may be added when the process is expected to complete within one or two seconds.
+
+If the process takes longer than expected, update the message to reassure users, for example "Still verifying your identity. This may take a few minutes."
+
+### Transition to determinate
+
+An indeterminate progress indicator may become determinate as soon as enough information is available to calculate the progress: remove `.progress-indeterminate`, add `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and add a `.progress-bar` with its width (or set the `value` attribute of the `<progress>`).
+
+### Motion and accessibility
+
+- The animation is automatically replaced by a static partial indicator when the user enables the **reduced motion** setting (`prefers-reduced-motion: reduce`), as the movement is not essential. The loading state must remain understandable without the animation: always provide an accessible name and, when possible, a visible helper text.
+- When an animated loader starts automatically and remains active for more than **5 seconds** ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)), users must be able to pause, stop or hide it. OUDS Web doesn't provide any script for this: after 5 seconds, replace the indicator with a static one accompanied by a descriptive text such as "Loading…", or hide it.
+- The accessible name should say what is happening (for example "Connecting to server, please wait"), and the affected content can be marked with `aria-busy="true"`.
 
 ## Statuses
 
