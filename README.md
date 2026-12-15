@@ -17,6 +17,7 @@
 - [Quick start](#quick-start)
 - [Status](#status)
 - [What’s included](#whats-included)
+- [AI coding skill](#ai-coding-skill)
 - [Bugs and feature requests](#bugs-and-feature-requests)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
@@ -39,6 +40,19 @@ Several quick start options are available:
 - Install with [NuGet](https://www.nuget.org/): CSS: `Install-Package boosted` Sass: `Install-Package boosted.sass`
 
 Read the [Getting started page](https://boosted.orange.com/docs/getting-started/introduction/) for information on the framework contents, templates, examples, and more.
+
+
+## AI coding skill
+
+The Boosted Web skill gives AI coding agents version-specific guidance for Boosted 5.3.x, including its components, layout, utilities, and Orange-specific patterns.
+
+Install it with the [Skills CLI](https://skills.sh):
+
+```sh
+npx skills add Orange-OpenSource/Orange-Boosted-Bootstrap/tree/boosted-dev/skills/
+```
+
+The command is interactive and lets you choose which skill to install. Select `using-boosted-web-version-major-minor` for Boosted 5.3.x.
 
 
 ## Status
