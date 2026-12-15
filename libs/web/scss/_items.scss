@@ -89,7 +89,7 @@
 
 .item-leading-container {
   flex-shrink: 0;
-  height: var(--#{$prefix}list-item-leading-container-size, px-to-rem($ouds-list-item-size-asset-medium));
+  min-height: var(--#{$prefix}list-item-leading-container-size, px-to-rem($ouds-list-item-size-asset-medium));
   aspect-ratio: 1;
   overflow: hidden;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-default);
@@ -97,6 +97,7 @@
 
   &:has(svg, .icon, .item-icon, video) {
     height: var(--#{$prefix}list-item-leading-container-icon-size, px-to-rem($ouds-size-icon-with-label-large-size-medium));
+    min-height: unset;
   }
 }
 
@@ -116,7 +117,7 @@
   row-gap: var(--#{$prefix}list-item-container-row-gap, $ouds-list-item-space-row-gap);
   align-items: flex-end;
   justify-content: center;
-  height: var(--#{$prefix}list-item-trailing-container-size, px-to-rem($ouds-list-item-size-asset-medium));
+  min-height: var(--#{$prefix}list-item-trailing-container-size, px-to-rem($ouds-list-item-size-asset-medium));
   overflow: hidden;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-default);
   white-space: nowrap;
@@ -127,8 +128,9 @@
     aspect-ratio: 1;
   }
 
-  &:has(svg, .icon, .item-icon, video) {
+  &:has(svg, .icon, .item-icon) {
     height: var(--#{$prefix}list-item-trailing-container-icon-size, px-to-rem($ouds-size-icon-with-label-large-size-medium));
+    min-height: unset;
     aspect-ratio: 1;
   }
 
@@ -387,17 +389,17 @@
     mask: var(--#{$prefix}list-item-nav-icon, $list-item-next-icon) center / contain no-repeat;
   }
 
-  &:where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover)) {
+  &:has(> .item-interactive:hover, > .item-container .item-interactive:hover) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-hover};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-hover};
   }
 
-  &:where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible)) {
+  &:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-focus};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-focus};
   }
 
-  &:where(:has(> .item-interactive:active, > .item-container .item-interactive:active)) {
+  &:has(> .item-interactive:active, > .item-container .item-interactive:active) {
     --#{$prefix}list-item-chevron-color: #{$ouds-color-action-pressed};
     --#{$prefix}list-item-bg: #{$ouds-color-action-support-pressed};
   }
