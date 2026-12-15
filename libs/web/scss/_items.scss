@@ -89,15 +89,14 @@
 
 .item-leading-container {
   flex-shrink: 0;
-  min-height: var(--#{$prefix}list-item-leading-container-size, px-to-rem($ouds-list-item-size-asset-medium));
+  height: var(--#{$prefix}list-item-leading-container-size, px-to-rem($ouds-list-item-size-asset-medium));
   aspect-ratio: 1;
   overflow: hidden;
   color: var(--#{$prefix}list-item-disabled-color, $ouds-color-content-default);
   @include border-radius(var(--#{$prefix}list-item-leading-container-border-radius, $ouds-list-item-border-radius-media), var(--#{$prefix}list-item-leading-container-border-radius, $ouds-list-item-border-radius-media));
 
-  &:has(svg, .icon, .item-icon, video) {
+  &:has(svg, .icon, .item-icon) {
     height: var(--#{$prefix}list-item-leading-container-icon-size, px-to-rem($ouds-size-icon-with-label-large-size-medium));
-    min-height: unset;
   }
 }
 
@@ -375,18 +374,17 @@
 :is(.item-accordion, .item-navigation) {
   > .item-container {
     position: relative;
-  }
 
-  // Handle nesting in accordions
-  > .item-container > .item-content::after {
-    display: flex;
-    flex-shrink: 0;
-    order: var(--#{$prefix}list-item-nav-order, 1);
-    width: var(--#{$prefix}list-item-indicator-size, px-to-rem($ouds-list-item-size-asset-small));
-    min-height: px-to-rem($ouds-list-item-size-asset-medium);
-    content: "";
-    background-color: var(--#{$prefix}list-item-disabled-icon-color, var(--#{$prefix}list-item-chevron-color, $ouds-link-color-chevron-enabled));
-    mask: var(--#{$prefix}list-item-nav-icon, $list-item-next-icon) center / contain no-repeat;
+    > .item-content::after {
+      display: flex;
+      flex-shrink: 0;
+      order: var(--#{$prefix}list-item-nav-order, 1);
+      width: var(--#{$prefix}list-item-indicator-size, px-to-rem($ouds-list-item-size-asset-small));
+      min-height: px-to-rem($ouds-list-item-size-asset-medium);
+      content: "";
+      background-color: var(--#{$prefix}list-item-disabled-icon-color, var(--#{$prefix}list-item-chevron-color, $ouds-link-color-chevron-enabled));
+      mask: var(--#{$prefix}list-item-nav-icon, $list-item-next-icon) center / contain no-repeat;
+    }
   }
 
   &:has(> .item-interactive:hover, > .item-container .item-interactive:hover) {
@@ -408,15 +406,15 @@
 // Needed outside since the outlined could be project wide
 .item-outlined:is(.item-navigation, .item-accordion),
 .item-outlined > :is(.item-accordion, .item-navigation) {
-  &:where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover):not(:has(.item-slot:hover))) {
+  &:has(> .item-interactive:hover, > .item-container .item-interactive:hover) {
     --#{$prefix}list-item-border-color: #{$ouds-color-action-hover};
   }
 
-  &:where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible):not(:has(.item-slot:focus-visible))) {
+  &:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible) {
     --#{$prefix}list-item-border-color: #{$ouds-color-action-focus};
   }
 
-  &:where(:has(> .item-interactive:active, > .item-container .item-interactive:active):not(:has(.item-slot:active))) {
+  &:has(> .item-interactive:active, > .item-container .item-interactive:active) {
     --#{$prefix}list-item-border-color: #{$ouds-color-action-pressed};
   }
 }
@@ -461,7 +459,7 @@
     }
   }
 
-  &:open {
+  &:is(:open, [open]) {
     --#{$prefix}list-item-nav-icon: #{$accordion-expanded-true};
 
     &::details-content {
@@ -489,6 +487,7 @@
 
 .item-accordion-body {
   --#{$prefix}list-item-bg: initial;
+  --#{$prefix}list-item-accordion-bg: initial;
   --#{$prefix}list-item-outlined-bg: initial;
   --#{$prefix}list-item-nav-icon: initial;
   --#{$prefix}list-item-border-width: initial;
@@ -538,7 +537,7 @@
 .item-accordion-alt {
   --#{$prefix}list-item-nav-icon: #{$accordion-expanded-reverse-false};
 
-  &:open {
+  &:is(:open, [open]) {
     --#{$prefix}list-item-nav-icon: #{$accordion-expanded-reverse-true};
   }
 }

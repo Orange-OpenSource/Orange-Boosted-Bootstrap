@@ -585,7 +585,7 @@ You can navigate through the different assets using the tabs below.
         <span class="item-label">Label</span>
       </span>
       <span class="item-trailing-container">
-        <span class="badge badge-large"></span>
+        <span class="badge badge-large"><span class="visually-hidden">Beware</span></span>
       </span>
     </span>
   </summary>
@@ -909,7 +909,7 @@ Use `.item-no-divider` on the `.item` or `.item-list` container to remove the di
   Since the [accordion list items](#accordion-list-item) are sticked together, this variant should only be used on [accordion card items](#accordion-card-item).
 </Callout>
 
-By default every accordion item comes with a divider. The divider may be removed or transformed into an outline using `.item-outlined` and/or `.item-no-outline` on the `.item` element or any ancestors. `.item-no-divider` can also be applied for another rendering.
+By default every accordion item comes with a divider. The divider may be removed or transformed into an outline using `.item-outlined` and/or `.item-no-outline` on the `.item` element or `.item-list` element. `.item-no-divider` can also be applied for another rendering.
 
 ```html buttonLabel="outlined accordion items" class="d-flex flex-column gap-medium"
 <details class="item item-accordion item-outlined">
@@ -921,7 +921,18 @@ By default every accordion item comes with a divider. The divider may be removed
     </span>
   </summary>
   <div class="item-accordion-body">
-    <p class="mb-none">Accordion content</p>
+    <details class="item item-accordion">
+      <summary class="item-container item-interactive">
+        <span class="item-content">
+          <span class="item-text-container">
+            <span class="item-label">Label</span>
+          </span>
+        </span>
+      </summary>
+      <div class="item-accordion-body">
+        <p class="mb-none">Accordion content</p>
+      </div>
+    </details>
   </div>
 </details>
 

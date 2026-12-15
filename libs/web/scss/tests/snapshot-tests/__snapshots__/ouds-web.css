@@ -10020,15 +10020,14 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 .item-leading-container {
   flex-shrink: 0;
-  min-height: var(--bs-list-item-leading-container-size, 1.75rem);
+  height: var(--bs-list-item-leading-container-size, 1.75rem);
   aspect-ratio: 1;
   overflow: hidden;
   color: var(--bs-list-item-disabled-color, var(--bs-color-content-default));
   border-radius: var(--bs-list-item-leading-container-border-radius, 0px);
 }
-.item-leading-container:has(svg, .icon, .item-icon, video) {
+.item-leading-container:has(svg, .icon, .item-icon) {
   height: var(--bs-list-item-leading-container-icon-size, 1.75rem);
-  min-height: unset;
 }
 
 .item-text-container {
@@ -10316,16 +10315,16 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-list-item-bg: var(--bs-color-action-support-pressed);
 }
 
-.item-outlined:is(.item-navigation, .item-accordion):where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover):not(:has(.item-slot:hover))),
-.item-outlined > :is(.item-accordion, .item-navigation):where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover):not(:has(.item-slot:hover))) {
+.item-outlined:is(.item-navigation, .item-accordion):has(> .item-interactive:hover, > .item-container .item-interactive:hover),
+.item-outlined > :is(.item-accordion, .item-navigation):has(> .item-interactive:hover, > .item-container .item-interactive:hover) {
   --bs-list-item-border-color: var(--bs-color-action-hover);
 }
-.item-outlined:is(.item-navigation, .item-accordion):where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible):not(:has(.item-slot:focus-visible))),
-.item-outlined > :is(.item-accordion, .item-navigation):where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible):not(:has(.item-slot:focus-visible))) {
+.item-outlined:is(.item-navigation, .item-accordion):has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible),
+.item-outlined > :is(.item-accordion, .item-navigation):has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible) {
   --bs-list-item-border-color: var(--bs-color-action-focus);
 }
-.item-outlined:is(.item-navigation, .item-accordion):where(:has(> .item-interactive:active, > .item-container .item-interactive:active):not(:has(.item-slot:active))),
-.item-outlined > :is(.item-accordion, .item-navigation):where(:has(> .item-interactive:active, > .item-container .item-interactive:active):not(:has(.item-slot:active))) {
+.item-outlined:is(.item-navigation, .item-accordion):has(> .item-interactive:active, > .item-container .item-interactive:active),
+.item-outlined > :is(.item-accordion, .item-navigation):has(> .item-interactive:active, > .item-container .item-interactive:active) {
   --bs-list-item-border-color: var(--bs-color-action-pressed);
 }
 
@@ -10367,10 +10366,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
 .item-accordion > .item-interactive:is(:hover, :focus-visible, :active) {
   background-color: var(--bs-list-item-outlined-bg, var(--bs-list-item-bg, var(--bs-color-action-support-enabled)));
 }
-.item-accordion:open {
+.item-accordion:is(:open, [open]) {
   --bs-list-item-nav-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M18.1 13.5 12 7.3l-6.1 6.2 1.7 1.8L12 11l4.4 4.4z'/></svg>");
 }
-.item-accordion:open::details-content {
+.item-accordion:is(:open, [open])::details-content {
   block-size: auto;
 }
 .item-accordion ::-webkit-details-marker {
@@ -10389,6 +10388,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 .item-accordion-body {
   --bs-list-item-bg: initial;
+  --bs-list-item-accordion-bg: initial;
   --bs-list-item-outlined-bg: initial;
   --bs-list-item-nav-icon: initial;
   --bs-list-item-border-width: initial;
@@ -10439,7 +10439,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 .item-accordion-alt {
   --bs-list-item-nav-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M19.5 13.3v-2.6h-6.2V4.6h-2.6v6.3H4.6v2.4h6.3v6.3h2.4v-6.2z'/></svg>");
 }
-.item-accordion-alt:open {
+.item-accordion-alt:is(:open, [open]) {
   --bs-list-item-nav-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M19.5 13.1V11h-15v2z'/></svg>");
 }
 
