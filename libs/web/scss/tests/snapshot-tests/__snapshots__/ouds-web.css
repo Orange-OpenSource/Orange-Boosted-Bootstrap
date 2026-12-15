@@ -10020,7 +10020,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 .item-leading-container {
   flex-shrink: 0;
-  height: var(--bs-list-item-leading-container-size, 1.75rem);
+  min-height: var(--bs-list-item-leading-container-size, 1.75rem);
   aspect-ratio: 1;
   overflow: hidden;
   color: var(--bs-list-item-disabled-color, var(--bs-color-content-default));
@@ -10028,6 +10028,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 .item-leading-container:has(svg, .icon, .item-icon, video) {
   height: var(--bs-list-item-leading-container-icon-size, 1.75rem);
+  min-height: unset;
 }
 
 .item-text-container {
@@ -10046,7 +10047,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   row-gap: var(--bs-list-item-container-row-gap, 0px);
   align-items: flex-end;
   justify-content: center;
-  height: var(--bs-list-item-trailing-container-size, 1.75rem);
+  min-height: var(--bs-list-item-trailing-container-size, 1.75rem);
   overflow: hidden;
   color: var(--bs-list-item-disabled-color, var(--bs-color-content-default));
   white-space: nowrap;
@@ -10056,8 +10057,9 @@ ol.bullet-list > li > ol > li > ol > li::before {
   height: var(--bs-list-item-trailing-container-size, 1.75rem);
   aspect-ratio: 1;
 }
-.item-trailing-container:has(svg, .icon, .item-icon, video) {
+.item-trailing-container:has(svg, .icon, .item-icon) {
   height: var(--bs-list-item-trailing-container-icon-size, 1.75rem);
+  min-height: unset;
   aspect-ratio: 1;
 }
 .item-trailing-container:has(.item-label) {
@@ -10287,10 +10289,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-font-max-width-boxed-text: var(--bs-font-max-width-label-medium);
 }
 
-:is(.item-accordion, .item-navigation) .item-container {
+:is(.item-accordion, .item-navigation) > .item-container {
   position: relative;
 }
-:is(.item-accordion, .item-navigation) > * > .item-content::after {
+:is(.item-accordion, .item-navigation) > .item-container > .item-content::after {
   display: flex;
   flex-shrink: 0;
   order: var(--bs-list-item-nav-order, 1);
@@ -10301,15 +10303,15 @@ ol.bullet-list > li > ol > li > ol > li::before {
   -webkit-mask: var(--bs-list-item-nav-icon, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='m10.5 18.1 6.2-6.1-6.2-6.1-1.8 1.7L13 12l-4.4 4.4z'/></svg>")) center/contain no-repeat;
   mask: var(--bs-list-item-nav-icon, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='m10.5 18.1 6.2-6.1-6.2-6.1-1.8 1.7L13 12l-4.4 4.4z'/></svg>")) center/contain no-repeat;
 }
-:is(.item-accordion, .item-navigation):where(:has(> .item-interactive:hover, > .item-container .item-interactive:hover):not(:has(.item-slot:hover))) {
+:is(.item-accordion, .item-navigation):has(> .item-interactive:hover, > .item-container .item-interactive:hover) {
   --bs-list-item-chevron-color: var(--bs-color-action-hover);
   --bs-list-item-bg: var(--bs-color-action-support-hover);
 }
-:is(.item-accordion, .item-navigation):where(:has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible):not(:has(.item-slot:focus-visible))) {
+:is(.item-accordion, .item-navigation):has(> .item-interactive:focus-visible, > .item-container .item-interactive:focus-visible) {
   --bs-list-item-chevron-color: var(--bs-color-action-focus);
   --bs-list-item-bg: var(--bs-color-action-support-focus);
 }
-:is(.item-accordion, .item-navigation):where(:has(> .item-interactive:active, > .item-container .item-interactive:active):not(:has(.item-slot:active))) {
+:is(.item-accordion, .item-navigation):has(> .item-interactive:active, > .item-container .item-interactive:active) {
   --bs-list-item-chevron-color: var(--bs-color-action-pressed);
   --bs-list-item-bg: var(--bs-color-action-support-pressed);
 }
