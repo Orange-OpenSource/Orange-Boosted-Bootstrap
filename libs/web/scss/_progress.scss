@@ -1,85 +1,136 @@
-// Disable animation if transitions are disabled
-
-// scss-docs-start progress-keyframes
-@if $enable-transitions {
-  @keyframes progress-bar-stripes {
-    0% { background-position-x: var(--#{$prefix}progress-height); }
-  }
+// Global config
+#{$ouds-root-selector} {
+  --#{$prefix}progress-border-radius: #{$ouds-progress-indicator-border-radius-default};
 }
-// scss-docs-end progress-keyframes
 
-.progress,
-.progress-stacked {
+.use-rounded-corner-progress-indicator {
+  --#{$prefix}progress-border-radius: #{$ouds-progress-indicator-border-radius-rounded};
+}
+
+// Progress indicator (linear)
+//
+// Two structures share the same custom properties:
+// - `<div class="progress" role="progressbar">` + `.progress-bar`: the gap between the indicator and the track is truly transparent.
+// - `<progress class="progress">`: native semantics, the gap is painted with `--#{$prefix}progress-gap-color` (to be set to the background color).
+.progress {
   // scss-docs-start progress-css-vars
-  --#{$prefix}progress-height: #{$progress-height};
-  --#{$prefix}progress-font-size: #{$progress-font-size};
-  --#{$prefix}progress-bg: #{$progress-bg};
-  --#{$prefix}progress-border-radius: #{$progress-border-radius};
-  --#{$prefix}progress-box-shadow: #{$progress-box-shadow};
-  --#{$prefix}progress-bar-color: #{$progress-bar-color};
-  --#{$prefix}progress-bar-font-weight: #{$progress-bar-font-weight}; // OUDS mod
-  --#{$prefix}progress-bar-text-indent: #{$progress-bar-text-indent}; // OUDS mod
-  --#{$prefix}progress-bar-bg: #{$progress-bar-bg};
-  --#{$prefix}progress-bar-transition: #{$progress-bar-transition};
+  --#{$prefix}progress-height: #{px-to-rem($ouds-progress-indicator-size-linear-indicator-height)};
+  --#{$prefix}progress-gap: #{px-to-rem($progress-gap-default)};
+  --#{$prefix}progress-track-bg: #{$ouds-progress-indicator-mono-color-content-track};
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-accent};
   // scss-docs-end progress-css-vars
 
   display: flex;
   height: var(--#{$prefix}progress-height);
-  overflow: hidden; // force rounded corners by cropping it
-  font-size: var(--#{$prefix}progress-font-size);
-  background-color: var(--#{$prefix}progress-bg);
+  overflow: hidden; // Clips the indicator and the track when the value is close to the maximum
   @include border-radius(var(--#{$prefix}progress-border-radius));
-  @include box-shadow(var(--#{$prefix}progress-box-shadow));
-}
 
-// OUDS mod
-.progress-xs {
-  // scss-docs-start progress-border-xs-css-vars
-  --#{$prefix}progress-height: #{$progress-height-xs};
-  // scss-docs-end progress-border-xs-css-vars
+  &:not(progress)::after { // The track is the remaining space after the indicator and the gap
+    flex: 1 1 0;
+    min-width: 0;
+    margin-inline-start: var(--#{$prefix}progress-gap);
+    content: "";
+    background-color: var(--#{$prefix}progress-track-bg);
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
 }
-
-.progress-sm {
-  // scss-docs-start progress-border-sm-css-vars
-  --#{$prefix}progress-height: #{$progress-height-sm};
-  // scss-docs-end progress-border-sm-css-vars
-}
-// End mod
 
 .progress-bar {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  font-weight: var(--#{$prefix}progress-bar-font-weight); // OUDS mod
-  color: var(--#{$prefix}progress-bar-color);
-  text-indent: var(--#{$prefix}progress-bar-text-indent); // OUDS mod
-  white-space: nowrap;
+  flex: none;
+  min-width: var(--#{$prefix}progress-height); // A null progress still displays a square indicator
+  max-width: 100%;
   background-color: var(--#{$prefix}progress-bar-bg);
-  @include transition(var(--#{$prefix}progress-bar-transition));
+  @include border-radius(var(--#{$prefix}progress-border-radius));
 }
 
-.progress-bar-striped {
-  @include gradient-striped();
-  background-size: var(--#{$prefix}progress-height) var(--#{$prefix}progress-height);
-}
+// Native `<progress>` structure
+.progress:is(progress) {
+  --#{$prefix}progress-gap-color: #{$ouds-color-bg-primary};
+  --#{$prefix}progress-gap-offset: var(--#{$prefix}progress-gap);
 
-.progress-stacked > .progress {
-  overflow: visible;
-}
-
-.progress-stacked > .progress > .progress-bar {
+  display: block;
   width: 100%;
+  appearance: none;
+  background-color: var(--#{$prefix}progress-track-bg); // Firefox: the track is the element itself
+  border: 0;
+
+  // The gap is simulated with a shadow of the background color, as the pseudo-elements cannot be cut out of the track
+  &::-webkit-progress-bar {
+    background-color: var(--#{$prefix}progress-track-bg);
+  }
+
+  &::-webkit-progress-value {
+    min-width: var(--#{$prefix}progress-height);
+    background-color: var(--#{$prefix}progress-bar-bg);
+    box-shadow: var(--#{$prefix}progress-gap-offset) 0 0 var(--#{$prefix}progress-gap-color);
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
+
+  &::-moz-progress-bar {
+    min-width: var(--#{$prefix}progress-height);
+    appearance: none; // Needed by Firefox to paint the shadow
+    background-color: var(--#{$prefix}progress-bar-bg);
+    box-shadow: var(--#{$prefix}progress-gap-offset) 0 0 var(--#{$prefix}progress-gap-color);
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
 }
 
-@if $enable-transitions {
-  .progress-bar-animated {
-    animation: $progress-bar-animation-timing progress-bar-stripes;
+/* rtl:raw:
+.progress:is(progress) {
+  --#{$prefix}progress-gap-offset: calc(-1 * var(--#{$prefix}progress-gap));
+}
+*/
 
-    @if $enable-reduced-motion {
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
-    }
-  }
+// Gap size
+.progress-gap-small {
+  --#{$prefix}progress-gap: #{px-to-rem($progress-gap-small)};
+}
+
+// Status
+.progress-neutral {
+  --#{$prefix}progress-bar-bg: #{$ouds-progress-indicator-mono-color-content-indicator};
+}
+
+.progress-accent {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-accent};
+}
+
+.progress-negative {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-negative};
+}
+
+.progress-positive {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-positive};
+}
+
+.progress-info {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-info};
+}
+
+.progress-warning {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-warning};
+}
+
+// Helper text
+.progress-helper {
+  display: flex;
+  gap: $ouds-progress-indicator-space-column-gap;
+  justify-content: center;
+  padding-top: $ouds-progress-indicator-space-padding-block;
+  margin-bottom: 0;
+  font-weight: $ouds-font-weight-web-label-default;
+  color: $ouds-color-content-default;
+  @include get-font-size("label-medium");
+}
+
+.progress-helper-start {
+  justify-content: flex-start;
+}
+
+.progress-helper-end {
+  justify-content: flex-end;
+}
+
+.progress-helper-split {
+  justify-content: space-between;
 }

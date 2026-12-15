@@ -1,9 +1,176 @@
 ---
 title: Progress
-description: Documentation and examples for using OUDS Web custom progress bars featuring support for stacked bars, animated backgrounds, and text labels.
+description: A progress indicator shows how far a process, such as an upload, an installation or a synchronization, has advanced.
 aliases:
   - "/docs/components/progress/"
-toc: false
+  - "/docs/components/progress-indicator/"
+toc: true
 ---
 
-<CalloutSoon />
+<Callout type="info" title="Design guidelines">
+  For usage guidance, please refer to the [linear progress indicator guidelines](https://r.orange.fr/r/S-ouds-doc-linear-progress-indicator).
+</Callout>
+
+<Callout type="warning" title="Breaking change">
+  The progress component has been redesigned. Stripes (`.progress-bar-striped`, `.progress-bar-animated`), stacked bars (`.progress-stacked`), sizes (`.progress-xs`, `.progress-sm`) and labels inside the bar are no longer available. Colors are now set with status classes on `.progress` (e.g. `.progress-positive`) instead of background utilities on `.progress-bar`.
+</Callout>
+
+## Overview
+
+The linear progress indicator is a non-interactive element that displays the progression of a process in a page, a section or a wider layout. This documentation covers the **determinate** type, for which a reliable progress value is available.
+
+Two structures are available, they share the same classes, custom properties and tokens:
+
+- the **`<div role="progressbar">`** structure follows the design strictly: the gap between the indicator and the track is truly transparent, whatever the background is;
+- the **`<progress>`** structure keeps native semantics, but the gap is only simulated (see [native `<progress>` element](#native-progress-element)).
+
+### Approach
+
+`.progress` is the container, it defines the track. `.progress-bar` is the indicator and its width is the progression. When the value is `0`, the indicator remains visible as a small square, as the design requires.
+
+Set the width of `.progress-bar` according to `aria-valuenow`, `aria-valuemin` and `aria-valuemax`: OUDS Web doesn't provide any JavaScript to update the progress.
+
+```html showToolbar={false}
+<div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+```
+
+### Accessibility
+
+Progress indicators are not interactive: do not make them focusable and use separate buttons or links for related actions.
+
+- Give an accessible name to `.progress` with `aria-label` or `aria-labelledby`.
+- With the `<div>` structure, `role="progressbar"` and `aria-valuenow`, `aria-valuemin`, `aria-valuemax` are **mandatory** and must be kept in sync with the width of `.progress-bar`.
+- If the displayed text is not enough to understand the progression, add `aria-valuetext` (for example `40 % uploaded`).
+- The status colors are not enough to convey a meaning: the progression must be understandable without color.
+- This version of the component doesn't use any animation. The width of the indicator changes immediately.
+
+## Statuses
+
+The default indicator color is the accent one. Add a status class on `.progress` to change it.
+
+```html buttonLabel="statuses"
+<div class="progress progress-neutral mb-medium" role="progressbar" aria-label="Neutral" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+
+<div class="progress progress-accent mb-medium" role="progressbar" aria-label="Accent" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+
+<div class="progress progress-negative mb-medium" role="progressbar" aria-label="Negative" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+
+<div class="progress progress-positive mb-medium" role="progressbar" aria-label="Positive" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+
+<div class="progress progress-info mb-medium" role="progressbar" aria-label="Info" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+
+<div class="progress progress-warning" role="progressbar" aria-label="Warning" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+```
+
+## Gap size
+
+The gap between the indicator and the track is `4px` by default. Add `.progress-gap-small` to reduce it to `1px`.
+
+```html buttonLabel="small gap"
+<div class="progress progress-gap-small" role="progressbar" aria-label="Small gap" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+```
+
+## Rounded corners
+
+Rounded corners progress indicators are a project-wide option, therefore all your progress indicators should either be rounded or not. Add `.use-rounded-corner-progress-indicator` on a top container (for example `<body>`) to use rounded corners.
+
+```html buttonLabel="rounded progress indicator"
+<div class="use-rounded-corner-progress-indicator">
+  <div class="progress" role="progressbar" aria-label="Rounded" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 40%"></div>
+  </div>
+</div>
+```
+
+## Helper text
+
+A helper text provides some context about the process or shows the current value. It is displayed under the progress indicator, in a `.progress-helper` element that follows `.progress`.
+
+- Keep it short and specific.
+- Do not display any number or percentage when the completion cannot be calculated.
+- In French, insert a non-breaking space between the number and the percent sign (`40&nbsp;%`). Languages such as English, Spanish and Italian typically do not use a space.
+
+By default, the text is centered. Use `.progress-helper-start` or `.progress-helper-end` to align it with the start or the end of the progress indicator.
+
+```html buttonLabel="helper text alignment"
+<div class="progress mb-medium" role="progressbar" aria-label="Centered" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+<p class="progress-helper mb-large">40 %</p>
+
+<div class="progress mb-medium" role="progressbar" aria-label="Start" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+<p class="progress-helper progress-helper-start mb-large">40 %</p>
+
+<div class="progress mb-medium" role="progressbar" aria-label="End" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+<p class="progress-helper progress-helper-end">40 %</p>
+```
+
+To display both the percentage and a description, use `.progress-helper-split` with two children: they are placed on each side of the progress indicator, in the order of the markup.
+
+```html buttonLabel="helper text with a description"
+<div class="progress mb-medium" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+<div class="progress-helper progress-helper-split mb-large">
+  <span>40 %</span>
+  <span>Uploading files</span>
+</div>
+
+<div class="progress mb-medium" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+<div class="progress-helper progress-helper-split">
+  <span>Uploading files</span>
+  <span>40 %</span>
+</div>
+```
+
+## Native `<progress>` element
+
+If you want to keep the native semantics, `.progress` can also be used on a `<progress>` element. There is no `.progress-bar` in this structure, and the status and gap classes go on the `<progress>` itself.
+
+```html buttonLabel="native progress element"
+<progress class="progress progress-positive" value="40" max="100" aria-label="Upload"></progress>
+```
+
+This structure is **not fully compliant with the design**, because the pseudo-elements of `<progress>` cannot be cut out of the track:
+
+- the gap is not transparent. It is painted with the `--bs-progress-gap-color` custom property, which defaults to the primary background color. Set it to the background color behind the progress indicator when it differs;
+- with rounded corners, the end of the gap is rounded;
+- Firefox doesn't display the indicator when the value is `0`.
+
+```html buttonLabel="native progress element on a custom background"
+<div class="p-large bg-secondary">
+  <progress class="progress" value="40" max="100" aria-label="Upload" style="--bs-progress-gap-color: var(--bs-color-surface-secondary)"></progress>
+</div>
+```
+
+## CSS
+
+### Variables
+
+<ScssDocs name="progress-css-vars" file="scss/_progress.scss" />
+
+### Sass variables
+
+<ScssDocs name="progress-variables" file="scss/_variables.scss" />

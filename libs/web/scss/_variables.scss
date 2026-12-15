@@ -1498,21 +1498,10 @@ $modal-scale-transform:             scale(1.02) !default;
 // Progress bars
 
 // scss-docs-start progress-variables
-$progress-height:                   $spacer !default;
-$progress-font-size:                $font-size-base !default;
-$progress-bg:                       var(--#{$prefix}color-action-primary-pressed) !default; // OUDS mod: instead of `var(--#{$prefix}secondary-bg)`
-$progress-border-radius:            var(--#{$prefix}border-radius) !default;
-$progress-box-shadow:               var(--#{$prefix}box-shadow-inset) !default;
-$progress-bar-color:                var(--#{$prefix}highlight-color) !default; // OUDS mod: instead of `$white`
-$progress-bar-font-weight:          $font-weight-bold !default; // OUDS mod
-$progress-bar-text-indent:          map-get($spacers, 2) !default; // OUDS mod
-$progress-bar-bg:                   var(--#{$prefix}primary) !default; // OUDS mod: instead of `$primary`
-$progress-bar-animation-timing:     1s linear infinite !default;
-$progress-bar-transition:           width .6s ease !default;
-
-// OUDS mod
-$progress-height-sm:                $spacer * .5 !default;
-$progress-height-xs:                $spacer * .25 !default;
+// OUDS mod: the progress indicator mainly relies on `$ouds-progress-indicator-*` tokens
+// TODO: replace these temporary values with design tokens once the gap size tokens exist
+$progress-gap-default:              4px !default;
+$progress-gap-small:                1px !default;
 // End mod
 // scss-docs-end progress-variables
 
