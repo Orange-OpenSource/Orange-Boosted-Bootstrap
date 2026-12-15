@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Documentation and examples for how to use OUDS Web’s included navigation components.
+description: Tabs is a UI element, that let users switch between related views or sections.
 aliases:
   - "/docs/components/navs/"
   - "/docs/components/nav/"
@@ -17,13 +17,13 @@ types:
 import { getVersionedDocsPath } from '@libs/path'
 
 ```html class="" buttonLabel=""
-<nav class="tabs line-tabs">
+<nav class="tabs tabs-line">
   <div class="container-fluid container-max-width optional">
     <ul class="tabs-list" role="tablist">
-      <li class="tab-item" role="presentation"><button class="tabs-interactive active" role="tab">Tab 1 link ou button</button></li>
-      <li class="tab-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 2</button></li>
-      <li class="tab-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 3</button></li>
-      <li class="tab-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 4</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive active" role="tab">Tab 1 link ou button</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 2</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 3</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 4</button></li>
     </ul>
   </div>
 </nav>
@@ -42,58 +42,245 @@ import { getVersionedDocsPath } from '@libs/path'
   </div>
 </div>
 
-<nav class="tabs line-tabs">
+<nav class="tabs tabs-line">
   <div class="container-fluid container-max-width optional">
     <ul class="tabs-list">
-      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
     </ul>
   </div>
 </nav>
 
 <div class="container-fluid container-max-width optional">
-  <nav class="tabs line-tabs">
+  <nav class="tabs tabs-line">
     <ul class="tabs-list">
-      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
     </ul>
   </nav>
 </div>
 
 <div class="container-fluid container-max-width optional">
-  <nav class="tabs line-tabs tabs-start-aligned">
+  <nav class="tabs tabs-line tabs-start-aligned">
     <ul class="tabs-list">
-      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
     </ul>
   </nav>
 </div>
 
 <div class="container-fluid container-max-width optional">
-  <nav class="tabs line-tabs tabs-no-divider">
+  <nav class="tabs tabs-line tabs-no-divider">
     <ul class="tabs-list">
-      <li class="tab-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
     </ul>
   </nav>
 </div>
 
 <div class="container-fluid container-max-width optional">
-  <nav class="tabs line-tabs">
-    <ul class="tabs-list">
-      <li class="tab-item"><a href="#" class="tabs-interactive active"><svg></svg><span><span>Tab 1</span><span>Description</span></span></a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
-      <li class="tab-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+  <nav class="tabs tabs-line">
+    <ul class="tabs-list tabs-vertical">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 1</span>
+          <span class="tabs-description">Description</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 2</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 3</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 4</span>
+        </span>
+      </a></li>
     </ul>
   </nav>
 </div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs tabs-line">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 1<span class="tag tag-muted tag-small">Label</span></span>
+          <span class="tabs-description">Description</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 2</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+```
+
+## Overview
+
+### Component types
+
+<ul class="list-unstyled row row-cols-1 sm:row-cols-2 mb-medium">
+  <li class="col">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary" inert>
+        <div class="d-flex align-items-center justify-content-center ratio-16x9">
+          <nav class="w-75 tabs tabs-line">
+            <ul class="tabs-list">
+              <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+              <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#line-tabs">Line tabs</a> is UI a element with an underline style that let users switch between related views or sections within a page, product, or app.</div>
+    </div>
+  </li>
+</ul>
+
+
+### Approach
+
+For the different types of tabs, OUDS Web has a common structure and styling approach that ensures consistency and accessibility across the interface.
+
+- `.tabs` is the main container for the tab component, providing the necessary structure and styling for the tabs and their interactive elements.
+- `.tabs-list` is the container for the individual tab items.
+- `.tabs-item` represents each tab within the list.
+- `.tabs-interactive` is applied to the interactive element within each tab, typically an anchor (`<a>`) element or a button (`<button>`) element.
+
+### Accessibility
+
+TODO
+
+#### Semantics
+
+Using Links or button, nav or tab.
+
+#### Keyboard navigation
+
+Depending on the context
+
+## [[comp]] Line tabs
+
+Line tabs is UI a element with an underline style that let users switch between related views or sections within a page, product, or app.
+
+Line tabs can also be used within a page or a defined content area. Their underlined style integrates the tabs into the page or content structure more subtly, without enclosing them in a container.
+
+Here is the default rendering of the tabs.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+### Variants
+
+#### With icon
+
+To have an icon inside a tab, add an icon using `<svg>`, or `.icon` as the direct child of the `.tabs-interactive` element, before the `.tabs-text-container`.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+      </svg>
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+##### Without label
+
+#### With description
+
+#### With tag
+
+#### Tabs with panels
+
+```html markupOnly
+```
+
+#### Tabs with links
+
+```html markupOnly
+```
+
+#### Vertical tabs
+
+```html markupOnly
+```
+
+### States
+
+#### Disabled
+
+```html markupOnly
+```
+
+#### Skeleton
+
+```html markupOnly
+```
+
+### Layout
+
+#### Grid margin or not
+
+```html markupOnly
+```
+
+#### Alignment
+
+```html markupOnly
 ```
