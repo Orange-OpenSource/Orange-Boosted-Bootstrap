@@ -11499,6 +11499,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-tag-asset-color: currentcolor;
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   gap: var(--bs-tag-asset-gap);
   align-items: center;
   min-width: var(--bs-tag-min-width);
