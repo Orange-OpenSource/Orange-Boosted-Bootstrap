@@ -255,19 +255,34 @@ export default () => {
   // js-docs-start accordion-name-polyfill
   // Add support for the `name` attribute on HTMLDetailsElement for accordion-like behavior
   if (!('name' in HTMLDetailsElement.prototype)) {
-    document.addEventListener('toggle', event => {
-      const { target } = event
-      if (!(target instanceof HTMLDetailsElement) || !target.open || !target.getAttribute('name')) {
-        return
-      }
+    const observer = new MutationObserver(mutations => {
+      // Process the latest openings first so they take precedence over earlier ones.
+      const processedNames = new Set()
+      for (const mutation of mutations.reverse()) {
+        const { target } = mutation
+        if (!(target instanceof HTMLDetailsElement) || mutation.oldValue !== null || !document.contains(target)) {
+          continue
+        }
 
-      const name = target.getAttribute('name')
-      for (const other of document.querySelectorAll(`details[name="${CSS.escape(name)}"][open]`)) {
-        if (other !== target) {
-          other.open = false
+        const name = target.getAttribute('name')
+        if (!name || processedNames.has(name)) {
+          continue
+        }
+
+        processedNames.add(name)
+        for (const other of document.querySelectorAll(`details[name="${CSS.escape(name)}"][open]`)) {
+          if (other !== target) {
+            other.open = false
+          }
         }
       }
-    }, true)
+    })
+    observer.observe(document, {
+      attributes: true,
+      attributeFilter: ['open'],
+      attributeOldValue: true,
+      subtree: true
+    })
   }
   // js-docs-end accordion-name-polyfill
 

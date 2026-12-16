@@ -467,7 +467,7 @@
     }
   }
 
-  ::-webkit-details-marker {
+  > ::-webkit-details-marker {
     display: none;
   }
 }
@@ -490,7 +490,6 @@
   --#{$prefix}list-item-accordion-bg: initial;
   --#{$prefix}list-item-outlined-bg: initial;
   --#{$prefix}list-item-nav-icon: initial;
-  --#{$prefix}list-item-border-width: initial;
   --#{$prefix}list-item-border-color: initial;
   --#{$prefix}list-item-accordion-border-color: initial;
   --#{$prefix}list-item-chevron-color: initial;
@@ -508,6 +507,8 @@
   --#{$prefix}list-item-indicator-size: initial;
   --#{$prefix}list-item-column-gap: initial;
   --#{$prefix}list-item-bottom-slot-pb: initial;
+  --#{$prefix}list-item-align-items: initial;
+  --#{$prefix}list-item-top-text-container-margin-top: initial;
 
   display: flex;
   flex-direction: column;
@@ -518,6 +519,7 @@
 
   > * {
     --#{$prefix}accordion-content-padding-bottom: initial;
+    --#{$prefix}list-item-border-width: initial;
   }
 
   > p {

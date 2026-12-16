@@ -12556,7 +12556,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 .item-accordion:is(:open, [open])::details-content {
   block-size: auto;
 }
-.item-accordion ::-webkit-details-marker {
+.item-accordion > ::-webkit-details-marker {
   display: none;
 }
 
@@ -12575,7 +12575,6 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-list-item-accordion-bg: initial;
   --bs-list-item-outlined-bg: initial;
   --bs-list-item-nav-icon: initial;
-  --bs-list-item-border-width: initial;
   --bs-list-item-border-color: initial;
   --bs-list-item-accordion-border-color: initial;
   --bs-list-item-chevron-color: initial;
@@ -12593,6 +12592,8 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-list-item-indicator-size: initial;
   --bs-list-item-column-gap: initial;
   --bs-list-item-bottom-slot-pb: initial;
+  --bs-list-item-align-items: initial;
+  --bs-list-item-top-text-container-margin-top: initial;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -12605,6 +12606,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
 }
 .item-accordion-body > * {
   --bs-accordion-content-padding-bottom: initial;
+  --bs-list-item-border-width: initial;
 }
 .item-accordion-body > p {
   font-size: var(--bs-font-size-label-medium);

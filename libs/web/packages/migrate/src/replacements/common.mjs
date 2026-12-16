@@ -141,7 +141,7 @@ export const commonReplacements = [
   // Accordions
   [
     ...warnForClass('accordion', {
-      message: 'The accordion component using class \'{class}\' in {file} needs to be updated to use the new component DOM. Make sure it\'s not used inside a footer.',
+      message: 'If the accordion using class \'{class}\' in {file} is outside a footer, update it to use the new accordion markup. Leave footer accordions unchanged.',
       link: 'https://web.unified-design-system.orange.com/docs/components/accordions'
     })
   ],
