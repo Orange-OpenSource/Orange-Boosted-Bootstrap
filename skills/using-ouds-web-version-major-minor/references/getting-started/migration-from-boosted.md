@@ -43,6 +43,45 @@ Bootstrap compatibility mode available via `ouds-web-bootstrap.css`.
 
 ## Components
 
+### Accordions
+
+- The DOM for accordions outside footers is a breaking change. Accordion items now use native `<details>` and `<summary>` elements.
+- Replace `.accordion` / `.accordion-item` structure with `.item-list` + `.item.item-accordion`.
+- Add `.item-container.item-interactive` to `<summary>`.
+- Add `.item-content`, `.item-text-container`, and `.item-label` inside the summary.
+- Put the expandable content in `.item-accordion-body`.
+- Use the same `name` attribute on related `<details>` elements for exclusive grouping. Older browsers may require the [accordion JavaScript polyfill](../components/accordions.md).
+- Footer accordions keep the footer-specific DOM; do not apply the generic accordion migration inside a footer.
+
+```html
+<div class="item-list">
+  <details class="item item-accordion" name="accordionExample">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Accordion Item #1</span>
+        </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p>First item’s accordion body.</p>
+    </div>
+  </details>
+  <details class="item item-accordion" name="accordionExample">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Accordion Item #2</span>
+        </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p>Second item’s accordion body.</p>
+    </div>
+  </details>
+</div>
+```
+
 ### Alerts
 
 - New classes: `.alert-message`, `.alert-label`, `.alert-accent`, `.alert-neutral`, `.alert-positive`, `.alert-negative`

@@ -103,6 +103,79 @@ All responsive classes, helpers, and utilities have been updated accordingly to 
 
 ## Components
 
+### Accordions
+
+- <span class="tag tag-small tag-negative"><span class="tag-status-icon"></span>Breaking</span> The DOM for accordions outside footers has changed a lot so we recommend to read our [new accordions page]([[docsref:/components/accordions]]) first. It now uses native `<details>` and `<summary>` elements.
+<div class="ps-xlarge">
+
+For example, if you used to write:
+
+```html buttonLabel="old accordion example" markupOnly
+<div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        Accordion Item #1
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <p>First item’s accordion body.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        Accordion Item #2
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">
+        <p>Second item’s accordion body.</p>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+Now you should write:
+
+```html buttonLabel="new accordion example" markupOnly
+<div class="item-list">
+  <details class="item item-accordion" name="accordionExample">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Accordion Item #1</span>
+        </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p>First item’s accordion body.</p>
+    </div>
+  </details>
+
+  <details class="item item-accordion" name="accordionExample">
+    <summary class="item-container item-interactive">
+      <span class="item-content">
+        <span class="item-text-container">
+          <span class="item-label">Accordion Item #2</span>
+        </span>
+      </span>
+    </summary>
+    <div class="item-accordion-body">
+      <p>Second item’s accordion body.</p>
+    </div>
+  </details>
+</div>
+```
+
+You might need to include some extra JavaScript to handle the accordion `[name]` attribute like explained in the documentation. You can find a complete example in our [accordions javascript section]([[docsref:/components/accordions#javascript]]).
+
+</div>
+
 ### Alerts
 
 - <span class="tag tag-small tag-positive"><span class="tag-status-icon"></span>New</span> `.alert-message`, `.alert-label`, `.alert-accent`, `.alert-neutral`, `.use-rounded-corner-alert`, `.alert-container`, `.alert-text-container`, `.alert-action-container`, `.alert-positive`, and `.alert-negative` have been added.

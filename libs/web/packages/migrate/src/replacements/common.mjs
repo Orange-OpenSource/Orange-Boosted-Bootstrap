@@ -138,6 +138,14 @@ export const commonReplacements = [
   [...warnForClass('ll-(sm|md)', { link: 'https://web.unified-design-system.orange.com/docs/utilities/text' })],
 
   // Components
+  // Accordions
+  [
+    ...warnForClass('accordion', {
+      message: 'The accordion component using class \'{class}\' in {file} needs to be updated to use the new component DOM. Make sure it\'s not used inside a footer.',
+      link: 'https://web.unified-design-system.orange.com/docs/components/accordions'
+    })
+  ],
+
   // Alert
   [
     ...warnForClass('alert', {
