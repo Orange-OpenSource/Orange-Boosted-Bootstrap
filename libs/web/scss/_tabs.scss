@@ -76,6 +76,8 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  min-width: $ouds-size-min-interactive-area-default;
+  min-height: $ouds-size-min-interactive-area-default;
   padding: 12px;
   font-weight: 700;
   text-decoration: none;
@@ -100,21 +102,32 @@
   &.active {
     z-index: 1;
 
+    &::before {
+      position: absolute;
+      right: calc(-1 * $ouds-line-tabs-space-column-gap-tabs-container-justified);
+      bottom: 0;
+      left: -1px;
+      display: block;
+      height: 1px;
+      content: "";
+      background-color: #ff7900;
+    }
+
     &::after {
       position: absolute;
       right: 0;
       bottom: 0;
       left: 0;
       display: block;
-      height: 4px;
+      height: $ouds-line-tabs-size-height-current-indicator;
       content: "";
       background-color: #ff7900;
     }
   }
 
-  svg {
-    width: 20px;
-    height: 20px;
+  :is(svg, img, .icon, .item-icon, video) {
+    width: var(--#{$prefix}icon-medium-with-body-large);
+    height: var(--#{$prefix}icon-medium-with-body-large);
   }
 }
 
