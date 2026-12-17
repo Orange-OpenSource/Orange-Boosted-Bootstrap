@@ -8,7 +8,7 @@ A linear progress indicator is a non-interactive UI element that shows the progr
 
 - `.progress` is the container and defines the track.
 - `.progress-bar` is the indicator of the `<div>` structure: set its width with `style="width: …"`.
-- The native `<progress class="progress">` element is also supported (no `.progress-bar`), but the gap between the indicator and the track is only simulated with `--bs-progress-gap-color`.
+- A native `<progress class="progress-bar">` inside `.progress` is also supported (`.progress` is always a `<div>`), but the gap between the indicator and the track is only simulated with `--bs-progress-gap-color`, as CSS cannot read the value.
 
 ```html
 <div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
@@ -24,11 +24,13 @@ A linear progress indicator is a non-interactive UI element that shows the progr
 
 ## Indeterminate
 
-Add `.progress-indeterminate` on `.progress` (no `.progress-bar`, no `aria-valuenow`). A `<progress>` without `value` is indeterminate too.
+Add `.progress-indeterminate` on `.progress` (no `.progress-bar`, no `aria-valuenow`). A native `<progress class="progress-bar">` without `value` is indeterminate too, with no extra class.
 
 ```html
 <div class="progress progress-indeterminate" role="progressbar" aria-label="Connecting to server"></div>
-<progress class="progress" aria-label="Connecting to server"></progress>
+<div class="progress">
+  <progress class="progress-bar" aria-label="Connecting to server"></progress>
+</div>
 ```
 
 - The animation is replaced by a static partial indicator with `prefers-reduced-motion: reduce`.

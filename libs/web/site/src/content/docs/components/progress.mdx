@@ -40,12 +40,12 @@ added:
 
 ### Approach
 
-A progress indicator is a non-interactive element. Its container, `.progress`, defines the track, and the indicator is either a `.progress-bar` child or, with the native `<progress>` element, the value of the element itself.
+A progress indicator is a non-interactive element. Its container, `.progress`, is always a `<div>`: it defines the track, the stop indicator and the indeterminate animation. The indicator is a `.progress-bar` child, which can be a `<div>` or a native `<progress>` element.
 
 Two structures are available, they share the same classes, custom properties and tokens:
 
 - the **`<div role="progressbar">`** structure follows the design strictly: the gap between the indicator and the track is truly transparent, whatever the background is;
-- the **`<progress>`** structure keeps native semantics, but the gap is only simulated (see [native `<progress>` element](#native-progress-element)).
+- the **`<progress>`** structure (a `.progress-bar` `<progress>` inside `.progress`) keeps native semantics, but the gap is only simulated (see [native `<progress>` element](#native-progress-element)).
 
 OUDS Web doesn't provide any JavaScript to update a progress indicator: it is up to you to update the value (and the matching ARIA attributes) in your own code.
 
@@ -91,15 +91,15 @@ Add `.progress-indeterminate` on a `.progress` `<div>` and do not add any `aria-
 <p class="progress-helper">Connecting to server…</p>
 ```
 
-A `<progress>` element without the `value` attribute is also indeterminate and needs no extra class.
+A native `<progress>` element without the `value` attribute is also indeterminate, and needs no extra class: the animation is the same.
 
 ```html buttonLabel="native indeterminate progress element"
-<progress class="progress" aria-label="Connecting to server"></progress>
+<div class="progress">
+  <progress class="progress-bar" aria-label="Connecting to server"></progress>
+</div>
 ```
 
 The statuses, the gap size and the rounded corners work like for the determinate type. As the indicators move over the track, the gap is **painted** with the `--bs-progress-gap-color` custom property (the primary background color by default): set it to the background color behind the progress indicator when it differs.
-
-On the native `<progress>` element, Firefox only displays one indicator instead of two.
 
 #### Helper text for indeterminate progress
 
@@ -109,7 +109,7 @@ If the process takes longer than expected, update the message to reassure users,
 
 #### Transition to determinate
 
-An indeterminate progress indicator may become determinate as soon as enough information is available to calculate the progress: remove `.progress-indeterminate`, add `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and add a `.progress-bar` with its width (or set the `value` attribute of the `<progress>`).
+An indeterminate progress indicator may become determinate as soon as enough information is available to calculate the progress: remove `.progress-indeterminate`, add `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, and add a `.progress-bar` with its width (or set the `value` attribute of the native `<progress>`, which needs no other change).
 
 #### Motion and accessibility
 
@@ -180,7 +180,9 @@ The stop indicator is only a visual endpoint, not an interactive control. It onl
   <div class="progress-bar" style="width: 40%"></div>
 </div>
 
-<progress class="progress progress-stop-indicator progress-positive" value="40" max="100" aria-label="Upload"></progress>
+<div class="progress progress-stop-indicator progress-positive">
+  <progress class="progress-bar" value="40" max="100" aria-label="Upload"></progress>
+</div>
 ```
 
 ### Helper text
@@ -232,21 +234,25 @@ To display both the percentage and a description, use `.progress-helper-split` w
 
 ### Native `<progress>` element
 
-If you want to keep the native semantics, `.progress` can also be used on a `<progress>` element. There is no `.progress-bar` in this structure, and the status and gap classes go on the `<progress>` itself.
+If you want to keep the native semantics, use a `<progress class="progress-bar">` inside `.progress` instead of a `.progress-bar` `<div>`. The status, gap, stop indicator and rounded corners classes go on `.progress`, like for the other structure. The element carries the value and the semantics (an accessible name is mandatory), `.progress` draws the rest.
 
 ```html buttonLabel="native progress element"
-<progress class="progress progress-positive" value="40" max="100" aria-label="Upload"></progress>
+<div class="progress progress-positive">
+  <progress class="progress-bar" value="40" max="100" aria-label="Upload"></progress>
+</div>
 ```
 
-This structure is **not fully compliant with the design**, because the pseudo-elements of `<progress>` cannot be cut out of the track:
+This structure is **not fully compliant with the design**, because CSS cannot read the value of the `<progress>` to cut the gap out of the track:
 
 - the gap is not transparent. It is painted with the `--bs-progress-gap-color` custom property, which defaults to the primary background color. Set it to the background color behind the progress indicator when it differs;
 - with rounded corners, the end of the gap is rounded;
-- Firefox doesn't display the indicator when the value is `0`.
+- it relies on the `:has()` selector, as the indeterminate type does.
 
 ```html buttonLabel="native progress element on a custom background"
 <div class="p-large bg-secondary">
-  <progress class="progress" value="40" max="100" aria-label="Upload" style="--bs-progress-gap-color: var(--bs-color-surface-secondary)"></progress>
+  <div class="progress" style="--bs-progress-gap-color: var(--bs-color-surface-secondary)">
+    <progress class="progress-bar" value="40" max="100" aria-label="Upload"></progress>
+  </div>
 </div>
 ```
 

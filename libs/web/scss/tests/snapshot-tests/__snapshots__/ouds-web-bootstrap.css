@@ -12034,12 +12034,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 :root {
   --bs-progress-border-radius: 0px;
-  --bs-progress-stop-extent: 100%;
 }
 
 .use-rounded-corner-progress-indicator {
   --bs-progress-border-radius: 2000px;
-  --bs-progress-stop-extent: 70.7%;
 }
 
 .progress {
@@ -12049,22 +12047,25 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-progress-bar-bg: var(--bs-color-content-status-accent);
   --bs-progress-gap-color: var(--bs-color-bg-primary);
   --bs-progress-stop-size: 0;
+  position: relative;
   display: flex;
   height: var(--bs-progress-height);
   overflow: hidden;
+  isolation: isolate;
   border-radius: var(--bs-progress-border-radius);
 }
-.progress:not(progress, .progress-indeterminate)::after {
+.progress:not(.progress-indeterminate, :has(> progress))::after {
   flex: 1 1 0;
   min-width: 0;
   margin-inline-start: var(--bs-progress-gap);
   content: "";
   background-color: var(--bs-progress-track-bg);
   border-radius: var(--bs-progress-border-radius);
-  background-image: radial-gradient(circle farthest-corner, var(--bs-progress-bar-bg) var(--bs-progress-stop-extent), transparent var(--bs-progress-stop-extent));
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: var(--bs-progress-stop-size) 100%;
+}
+
+.progress-indeterminate,
+.progress:has(> progress) {
+  background-color: var(--bs-progress-track-bg);
 }
 
 .progress-bar {
@@ -12075,53 +12076,55 @@ ol.bullet-list > li > ol > li > ol > li::before {
   border-radius: var(--bs-progress-border-radius);
 }
 
-.progress:is(progress) {
+.progress-bar:is(progress) {
   --bs-progress-gap-offset: var(--bs-progress-gap);
-  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
+  min-width: 0;
+  height: 100%;
   -webkit-appearance: none;
   appearance: none;
-  background-color: var(--bs-progress-track-bg);
+  background: none;
   border: 0;
-  background-image: radial-gradient(circle farthest-corner, var(--bs-progress-bar-bg) var(--bs-progress-stop-extent), transparent var(--bs-progress-stop-extent));
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: var(--bs-progress-stop-size) 100%;
 }
-.progress:is(progress)::-webkit-progress-bar {
-  background-color: var(--bs-progress-track-bg);
-  background-image: radial-gradient(circle farthest-corner, var(--bs-progress-bar-bg) var(--bs-progress-stop-extent), transparent var(--bs-progress-stop-extent));
-  background-repeat: no-repeat;
-  background-position: right center;
-  background-size: var(--bs-progress-stop-size) 100%;
+.progress-bar:is(progress)::-webkit-progress-bar {
+  background: none;
 }
-.progress:is(progress)::-webkit-progress-value {
-  min-width: var(--bs-progress-height);
+.progress-bar:is(progress)::-webkit-progress-value {
   background-color: var(--bs-progress-bar-bg);
   box-shadow: var(--bs-progress-gap-offset) 0 0 var(--bs-progress-gap-color);
   border-radius: var(--bs-progress-border-radius);
 }
-.progress:is(progress)::-moz-progress-bar {
-  min-width: var(--bs-progress-height);
+.progress-bar:is(progress)::-moz-progress-bar {
   appearance: none;
   background-color: var(--bs-progress-bar-bg);
   box-shadow: var(--bs-progress-gap-offset) 0 0 var(--bs-progress-gap-color);
   border-radius: var(--bs-progress-border-radius);
+}
+.progress-bar:is(progress):indeterminate {
+  opacity: 0;
 }
 
 /* rtl:raw:
-.progress:is(progress) {
+.progress-bar:is(progress) {
   --bs-progress-gap-offset: calc(-1 * var(--bs-progress-gap));
 }
 */
-.progress-indeterminate,
-.progress:indeterminate {
-  position: relative;
-  background-color: var(--bs-progress-track-bg);
+.progress:has(> progress:not(:indeterminate))::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--bs-progress-height);
+  content: "";
+  background-color: var(--bs-progress-bar-bg);
+  border-radius: var(--bs-progress-border-radius);
 }
+
 .progress-indeterminate::before, .progress-indeterminate::after,
-.progress:indeterminate::before,
-.progress:indeterminate::after {
+.progress:has(> progress:indeterminate)::before,
+.progress:has(> progress:indeterminate)::after {
   position: absolute;
   inset-block: 0;
   inset-inline: 0;
@@ -12134,26 +12137,12 @@ ol.bullet-list > li > ol > li > ol > li::before {
   border-radius: var(--bs-progress-border-radius);
 }
 .progress-indeterminate::before,
-.progress:indeterminate::before {
+.progress:has(> progress:indeterminate)::before {
   animation-name: progress-primary-start, progress-primary-end;
 }
 .progress-indeterminate::after,
-.progress:indeterminate::after {
+.progress:has(> progress:indeterminate)::after {
   animation-name: progress-secondary-start, progress-secondary-end;
-}
-
-.progress:indeterminate::-webkit-progress-value {
-  display: none;
-}
-
-.progress:indeterminate,
-.progress:indeterminate::-webkit-progress-bar {
-  background-image: none;
-}
-
-.progress:indeterminate::-moz-progress-bar {
-  box-shadow: 0 0 0 var(--bs-progress-gap) var(--bs-progress-gap-color);
-  animation: 2s linear infinite progress-secondary-start, 2s linear infinite progress-moz-width;
 }
 
 @keyframes progress-primary-start {
@@ -12198,59 +12187,29 @@ ol.bullet-list > li > ol > li > ol > li::before {
     margin-inline-end: -59.39%;
   }
 }
-@keyframes progress-moz-width {
-  0% {
-    width: 8%;
-  }
-  10% {
-    width: 26.7%;
-  }
-  20% {
-    width: 44.6%;
-  }
-  30% {
-    width: 62.1%;
-  }
-  40% {
-    width: 74.5%;
-  }
-  50% {
-    width: 62.5%;
-  }
-  60% {
-    width: 35.3%;
-  }
-  70% {
-    width: 13.2%;
-  }
-  80% {
-    width: 4.3%;
-  }
-  90% {
-    width: 3.8%;
-  }
-  100% {
-    width: 8%;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .progress-indeterminate::before,
-  .progress:indeterminate::before {
+  .progress:has(> progress:indeterminate)::before {
     margin-inline: 0 60%;
     animation: none;
   }
   .progress-indeterminate::after,
-  .progress:indeterminate::after {
+  .progress:has(> progress:indeterminate)::after {
     display: none;
-  }
-  .progress:indeterminate::-moz-progress-bar {
-    width: 40%;
-    margin-inline-start: 0;
-    animation: none;
   }
 }
 .progress-stop-indicator {
   --bs-progress-stop-size: var(--bs-progress-height);
+}
+.progress-stop-indicator:not(.progress-indeterminate, :has(> progress:indeterminate))::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 2;
+  width: var(--bs-progress-stop-size);
+  content: "";
+  background-color: var(--bs-progress-bar-bg);
+  border-radius: var(--bs-progress-border-radius);
 }
 
 .progress-gap-small {
