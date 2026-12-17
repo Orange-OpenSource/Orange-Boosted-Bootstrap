@@ -14,10 +14,10 @@
   position: absolute;
   inset: 0;
   width: 100%; // Avoid a bug on FF 125 and less
-  padding-top: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-top) + var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small));
-  padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-trailing-action-width));
-  padding-bottom: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-bottom));
-  padding-left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+  padding-top: calc($ouds-text-input-space-padding-block-default - var(--#{$prefix}text-input-border-width-top) + var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small));
+  padding-right: calc($ouds-text-input-space-padding-inline-trailing-action - var(--#{$prefix}text-input-border-width-right) + $ouds-button-size-min-width-default + $ouds-button-size-min-width-default);
+  padding-bottom: calc($ouds-text-input-space-padding-block-default - var(--#{$prefix}text-input-border-width-bottom));
+  padding-left: calc($ouds-text-input-space-padding-inline-default - var(--#{$prefix}text-input-border-width-left));
   font-weight: $ouds-font-weight-system-web-moderate;
   color: $ouds-color-content-default;
   text-overflow: ellipsis;
@@ -66,7 +66,7 @@
 .select-input-field:is(:user-invalid, [aria-invalid="true"]) {
   --#{$prefix}text-input-background-color: #{$ouds-color-surface-status-negative-muted};
   --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-enabled};
-  padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap-trailing-error) + px-to-rem($ouds-button-size-icon-only-default));
+  padding-right: calc($ouds-text-input-space-padding-inline-trailing-action - var(--#{$prefix}text-input-border-width-right) + $ouds-button-size-min-width-default + $ouds-button-size-min-width-default + $ouds-text-input-space-column-gap-trailing-error-action + px-to-rem($ouds-button-size-icon-only-default));
 
   &:hover {
     --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-hover};
@@ -86,17 +86,17 @@
   position: relative;
   min-width: var(--#{$prefix}text-input-min-width);
   min-height: var(--#{$prefix}text-input-min-height);
-  padding-top: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-top));
-  padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right));
-  padding-bottom: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-bottom));
-  padding-left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+  padding-top: calc($ouds-text-input-space-padding-block-default - var(--#{$prefix}text-input-border-width-top));
+  padding-right: calc($ouds-text-input-space-padding-inline-trailing-action - var(--#{$prefix}text-input-border-width-right));
+  padding-bottom: calc($ouds-text-input-space-padding-block-default - var(--#{$prefix}text-input-border-width-bottom));
+  padding-left: calc($ouds-text-input-space-padding-inline-default - var(--#{$prefix}text-input-border-width-left));
   color: $ouds-color-content-muted;
   @include get-font-size("label-large");
 
   &::after {
     position: absolute;
     top: 50%;
-    right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) + $ouds-button-space-inset-icon-only-default);
+    right: calc($ouds-text-input-space-padding-inline-trailing-action + $ouds-button-space-inset-icon-only-default);
     display: block;
     width: px-to-rem($ouds-button-size-icon-only-default);
     height: px-to-rem($ouds-button-size-icon-only-default);
@@ -110,11 +110,11 @@
   // Leading icon
   > .icon {
     position: absolute;
-    top: calc(var(--#{$prefix}text-input-min-height) / 2 - var(--#{$prefix}text-input-icon-size) / 2 - var(--#{$prefix}text-input-border-width-top));
-    left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+    top: calc(var(--#{$prefix}text-input-min-height) / 2 - $ouds-text-input-size-leading-icon / 2 - var(--#{$prefix}text-input-border-width-top));
+    left: calc($ouds-text-input-space-padding-inline-default - var(--#{$prefix}text-input-border-width-left));
     z-index: 2;
-    min-width: var(--#{$prefix}text-input-icon-size);
-    height: var(--#{$prefix}text-input-icon-size);
+    min-width: $ouds-text-input-size-leading-icon;
+    height: $ouds-text-input-size-leading-icon;
     color: var(--#{$prefix}color-content-muted);
     pointer-events: none;
 
@@ -127,7 +127,7 @@
     position: absolute;
     top: 50%;
     z-index: 1;
-    width: calc(100% - var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-trailing-action-width) - var(--#{$prefix}text-input-column-gap));
+    width: calc(100% - $ouds-text-input-space-padding-inline-trailing-action - $ouds-text-input-space-padding-inline-default - $ouds-button-size-min-width-default - $ouds-button-size-min-width-default);
     max-height: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -138,11 +138,11 @@
 
   &:has(> .icon:not(.loader)) {
     > .select-input-field {
-      padding-left: calc(var(--#{$prefix}text-input-icon-size) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+      padding-left: calc($ouds-text-input-size-leading-icon + $ouds-text-input-space-column-gap-default + $ouds-text-input-space-padding-inline-default - var(--#{$prefix}text-input-border-width-left));
     }
 
     > label {
-      padding-left: calc(var(--#{$prefix}text-input-icon-size) + var(--#{$prefix}text-input-column-gap));
+      padding-left: calc($ouds-text-input-size-leading-icon + $ouds-text-input-space-column-gap-default);
     }
   }
 
@@ -172,7 +172,7 @@
   &:is(:has(:open), :not(:has(:disabled:checked))),
   &:has(> .select-input-field:disabled :checked[value]:not([value=""])) {
     > label {
-      top: calc(var(--#{$prefix}text-input-padding-y) + .5 * (var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small)) + .5 * (var(--#{$prefix}text-input-min-height) - 2 * var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small) - var(--#{$prefix}font-size-label-large) * var(--#{$prefix}font-line-height-label-large)));
+      top: calc($ouds-text-input-space-padding-block-default + .5 * (var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small)) + .5 * (var(--#{$prefix}text-input-min-height) - 2 * $ouds-text-input-space-padding-block-default - var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small) - var(--#{$prefix}font-size-label-large) * var(--#{$prefix}font-line-height-label-large)));
       white-space: nowrap;
       @include get-font-size("label-small");
     }
@@ -181,7 +181,7 @@
   .loader {
     position: absolute;
     top: 50%;
-    right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) + $ouds-button-space-inset-icon-only-default);
+    right: calc($ouds-text-input-space-padding-inline-trailing-action + $ouds-button-space-inset-icon-only-default);
     left: auto;
     display: none;
     width: px-to-rem($ouds-button-size-progress-indicator-default);
@@ -230,7 +230,7 @@
   &::before {
     position: absolute;
     top: 50%;
-    right: calc(var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-trailing-action-padding-right) + var(--#{$prefix}text-input-column-gap-trailing-error));
+    right: calc($ouds-button-size-min-width-default + $ouds-text-input-space-padding-inline-trailing-action + $ouds-text-input-space-column-gap-trailing-error-action);
     z-index: 5;
     display: block;
     width: px-to-rem($ouds-button-size-icon-only-default);
@@ -256,7 +256,7 @@
   }
 
   > label {
-    max-width: calc(100% - var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-trailing-action-width) - var(--#{$prefix}text-input-column-gap) - px-to-rem($ouds-button-size-icon-only-default) - var(--#{$prefix}text-input-column-gap-trailing-error));
+    max-width: calc(100% - $ouds-text-input-space-padding-inline-trailing-action - $ouds-text-input-space-padding-inline-default - $ouds-button-size-min-width-default - $ouds-button-size-min-width-default - px-to-rem($ouds-button-size-icon-only-default) - $ouds-text-input-space-column-gap-trailing-error-action);
   }
 
   ~ .helper-text {

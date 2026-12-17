@@ -6893,10 +6893,10 @@ textarea.form-control-lg {
   position: absolute;
   inset: 0;
   width: 100%;
-  padding-top: calc(var(--bs-text-input-padding-y) - var(--bs-text-input-border-width-top) + var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small));
-  padding-right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-right) + var(--bs-text-input-column-gap) + var(--bs-text-input-trailing-action-width));
-  padding-bottom: calc(var(--bs-text-input-padding-y) - var(--bs-text-input-border-width-bottom));
-  padding-left: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  padding-top: calc(6px - var(--bs-text-input-border-width-top) + var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small));
+  padding-right: calc(6px - var(--bs-text-input-border-width-right) + 48px + 48px);
+  padding-bottom: calc(6px - var(--bs-text-input-border-width-bottom));
+  padding-left: calc(16px - var(--bs-text-input-border-width-left));
   font-weight: 500;
   color: var(--bs-color-content-default);
   text-overflow: ellipsis;
@@ -6936,7 +6936,7 @@ textarea.form-control-lg {
 .select-input-field:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid), .form-select:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) {
   --bs-text-input-background-color: var(--bs-color-surface-status-negative-muted);
   --bs-text-input-border-color: var(--bs-color-action-negative-enabled);
-  padding-right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-right) + var(--bs-text-input-column-gap) + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap-trailing-error) + 1.5rem);
+  padding-right: calc(6px - var(--bs-text-input-border-width-right) + 48px + 48px + 6px + 1.5rem);
 }
 .select-input-field:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid):hover, .form-select:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid):hover {
   --bs-text-input-border-color: var(--bs-color-action-negative-hover);
@@ -6952,10 +6952,10 @@ textarea.form-control-lg {
   position: relative;
   min-width: var(--bs-text-input-min-width);
   min-height: var(--bs-text-input-min-height);
-  padding-top: calc(var(--bs-text-input-padding-y) - var(--bs-text-input-border-width-top));
-  padding-right: calc(var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-border-width-right));
-  padding-bottom: calc(var(--bs-text-input-padding-y) - var(--bs-text-input-border-width-bottom));
-  padding-left: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  padding-top: calc(6px - var(--bs-text-input-border-width-top));
+  padding-right: calc(6px - var(--bs-text-input-border-width-right));
+  padding-bottom: calc(6px - var(--bs-text-input-border-width-bottom));
+  padding-left: calc(16px - var(--bs-text-input-border-width-left));
   color: var(--bs-color-content-muted);
   font-size: var(--bs-font-size-label-large);
   line-height: var(--bs-font-line-height-label-large);
@@ -6965,7 +6965,7 @@ textarea.form-control-lg {
 .select-input-container::after, .form-select::after {
   position: absolute;
   top: 50%;
-  right: calc(var(--bs-text-input-trailing-action-padding-right) + 12px);
+  right: 18px;
   display: block;
   width: 1.5rem;
   height: 1.5rem;
@@ -6978,11 +6978,11 @@ textarea.form-control-lg {
 }
 .select-input-container > .icon, .form-select > .icon {
   position: absolute;
-  top: calc(var(--bs-text-input-min-height) / 2 - var(--bs-text-input-icon-size) / 2 - var(--bs-text-input-border-width-top));
-  left: calc(var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  top: calc(var(--bs-text-input-min-height) / 2 - 12px - var(--bs-text-input-border-width-top));
+  left: calc(16px - var(--bs-text-input-border-width-left));
   z-index: 2;
-  min-width: var(--bs-text-input-icon-size);
-  height: var(--bs-text-input-icon-size);
+  min-width: 24px;
+  height: 24px;
   color: var(--bs-color-content-muted);
   pointer-events: none;
 }
@@ -6993,7 +6993,7 @@ textarea.form-control-lg {
   position: absolute;
   top: 50%;
   z-index: 1;
-  width: calc(100% - var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-padding-x) - var(--bs-text-input-trailing-action-width) - var(--bs-text-input-column-gap));
+  width: calc(100% - 6px - 16px - 48px - 48px);
   max-height: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -7007,10 +7007,10 @@ textarea.form-control-lg {
   }
 }
 .select-input-container:has(> .icon:not(.loader)) > .select-input-field, .select-input-container:has(> .icon:not(.loader)) > .form-select, .form-select:has(> .icon:not(.loader)) > .select-input-field, .form-select:has(> .icon:not(.loader)) > .form-select {
-  padding-left: calc(var(--bs-text-input-icon-size) + var(--bs-text-input-column-gap) + var(--bs-text-input-padding-x) - var(--bs-text-input-border-width-left));
+  padding-left: calc(52px - var(--bs-text-input-border-width-left));
 }
 .select-input-container:has(> .icon:not(.loader)) > label, .form-select:has(> .icon:not(.loader)) > label {
-  padding-left: calc(var(--bs-text-input-icon-size) + var(--bs-text-input-column-gap));
+  padding-left: 36px;
 }
 .select-input-container:has(:open)::after, .form-select:has(:open)::after {
   -webkit-mask-image: var(--bs-btn-expanded-true-icon);
@@ -7029,7 +7029,7 @@ textarea.form-control-lg {
   color: currentcolor;
 }
 .select-input-container:is(:has(:open), :not(:has(:disabled:checked))) > label, .form-select:is(:has(:open), :not(:has(:disabled:checked))) > label, .select-input-container:has(> .select-input-field:disabled :checked[value]:not([value=""]), > .form-select:disabled :checked[value]:not([value=""])) > label, .form-select:has(> .select-input-field:disabled :checked[value]:not([value=""]), > .form-select:disabled :checked[value]:not([value=""])) > label {
-  top: calc(var(--bs-text-input-padding-y) + 0.5 * var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small) + 0.5 * (var(--bs-text-input-min-height) - 2 * var(--bs-text-input-padding-y) - var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small) - var(--bs-font-size-label-large) * var(--bs-font-line-height-label-large)));
+  top: calc(6px + 0.5 * var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small) + 0.5 * (var(--bs-text-input-min-height) - 12px - var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small) - var(--bs-font-size-label-large) * var(--bs-font-line-height-label-large)));
   white-space: nowrap;
   font-size: var(--bs-font-size-label-small);
   line-height: var(--bs-font-line-height-label-small);
@@ -7039,7 +7039,7 @@ textarea.form-control-lg {
 .select-input-container .loader, .form-select .loader {
   position: absolute;
   top: 50%;
-  right: calc(var(--bs-text-input-trailing-action-padding-right) + 12px);
+  right: 18px;
   left: auto;
   display: none;
   width: 1.25rem;
@@ -7075,7 +7075,7 @@ textarea.form-control-lg {
 .select-input-container:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid)::before, .form-select:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid)::before {
   position: absolute;
   top: 50%;
-  right: calc(var(--bs-text-input-trailing-action-width) + var(--bs-text-input-trailing-action-padding-right) + var(--bs-text-input-column-gap-trailing-error));
+  right: 60px;
   z-index: 5;
   display: block;
   width: 1.5rem;
@@ -7097,7 +7097,7 @@ textarea.form-control-lg {
   color: var(--bs-color-action-negative-pressed);
 }
 .select-input-container:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) > label, .form-select:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) > label {
-  max-width: calc(100% - var(--bs-text-input-trailing-action-padding-right) - var(--bs-text-input-padding-x) - var(--bs-text-input-trailing-action-width) - var(--bs-text-input-column-gap) - 1.5rem - var(--bs-text-input-column-gap-trailing-error));
+  max-width: calc(100% - 6px - 16px - 48px - 48px - 1.5rem - 6px);
 }
 .select-input-container:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) ~ .helper-text, .form-select:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) ~ .helper-text {
   display: none;
