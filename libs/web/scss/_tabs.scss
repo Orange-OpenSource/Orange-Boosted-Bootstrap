@@ -1,7 +1,6 @@
 .tabs {
   position: relative;
   display: block;
-  width: 100%;
   border-bottom: 1px solid #ccc;
 
   > :last-child {
@@ -9,11 +8,28 @@
   }
 }
 
+.tabs-sticky {
+  position: sticky;
+  top: 0;
+  z-index: $zindex-sticky;
+  padding-top: $ouds-line-tabs-space-padding-block-top-sticky-container;
+  background-color: $ouds-color-bg-primary; // TODO: wait 2.10 tokens for $ouds-color-overlay-surface
+  box-shadow: $ouds-elevation-sticky;
+}
+
 .tabs-start-aligned {
   justify-content: flex-start;
 
-  .tabs-list {
-    gap: 24px;
+  &.tabs-list {
+    gap: var(--#{$prefix}tabs-list-gap, $ouds-line-tabs-space-column-gap-tabs-container-left-aligned-mobile);
+
+    @include media-breakpoint-up(md) {
+      --#{$prefix}tabs-list-gap: #{$ouds-line-tabs-space-column-gap-tabs-container-left-aligned-tablet};
+    }
+
+    @include media-breakpoint-up(xl) {
+      --#{$prefix}tabs-list-gap: #{$ouds-line-tabs-space-column-gap-tabs-container-left-aligned-desktop};
+    }
   }
 
   .tabs-item {
@@ -29,6 +45,7 @@
   @include list-unstyled();
   display: flex;
   flex-wrap: nowrap;
+  gap: $ouds-line-tabs-space-column-gap-tabs-container-justified;
   overflow-x: auto;
 }
 
