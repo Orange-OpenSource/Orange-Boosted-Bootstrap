@@ -51,13 +51,13 @@ Use these tags for semantic purpose: `<mark>` (marked/highlighted for reference)
 
 - Bold and underlined by default
 - Change on `:hover`, no `:visited` style by default
-- Disabled style via `aria-disabled="true"`
+- Disabled style via `aria-disabled="true"` (add `role="link"` and remove `href`)
 - `.visited-links` utility class (on link or parent) to style `:visited` links (Orange brand)
 - Placeholder links (no `href`) reset to default `color`/`text-decoration`
 
 ```html
 <a href="#">Normal link</a>
-<a aria-disabled="true">Disabled link</a>
+<a aria-disabled="true" role="link">Disabled link</a>
 <div class="visited-links">
     <a href="">Visited link</a>
 </div>
