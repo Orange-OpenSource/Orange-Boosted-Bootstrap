@@ -1390,14 +1390,6 @@ $title-bar-border-width:            calc(var(--#{$prefix}border-width) * .5) !de
 $title-bar-border-color:            var(--#{$prefix}color-border-default) !default;
 // scss-docs-end title-bars-variables
 
-
-// Breadcrumbs
-
-// scss-docs-start breadcrumb-variables
-$breadcrumb-divider-color:          $ouds-color-content-default !default;
-$breadcrumb-divider-flipped:        $breadcrumb-divider-icon !default;
-// scss-docs-end breadcrumb-variables
-
 // Carousel
 
 // scss-docs-start carousel-variables

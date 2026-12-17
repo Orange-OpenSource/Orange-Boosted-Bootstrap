@@ -21,6 +21,7 @@
 
 .bd-links-heading {
   color: var(--bs-emphasis-color);
+  word-break: break-all;
 
   svg {
     font-size: var(--#{$prefix}icon-medium-with-body-medium);
@@ -52,9 +53,9 @@
 }
 
 .bd-links-link {
-  padding: .1875rem .5rem;
+  padding: .1875rem 4px;
   margin-top: .125rem;
-  margin-left: 1.375rem;
+  margin-left: 24px;
   @include get-font-size("body-medium");
   font-weight: $ouds-font-weight-web-body-default;
   text-decoration: if($link-decoration == none, null, none);
