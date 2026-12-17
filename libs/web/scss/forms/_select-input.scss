@@ -114,6 +114,7 @@
     top: calc(var(--#{$prefix}text-input-min-height) / 2 - $ouds-text-input-size-leading-icon / 2 - var(--#{$prefix}text-input-border-width-top));
     left: calc($ouds-text-input-space-padding-inline-default - var(--#{$prefix}text-input-border-width-left));
     z-index: 2;
+    width: $ouds-text-input-size-leading-icon;
     min-width: $ouds-text-input-size-leading-icon;
     height: $ouds-text-input-size-leading-icon;
     color: var(--#{$prefix}color-content-muted);
