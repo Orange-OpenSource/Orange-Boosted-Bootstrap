@@ -19,6 +19,16 @@
   }
 }
 
+.icon {
+  @extend %icon-size;
+  overflow: hidden;
+  font-size: var(--#{$prefix}icon-size);
+
+  &:is(img) {
+    width: auto;
+  }
+}
+
 .decorative-4xsmall-icon {
   @extend %icon-size;
   font-size: $ouds-size-icon-decorative-4xsmall if($enable-important-utilities, !important, null);

@@ -54,16 +54,20 @@ import { getMode } from '@libs/sass-variables'
 
 For the different types of link, OUDS Web has a common base `.link` class that sets up default styles.
 
-<Example showToolbar={false} code={`<a class="link" href="#">Label</a>`} />
+```html showToolbar={false}
+<a class="link" href="#">Label</a>
+```
 
-<Example showToolbar={false} code={`<div class="dropdown">
-    <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Action</a></li>
-      <li><a class="dropdown-item" href="#">Another action</a></li>
-      <li><a class="dropdown-item" href="#">Something else here</a></li>
-    </ul>
-  </div>`} />
+```html showToolbar={false}
+<div class="dropdown">
+  <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#">Action</a></li>
+    <li><a class="dropdown-item" href="#">Another action</a></li>
+    <li><a class="dropdown-item" href="#">Something else here</a></li>
+  </ul>
+</div>
+```
 
 ## [[comp]] Link
 
@@ -75,7 +79,9 @@ Use OUDS Web `.link` class to set up styles such as padding and content alignmen
 
 By default, `.link` defines focus, hover and active styles similar to the `<a>` tag.
 
-<Example showToolbar={false} code={`<a class="link" href="#">This is an example of link</a>`} />
+```html showToolbar={false}
+<a class="link" href="#">This is an example of link</a>
+```
 
 `:visited` standalone links don’t have any specific styling.
 
@@ -83,7 +89,9 @@ By default, `.link` defines focus, hover and active styles similar to the `<a>` 
 
 The `.link` classes are designed to be used with the `<a>` element. However, you can also use these classes on `<button>` elements.
 
-<Example buttonLabel="link with a button tag" code={`<button class="link" type="submit">Button link</button>`} />
+```html buttonLabel="link with a button tag"
+<button class="link" type="submit">Button link</button>
+```
 
 ### Variants
 
@@ -95,35 +103,39 @@ OUDS Web offers a few variations to use on [colored backgrounds]([[docsref:/util
   Background utilities used to make colored backgrounds, should always be used with the appropriate color theme (see an example below). Please refer to [colored backgrounds documentation]([[docsref:/utilities/background#colored-backgrounds]]).
 </Callout>
 
-<Example buttonLabel="links on colored backgrounds" class="p-none bd-first-rounded" code={`<div class="bg-surface-brand-primary p-large">
-    <div data-bs-theme="${getMode('modes-on-brand-primary')}">
+```html buttonLabel="links on colored backgrounds" class="p-none bd-first-rounded"
+<div class="bg-surface-brand-primary p-large">
+  <div data-bs-theme="${getMode('modes-on-brand-primary')}">
 
-      <a class="link link-on-colored-bg" href="#">This is an example of link</a>
+    <a class="link link-on-colored-bg" href="#">This is an example of link</a>
 
-    </div>
   </div>
+</div>
 
-  <div class="bg-surface-status-negative-emphasized p-large">
-    <div data-bs-theme="${getMode('modes-on-status-negative-emphasized')}">
+<div class="bg-surface-status-negative-emphasized p-large">
+  <div data-bs-theme="${getMode('modes-on-status-negative-emphasized')}">
 
-      <a class="link link-on-colored-bg" href="#">This is an example of link</a>
+    <a class="link link-on-colored-bg" href="#">This is an example of link</a>
 
-    </div>
-  </div>`} />
+  </div>
+</div>
+```
 
 #### With chevron
 
 Add `.link-chevron` to enhance your link with a chevron on the right side. Use the additional `.link-previous` class to display the chevron on the left side.
 
-<Example buttonLabel="links with chevron" code={`<div><a class="link link-chevron" href="#">Link with chevron</a></div>
+```html buttonLabel="links with chevron"
+<div><a class="link link-chevron" href="#">Link with chevron</a></div>
 
-  <div><a class="link link-chevron link-previous" href="#">Link with a previous chevron</a></div>
+<div><a class="link link-chevron link-previous" href="#">Link with a previous chevron</a></div>
 
-  <div style="width:20rem;">
-    <div><a class="link link-chevron" href="#">This is an example of a link on multiple lines with chevron</a></div>
+<div style="width:20rem;">
+  <div><a class="link link-chevron" href="#">This is an example of a link on multiple lines with chevron</a></div>
 
-    <div><a class="link link-chevron link-previous" href="#">This is an example of a link on multiple lines with a previous chevron</a></div>
-  </div>`} />
+  <div><a class="link link-chevron link-previous" href="#">This is an example of a link on multiple lines with a previous chevron</a></div>
+</div>
+```
 
 #### With external icon
 
@@ -133,7 +145,9 @@ Add `.link-external` to enhance your link with an external icon on the right sid
   For accessibility reasons, it is recommended to add a visually hidden text to indicate that the link opens an external resource. Take a look at [some more complete accessibility guidelines](https://a11y-guidelines.orange.com/en/web/develop/common-navigation/#warn-the-user-when-opening-a-new-window).
 </Callout>
 
-<Example buttonLabel="links with external icon" class="d-flex flex-column gap-medium" code={`<a class="link link-external" href="#">Link with external icon<span class="visually-hidden">&nbsp;(external link)</span></a>`} />
+```html buttonLabel="links with external icon" class="d-flex flex-column gap-medium"
+<a class="link link-external" href="#">Link with external icon<span class="visually-hidden">&nbsp;(external link)</span></a>
+```
 
 #### With icon
 
@@ -147,31 +161,49 @@ If really needed, you can use a font icon associated to the `.icon` class to set
   When icons are purely decorative, they should be hidden from assistive technologies using `aria-hidden="true"`, as we’ve done in our links examples. See [icons accessibility]([[docsref:/foundation/icons#accessibility]]) for more info.
 </Callout>
 
-Take a regular `<a>` element, add `.icon-link`, and insert an icon on the left of your link text. The icon is automatically sized, placed, and colored.
+Take a regular `<a>` element, add `.icon-link`, and insert an icon on the left of your link text with the `.icon` class. The icon is automatically sized, placed, and colored.
 
-<Example buttonLabel="links with icon" code={`<div>
-    <a class="link icon-link" href="#">
-      <svg aria-hidden="true">
-        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty"/>')}
-      </svg>
-      This is an example of a link with an SVG icon
-    </a>
-  </div>
-
-  <div>
-    <a class="link icon-link" href="#">
-      <span class="icon si si-settings" aria-hidden="true"></span>
-      This is an example of a link with an icon font
-    </a>
-  </div>`} />
-
-<BootstrapCompatibility>
-<Example buttonLabel="Bootstrap compatibility: links with chevron"  code={`<a class="icon-link" href="#">
-    <svg aria-hidden="true">
+```html buttonLabel="links with icon"
+<div>
+  <a class="link icon-link" href="#">
+    <svg class="icon" aria-hidden="true">
       <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty"/>')}
     </svg>
-    This is an example of link with icon
-  </a>`} />
+    This is an example of a link with an SVG icon
+  </a>
+</div>
+
+<div>
+  <a class="link icon-link" href="#">
+    <span class="icon si si-settings" aria-hidden="true"></span>
+    This is an example of a link with an icon font
+  </a>
+</div>
+
+<div>
+  <a class="link icon-link" href="#">
+    <img class="icon" src="${getVersionedDocsPath(`assets/img/parcel.png`)}" alt="" loading="lazy">
+    This is an example of a link with an image
+  </a>
+</div>
+
+<div>
+  <a class="link icon-link" href="#">
+    <img class="icon" src="https://placecats.com/300/200" alt="" loading="lazy">
+    This is an example of a link with an image
+  </a>
+</div>
+```
+
+<BootstrapCompatibility>
+```html buttonLabel="Bootstrap compatibility: links with chevron"
+<a class="icon-link" href="#">
+  <svg aria-hidden="true">
+    <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty"/>')}
+  </svg>
+  This is an example of link with icon
+</a>
+```
 </BootstrapCompatibility>
 
 ### States
@@ -182,18 +214,20 @@ Make links look inactive by adding the `aria-disabled="true"` attribute to any `
 
 Disabled links using `<a>` *should not* include the `href` attribute. In case you need to keep the `href`, please refer to [disabled link accessibility warning](#disabled-link-accessibility-warning).
 
-<Example buttonLabel="disabled links" code={`<div><a class="link" aria-disabled="true">This is an example of a disabled link</a></div>
+```html buttonLabel="disabled links"
+<div><a class="link" aria-disabled="true">This is an example of a disabled link</a></div>
 
-  <div><a class="link link-chevron" aria-disabled="true">This is an example of a disabled link with chevron</a></div>
+<div><a class="link link-chevron" aria-disabled="true">This is an example of a disabled link with chevron</a></div>
 
-  <div>
-    <a class="link icon-link" aria-disabled="true">
-      <svg aria-hidden="true">
-        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty"/>')}
-      </svg>
-      This is an example of a link with an icon
-    </a>
-  </div>`} />
+<div>
+  <a class="link icon-link" aria-disabled="true">
+    <svg class="icon" aria-hidden="true">
+      <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty"/>')}
+    </svg>
+    This is an example of a link with an icon
+  </a>
+</div>
+```
 
 ##### Disabled link accessibility warning
 
@@ -202,17 +236,21 @@ To cover cases where you have to keep the `href` attribute on a disabled link, t
 If the disabled link does not convey any useful information, you can include a `tabindex="-1"` attribute in addition to `aria-disabled="true"` on these links to prevent them from receiving keyboard focus, and use custom JavaScript to disable their functionality altogether.
 However, if the disabled link conveys useful information for users, it must remain focusable and you should not add the `tabindex="-1"` attribute to keep it accessible to keyboard navigation.
 
-<Example buttonLabel="disabled links keeping `href` attribute" code={`<div><a href="#" class="link" tabindex="-1" aria-disabled="true">Disabled link without any useful information</a></div>
+```html buttonLabel="disabled links keeping href attribute"
+<div><a href="#" class="link" tabindex="-1" aria-disabled="true">Disabled link without any useful information</a></div>
 
-  <div><a href="#" class="link" aria-disabled="true">Keyboard focusable disabled link</a></div>`} />
+<div><a href="#" class="link" aria-disabled="true">Keyboard focusable disabled link</a></div>
+```
 
 #### Skeleton
 
 <SkeletonRedirect component="link" />
 
-<Example buttonLabel="link skeleton" code={`<div aria-busy="true" inert>
-    <a class="link" href="#">Very long link</a>
-  </div>`} />
+```html buttonLabel="link skeleton"
+<div aria-busy="true" inert>
+  <a class="link" href="#">Very long link</a>
+</div>
+```
 
 ### Sizes
 
@@ -224,13 +262,15 @@ Links are available in two sizes and two densities. Add `.link-small` for small 
   For the 2.5.5 WCAG criterion on target size enhanced and while using a list of compact links, make sure to space them enough to avoid accidental interactions. If you follow the [2.5.5 WCAG criterion](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html), the minimum height and width of the link with the spaces around should equal `44px x 44px`.
 </Callout>
 
-<Example buttonLabel="links sizes" class="d-flex flex-column align-items-start gap-xsmall" code={`<a class="link" href="#">This is an example of a link</a>
+```html buttonLabel="links sizes" class="d-flex flex-column align-items-start gap-xsmall"
+<a class="link" href="#">This is an example of a link</a>
 
-  <a class="link link-small" href="#">This is an example of a small link</a>
+<a class="link link-small" href="#">This is an example of a small link</a>
 
-  <a class="link link-compact" href="#">This is an example of a compact link</a>
+<a class="link link-compact" href="#">This is an example of a compact link</a>
 
-  <a class="link link-compact link-small" href="#">This is an example of a small compact link</a>`} />
+<a class="link link-compact link-small" href="#">This is an example of a small compact link</a>
+```
 
 ## [[comp]] Expand link
 
@@ -250,14 +290,16 @@ We use links as dropdown items, but know that you can use `<button>` elements if
   The expand link uses a `<button>` element to trigger the dropdown.
 </Callout>
 
-<Example showToolbar={false} code={`<div class="dropdown">
-    <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Action</a></li>
-      <li><a class="dropdown-item" href="#">Another action</a></li>
-      <li><a class="dropdown-item" href="#">Something else here</a></li>
-    </ul>
-  </div>`} />
+```html showToolbar={false}
+<div class="dropdown">
+  <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#">Action</a></li>
+    <li><a class="dropdown-item" href="#">Another action</a></li>
+    <li><a class="dropdown-item" href="#">Something else here</a></li>
+  </ul>
+</div>
+```
 
 ### Variants
 
@@ -269,33 +311,37 @@ OUDS Web offers a few variations to use on [colored backgrounds]([[docsref:/util
   Background utilities used to make colored backgrounds, should always be used with the appropriate color theme (see an example below). Please refer to [colored backgrounds documentation]([[docsref:/utilities/background#colored-backgrounds]]).
 </Callout>
 
-<Example buttonLabel="expand link on colored backgrounds" class="p-none bd-first-rounded" code={`<div class="bg-surface-brand-primary p-large">
-    <div data-bs-theme="${getMode('modes-on-brand-primary')}">
+```html buttonLabel="expand link on colored backgrounds" class="p-none bd-first-rounded"
+<div class="bg-surface-brand-primary p-large">
+  <div data-bs-theme="${getMode('modes-on-brand-primary')}">
 
-      <div class="dropdown">
-        <button type="button" class="link link-on-colored-bg link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
-        <ul class="dropdown-menu" data-bs-theme="root">
-          <li><a class="dropdown-item" href="#">Action</a></li>
-          <li><a class="dropdown-item" href="#">Another action</a></li>
-          <li><a class="dropdown-item" href="#">Something else here</a></li>
-        </ul>
-      </div>
-
+    <div class="dropdown">
+      <button type="button" class="link link-on-colored-bg link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+      <ul class="dropdown-menu" data-bs-theme="root">
+        <li><a class="dropdown-item" href="#">Action</a></li>
+        <li><a class="dropdown-item" href="#">Another action</a></li>
+        <li><a class="dropdown-item" href="#">Something else here</a></li>
+      </ul>
     </div>
-  </div>`} />
+
+  </div>
+</div>
+```
 
 #### Reverse
 
 Add the `.link-reverse` class to reverse the chevron position of the expand link.
 
-<Example buttonLabel="expand link with reverse chevron" code={`<div class="dropdown">
-    <button type="button" class="link link-expand link-reverse" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Action</a></li>
-      <li><a class="dropdown-item" href="#">Another action</a></li>
-      <li><a class="dropdown-item" href="#">Something else here</a></li>
-    </ul>
-  </div>`} />
+```html buttonLabel="expand link with reverse chevron"
+<div class="dropdown">
+  <button type="button" class="link link-expand link-reverse" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#">Action</a></li>
+    <li><a class="dropdown-item" href="#">Another action</a></li>
+    <li><a class="dropdown-item" href="#">Something else here</a></li>
+  </ul>
+</div>
+```
 
 ### States
 
@@ -303,29 +349,33 @@ Add the `.link-reverse` class to reverse the chevron position of the expand link
 
 Add the `[disabled]` attribute to the `<button>` element to disable the expand link.
 
-<Example buttonLabel="disabled expand link" code={`<div class="dropdown">
-    <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false" disabled>Expand</button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Action</a></li>
-      <li><a class="dropdown-item" href="#">Another action</a></li>
-      <li><a class="dropdown-item" href="#">Something else here</a></li>
-    </ul>
-  </div>`} />
+```html buttonLabel="disabled expand link"
+<div class="dropdown">
+  <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false" disabled>Expand</button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#">Action</a></li>
+    <li><a class="dropdown-item" href="#">Another action</a></li>
+    <li><a class="dropdown-item" href="#">Something else here</a></li>
+  </ul>
+</div>
+```
 
 #### Skeleton
 
 <SkeletonRedirect component="expand link" />
 
-<Example buttonLabel="expand link skeleton" code={`<div aria-busy="true" inert>
-    <div class="dropdown">
-      <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
-      <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="#">Action</a></li>
-        <li><a class="dropdown-item" href="#">Another action</a></li>
-        <li><a class="dropdown-item" href="#">Something else here</a></li>
-      </ul>
-    </div>
-  </div>`} />
+```html buttonLabel="expand link skeleton"
+<div aria-busy="true" inert>
+  <div class="dropdown">
+    <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#">Action</a></li>
+      <li><a class="dropdown-item" href="#">Another action</a></li>
+      <li><a class="dropdown-item" href="#">Something else here</a></li>
+    </ul>
+  </div>
+</div>
+```
 
 ### Sizes
 
@@ -337,19 +387,21 @@ Links are available in two sizes and two densities. Add `.link-small` for small 
   For the 2.5.5 WCAG criterion on target size enhanced and while using a list of compact links, make sure to space them enough to avoid accidental interactions. If you follow the [2.5.5 WCAG criterion](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html), the minimum height and width of the link with the spaces around should equal `44px x 44px`.
 </Callout>
 
-<Example buttonLabel="expand links sizes" code={`<div class="dropdown d-flex flex-column align-items-start gap-xsmall">
+```html buttonLabel="expand links sizes"
+<div class="dropdown d-flex flex-column align-items-start gap-xsmall">
 
-    <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+  <button type="button" class="link link-expand" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
 
-    <button type="button" class="link link-expand link-small" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+  <button type="button" class="link link-expand link-small" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
 
-    <button type="button" class="link link-expand link-compact" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+  <button type="button" class="link link-expand link-compact" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
 
-    <button type="button" class="link link-expand link-compact link-small" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Action</a></li>
-      <li><a class="dropdown-item" href="#">Another action</a></li>
-      <li><a class="dropdown-item" href="#">Something else here</a></li>
-    </ul>
+  <button type="button" class="link link-expand link-compact link-small" data-bs-toggle="dropdown" aria-expanded="false">Expand</button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#">Action</a></li>
+    <li><a class="dropdown-item" href="#">Another action</a></li>
+    <li><a class="dropdown-item" href="#">Something else here</a></li>
+  </ul>
 
-  </div>`} />
+</div>
+```

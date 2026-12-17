@@ -260,16 +260,12 @@
         --#{$prefix}text-input-background-color: var(--#{$prefix}color-action-support-disabled);
       }
 
-      > img,
-      > svg,
       > .icon {
         color: $ouds-color-content-disabled;
       }
     }
 
     // Leading icon
-    > img,
-    > svg,
     > .icon {
       position: absolute;
       top: calc(var(--#{$prefix}text-input-min-height) / 2 - $ouds-text-input-size-leading-icon / 2 - var(--#{$prefix}text-input-border-width-top));
@@ -279,9 +275,13 @@
       min-width: $ouds-text-input-size-leading-icon;
       height: $ouds-text-input-size-leading-icon;
       color: $ouds-color-content-muted;
+
+      &:is(img) {
+        aspect-ratio: 1;
+      }
     }
 
-    &:has(> svg:not(.loader), > img, > .icon) {
+    &:has(> .icon:not(.loader)) {
       > .text-input-field,
       > .input-container,
       > label {

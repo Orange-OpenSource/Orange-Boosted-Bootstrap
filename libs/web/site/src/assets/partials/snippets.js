@@ -85,7 +85,7 @@ export default () => {
     const wrapper = document.createElement('div')
     wrapper.innerHTML = [
       `<div class="alert alert-message alert-${type}" ${type === 'negative' ? 'role="alert"' : ''}>`,
-      '  <div class="alert-icon">',
+      '  <div class="icon-container">',
       `    <p class="visually-hidden">${typeVisuallyHidden} alert</p>`,
       '  </div>',
       '  <div class="alert-container">',
