@@ -253,15 +253,10 @@ $modal-transition-dimension: -3rem !default;
 }
 
 .modal-icon {
+  position: relative;
+  flex-shrink: 0;
   width: var(--#{$prefix}modal-icon-size);
   height: var(--#{$prefix}modal-icon-size);
-}
-
-.modal-icon-positive,
-.modal-icon-negative,
-.modal-icon-info,
-.modal-icon-warning {
-  position: relative;
   color: var(--#{$prefix}modal-icon-color);
 
   &::before,
@@ -270,6 +265,7 @@ $modal-transition-dimension: -3rem !default;
     inset: 0;
     display: block;
     content: "";
+    mask: no-repeat center / contain;
   }
 
   &::before {
