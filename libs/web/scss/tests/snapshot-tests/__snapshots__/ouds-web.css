@@ -9993,10 +9993,6 @@ ol.bullet-list > li > ol > li > ol > li::before {
   margin-top: 4px;
   margin-bottom: 4px;
 }
-.item-text-container .item-slot:last-child:not(:only-child) {
-  margin-top: 12px;
-  margin-bottom: 4px;
-}
 
 .item-leading-container.item-slot,
 .item-trailing-container.item-slot {
