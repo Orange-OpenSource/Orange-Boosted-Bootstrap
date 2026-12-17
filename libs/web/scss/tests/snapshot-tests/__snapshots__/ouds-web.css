@@ -9850,10 +9850,12 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 :root {
   --bs-progress-border-radius: 0px;
+  --bs-progress-stop-extent: 100%;
 }
 
 .use-rounded-corner-progress-indicator {
   --bs-progress-border-radius: 2000px;
+  --bs-progress-stop-extent: 70.7%;
 }
 
 .progress {
@@ -9862,6 +9864,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-progress-track-bg: var(--bs-progress-indicator-mono-color-content-track);
   --bs-progress-bar-bg: var(--bs-color-content-status-accent);
   --bs-progress-gap-color: var(--bs-color-bg-primary);
+  --bs-progress-stop-size: 0;
   display: flex;
   height: var(--bs-progress-height);
   overflow: hidden;
@@ -9874,6 +9877,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
   content: "";
   background-color: var(--bs-progress-track-bg);
   border-radius: var(--bs-progress-border-radius);
+  background-image: radial-gradient(circle farthest-corner, var(--bs-progress-bar-bg) var(--bs-progress-stop-extent), transparent var(--bs-progress-stop-extent));
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: var(--bs-progress-stop-size) 100%;
 }
 
 .progress-bar {
@@ -9892,9 +9899,17 @@ ol.bullet-list > li > ol > li > ol > li::before {
   appearance: none;
   background-color: var(--bs-progress-track-bg);
   border: 0;
+  background-image: radial-gradient(circle farthest-corner, var(--bs-progress-bar-bg) var(--bs-progress-stop-extent), transparent var(--bs-progress-stop-extent));
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: var(--bs-progress-stop-size) 100%;
 }
 .progress:is(progress)::-webkit-progress-bar {
   background-color: var(--bs-progress-track-bg);
+  background-image: radial-gradient(circle farthest-corner, var(--bs-progress-bar-bg) var(--bs-progress-stop-extent), transparent var(--bs-progress-stop-extent));
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: var(--bs-progress-stop-size) 100%;
 }
 .progress:is(progress)::-webkit-progress-value {
   min-width: var(--bs-progress-height);
@@ -9945,6 +9960,11 @@ ol.bullet-list > li > ol > li > ol > li::before {
 
 .progress:indeterminate::-webkit-progress-value {
   display: none;
+}
+
+.progress:indeterminate,
+.progress:indeterminate::-webkit-progress-bar {
+  background-image: none;
 }
 
 .progress:indeterminate::-moz-progress-bar {
@@ -10045,6 +10065,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
     animation: none;
   }
 }
+.progress-stop-indicator {
+  --bs-progress-stop-size: var(--bs-progress-height);
+}
+
 .progress-gap-small {
   --bs-progress-gap: 0.0625rem;
 }

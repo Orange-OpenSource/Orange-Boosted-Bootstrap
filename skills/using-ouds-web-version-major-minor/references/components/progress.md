@@ -49,9 +49,19 @@ Add a status class on `.progress`: `.progress-neutral`, `.progress-accent` (defa
 
 The gap between the indicator and the track is `4px` by default. Add `.progress-gap-small` for `1px`.
 
+## Stop indicator
+
+Add `.progress-stop-indicator` on a determinate `.progress` to display a square (the height of the bar, same color as the indicator) at the end of the track. It is only a visual endpoint, not interactive, and is ignored by the indeterminate type.
+
+```html
+<div class="progress progress-stop-indicator" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+```
+
 ## Rounded corners
 
-Opt-in via `.use-rounded-corner-progress-indicator` on a parent container (for example `<body>`).
+Opt-in via `.use-rounded-corner-progress-indicator` on a parent container (for example `<body>`). The stop indicator becomes a circle.
 
 ## Helper text
 

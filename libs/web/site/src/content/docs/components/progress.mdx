@@ -169,6 +169,20 @@ Rounded corners progress indicators are a project-wide option, therefore all you
 </div>
 ```
 
+### Stop indicator
+
+Add `.progress-stop-indicator` on a determinate `.progress` to display a contrasted square at the end of the track, in order to see the end of the progress indicator more easily. Its color is the one of the indicator, so it follows the [statuses](#statuses), and its size is the height of the progress indicator. With [rounded corners](#rounded-corners), it becomes a circle.
+
+The stop indicator is only a visual endpoint, not an interactive control. It only exists for the determinate type: it is ignored by the [indeterminate](#indeterminate) one.
+
+```html buttonLabel="stop indicator"
+<div class="progress progress-stop-indicator mb-medium" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 40%"></div>
+</div>
+
+<progress class="progress progress-stop-indicator progress-positive" value="40" max="100" aria-label="Upload"></progress>
+```
+
 ### Helper text
 
 A helper text provides some context about the process or shows the current value. It is displayed under the progress indicator, in a `.progress-helper` element that follows `.progress`.

@@ -1,10 +1,20 @@
 // Global config
 #{$ouds-root-selector} {
   --#{$prefix}progress-border-radius: #{$ouds-progress-indicator-border-radius-default};
+  --#{$prefix}progress-stop-extent: 100%; // A square
 }
 
 .use-rounded-corner-progress-indicator {
   --#{$prefix}progress-border-radius: #{$ouds-progress-indicator-border-radius-rounded};
+  --#{$prefix}progress-stop-extent: 70.7%; // A circle
+}
+
+// The stop indicator is a layer of the track, aligned with its end: a square of the bar height, or a circle with rounded corners
+@mixin progress-stop-indicator() {
+  background-image: radial-gradient(circle farthest-corner, var(--#{$prefix}progress-bar-bg) var(--#{$prefix}progress-stop-extent), transparent var(--#{$prefix}progress-stop-extent));
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: var(--#{$prefix}progress-stop-size) 100%;
 }
 
 // Progress indicator (linear)
@@ -20,6 +30,7 @@
   --#{$prefix}progress-track-bg: #{$ouds-progress-indicator-mono-color-content-track};
   --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-accent};
   --#{$prefix}progress-gap-color: #{$ouds-color-bg-primary}; // Paints the gap when it cannot be transparent (native `<progress>`, indeterminate)
+  --#{$prefix}progress-stop-size: 0;
   // scss-docs-end progress-css-vars
 
   display: flex;
@@ -34,6 +45,7 @@
     content: "";
     background-color: var(--#{$prefix}progress-track-bg);
     @include border-radius(var(--#{$prefix}progress-border-radius));
+    @include progress-stop-indicator();
   }
 }
 
@@ -54,10 +66,12 @@
   appearance: none;
   background-color: var(--#{$prefix}progress-track-bg); // Firefox: the track is the element itself
   border: 0;
+  @include progress-stop-indicator();
 
   // The gap is simulated with a shadow of the background color, as the pseudo-elements cannot be cut out of the track
   &::-webkit-progress-bar {
     background-color: var(--#{$prefix}progress-track-bg);
+    @include progress-stop-indicator();
   }
 
   &::-webkit-progress-value {
@@ -117,6 +131,12 @@
 // provides `::-moz-progress-bar` (its width cannot be stretched with margins), which is used for a single indicator.
 .progress:indeterminate::-webkit-progress-value {
   display: none;
+}
+
+// The stop indicator only exists for the determinate type
+.progress:indeterminate,
+.progress:indeterminate::-webkit-progress-bar {
+  background-image: none;
 }
 
 .progress:indeterminate::-moz-progress-bar {
@@ -197,6 +217,11 @@
       animation: none;
     }
   }
+}
+
+// Stop indicator
+.progress-stop-indicator {
+  --#{$prefix}progress-stop-size: var(--#{$prefix}progress-height);
 }
 
 // Gap size
