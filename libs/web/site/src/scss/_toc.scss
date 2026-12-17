@@ -37,7 +37,7 @@
 
       &:hover,
       &.active {
-        color: var(--bd-toc-color);
+        color: var(--bs-emphasis-color);
         border-left-color: var(--bs-color-border-brand-primary); // OUDS mod: instead of `--bd-toc-color`
       }
 
