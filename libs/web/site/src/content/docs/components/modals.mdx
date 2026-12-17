@@ -302,6 +302,10 @@ Use the OUDS Web grid system within a modal by adding `.container-fluid` and `.c
   In this example the `.col-*` classes are highlighted with a background color, as a result their padding is visible and it seems the alignment is off. In reality their content are properly aligned within the grid system.
 </Callout>
 
+<Callout type="warning">
+  When using the grid system within a modal, make sure to use the same max width class on the modal than used on the page. Here we are using `.container-max-width` to match the page's max width.
+</Callout>
+
 ```html buttonLabel="fullscreen dialog using grid" class="bd-example-row"
 <dialog id="demoFullscreenDialogGrid" class="modal-base modal-fullscreen-dialog" aria-labelledby="demoFullscreenDialogGridTitle" closedby="any">
   <div class="modal-header container-fluid container-max-width">
@@ -312,25 +316,25 @@ Use the OUDS Web grid system within a modal by adding `.container-fluid` and `.c
   </div>
   <div class="modal-body container-fluid container-max-width">
     <div class="row">
-      <div class="col-md-4">.col-md-4</div>
-      <div class="col-md-4 ms-auto">.col-md-4 .ms-auto</div>
+      <div class="md:col-4">.md:col-4</div>
+      <div class="md:col-4 ms-auto">.md:col-4 .ms-auto</div>
     </div>
     <div class="row">
-      <div class="col-md-3 ms-auto">.col-md-3 .ms-auto</div>
-      <div class="col-md-2 ms-auto">.col-md-2 .ms-auto</div>
+      <div class="md:col-3 ms-auto">.md:col-3 .ms-auto</div>
+      <div class="md:col-2 ms-auto">.md:col-2 .ms-auto</div>
     </div>
     <div class="row">
-      <div class="col-md-6 ms-auto">.col-md-6 .ms-auto</div>
+      <div class="md:col-6 ms-auto">.md:col-6 .ms-auto</div>
     </div>
     <div class="row">
-      <div class="col-sm-9">
-        Level 1: .col-sm-9
+      <div class="sm:col-9">
+        Level 1: .sm:col-9
         <div class="row">
-          <div class="col-8 col-sm-6">
-            Level 2: .col-8 .col-sm-6
+          <div class="col-8 sm:col-6">
+            Level 2: .col-8 .sm:col-6
           </div>
-          <div class="col-4 col-sm-6">
-            Level 2: .col-4 .col-sm-6
+          <div class="col-4 sm:col-6">
+            Level 2: .col-4 .sm:col-6
           </div>
         </div>
       </div>
