@@ -19,6 +19,19 @@ Check for existing code fences that have no metadata after the language identifi
 
 Leave any `<Code>` with a `filePath` argument unchanged: it reads code from an external file and cannot be represented by an inline code fence. Continue converting other components in the file.
 
+### Batch-conversion safety
+
+When a file contains many examples, a one-off script can help only if the matching components have a uniform, simple shape. Do not reuse a broad regex across MDX files: JSX attributes, nested expressions, arrays, template literals, and `filePath` can make regex replacements corrupt content or metadata.
+
+Before using a script:
+- Count the components to convert and inspect their opening tags and code arguments for exceptions.
+- Limit the matcher to the exact shape reviewed; assert the expected match count before writing anything.
+- Preserve code text and JSX expressions, changing indentation only as needed for the fence.
+- After conversion, verify that all intended components were converted, no unsupported component was changed, fence delimiters are balanced, and all labels and metadata remain present.
+- Review the diff and run the project's MDX/Prettier validation.
+
+If the components are not uniform, convert them individually rather than broadening the matcher.
+
 ---
 
 ## Step 2 — Replace <Code> and <Example> components with code fences

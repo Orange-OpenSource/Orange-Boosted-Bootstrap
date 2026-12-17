@@ -112,7 +112,7 @@ $controls-standalone: ".radio-button-standalone, .checkbox-standalone, .switch-i
 
 // Handle invalid control items
 :where(#{$control-items}, #{$controls-standalone}):has(input:is([aria-invalid="true"], :user-invalid)),
-[role="radiogroup"][aria-invalid="true"] .radio-button-item  {
+[role="radiogroup"][aria-invalid="true"] :where(.radio-button-item, .radio-button-standalone)  {
   --#{$prefix}control-item-color-invalid: #{$ouds-color-action-negative-enabled};
   --#{$prefix}control-item-assets-container-display: none;
 

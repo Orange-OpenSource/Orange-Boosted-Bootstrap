@@ -13,7 +13,7 @@ Use "radio button item" for the row component and include `Item` in its example 
 Use `.radio-button-item` with `.control-item-*` classes. Browser default radios are replaced via `.control-item-indicator[type="radio"]`. Group radios in `<fieldset class="control-items-list">`.
 
 ```html
-<fieldset class="control-items-list">
+<fieldset class="control-items-list" role="radiogroup">
   <div class="radio-button-item">
     <div class="control-item-assets-container">
       <input
@@ -116,14 +116,25 @@ Add `disabled` attribute to the input.
 
 #### Read only
 
-Replace `<input>` with `<span class="control-item-indicator" role="radio" aria-disabled="true" tabindex="0" aria-checked="false" aria-labelledby="...">`. Wrap group in `<div role="radiogroup" aria-readonly="true">`.
+Replace each `<input>` with a focusable `<span class="control-item-indicator" role="radio" aria-disabled="true" tabindex="0" aria-checked="false" aria-labelledby="radioButtonItemLabel">`. Wrap the items in `<fieldset class="control-items-list" role="radiogroup" aria-readonly="true">`. Use `aria-labelledby` to associate each radio with its label, and `aria-describedby` for any extra label or description.
 
 #### Invalid
 
-Add `aria-invalid="true"` to `.control-item-indicator`. Add `.control-item-error-message` inside the fieldset. Link error text via `aria-describedby`.
+Set `aria-invalid="true"` on the `<fieldset class="control-items-list" role="radiogroup">`, not on individual radio inputs. Give the group an accessible name with `aria-labelledby` or `aria-label`, and point its `aria-describedby` to the shared `.control-item-error-message`. Keep option-specific descriptions on each input via its own `aria-describedby`.
 
 ```html
-<p class="control-item-error-message" id="radioButtonItemError">There is an error.</p>
+<fieldset class="control-items-list" role="radiogroup" aria-invalid="true" aria-labelledby="radioButtonItemLegend" aria-describedby="radioButtonItemError">
+  <legend id="radioButtonItemLegend">Choose an option</legend>
+  <div class="radio-button-item">
+    <div class="control-item-assets-container">
+      <input class="control-item-indicator" type="radio" name="radioInvalid" id="radioButtonItemInvalid" />
+    </div>
+    <div class="control-item-text-container">
+      <label class="control-item-label" for="radioButtonItemInvalid">Option 1</label>
+    </div>
+  </div>
+  <p class="control-item-error-message" id="radioButtonItemError">There is an error.</p>
+</fieldset>
 ```
 
 #### Skeleton
@@ -176,12 +187,12 @@ Radio inputs do not support `readonly`. Replace inputs with focusable `span` ele
 
 #### Invalid
 
-Prefer built-in form validation. To mark a radio button invalid manually, add `aria-invalid="true"` to the indicator and link an error message using `aria-describedby`. Unlike radio button items, standalone radio buttons do not display an error icon automatically; provide explicit error text.
+Prefer built-in form validation. To mark standalone radio buttons invalid manually, put their `.radio-button-standalone` containers inside a parent with `role="radiogroup"` and `aria-invalid="true"`. Give the group an accessible name and use `aria-describedby` on it to associate the shared error message. Do not apply `aria-invalid` to individual radio inputs. Unlike radio button items, standalone radio buttons do not display an error icon automatically; provide explicit error text.
 
 ```html
-<div>
+<div role="radiogroup" aria-invalid="true" aria-label="Choose an available option" aria-describedby="radioButtonStandaloneError">
   <label class="radio-button-standalone">
-    <input class="control-item-indicator" type="radio" name="standaloneRadioInvalid" value="" aria-invalid="true" aria-describedby="radioButtonStandaloneError" />
+    <input class="control-item-indicator" type="radio" name="standaloneRadioInvalid" value="" />
     <span class="visually-hidden">Radio button</span>
   </label>
   <p id="radioButtonStandaloneError">Choose an available option.</p>

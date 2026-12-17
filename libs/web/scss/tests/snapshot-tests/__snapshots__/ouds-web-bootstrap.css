@@ -5943,28 +5943,28 @@ textarea.form-control-lg {
 }
 
 :where(.radio-button-item, .checkbox-item, .form-check, .switch-item, .form-switch, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:is([aria-invalid=true], :user-invalid, .form-check-input.is-invalid)),
-[role=radiogroup][aria-invalid=true] .radio-button-item {
+[role=radiogroup][aria-invalid=true] :where(.radio-button-item, .radio-button-standalone) {
   --bs-control-item-color-invalid: var(--bs-color-action-negative-enabled);
   --bs-control-item-assets-container-display: none;
 }
 :where(.radio-button-item, .checkbox-item, .form-check, .switch-item, .form-switch, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:is([aria-invalid=true], :user-invalid, .form-check-input.is-invalid)):not(.radio-button-standalone, .checkbox-standalone, .switch-item-standalone),
-[role=radiogroup][aria-invalid=true] .radio-button-item:not(.radio-button-standalone, .checkbox-standalone, .switch-item-standalone) {
+[role=radiogroup][aria-invalid=true] :where(.radio-button-item, .radio-button-standalone):not(.radio-button-standalone, .checkbox-standalone, .switch-item-standalone) {
   --bs-control-item-padding-inline-end: calc(56px - var(--bs-control-item-border-inline-width, 0px));
 }
 :where(.radio-button-item, .checkbox-item, .form-check, .switch-item, .form-switch, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:is([aria-invalid=true], :user-invalid, .form-check-input.is-invalid)):not(.radio-button-standalone, .checkbox-standalone, .switch-item-standalone)::after,
-[role=radiogroup][aria-invalid=true] .radio-button-item:not(.radio-button-standalone, .checkbox-standalone, .switch-item-standalone)::after {
+[role=radiogroup][aria-invalid=true] :where(.radio-button-item, .radio-button-standalone):not(.radio-button-standalone, .checkbox-standalone, .switch-item-standalone)::after {
   content: "";
 }
 :where(.radio-button-item, .checkbox-item, .form-check, .switch-item, .form-switch, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:is([aria-invalid=true], :user-invalid, .form-check-input.is-invalid)):has(input:hover),
-[role=radiogroup][aria-invalid=true] .radio-button-item:has(input:hover) {
+[role=radiogroup][aria-invalid=true] :where(.radio-button-item, .radio-button-standalone):has(input:hover) {
   --bs-control-item-color-invalid: var(--bs-color-action-negative-hover);
 }
 :where(.radio-button-item, .checkbox-item, .form-check, .switch-item, .form-switch, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:is([aria-invalid=true], :user-invalid, .form-check-input.is-invalid)):has(input:focus-visible),
-[role=radiogroup][aria-invalid=true] .radio-button-item:has(input:focus-visible) {
+[role=radiogroup][aria-invalid=true] :where(.radio-button-item, .radio-button-standalone):has(input:focus-visible) {
   --bs-control-item-color-invalid: var(--bs-color-action-negative-focus);
 }
 :where(.radio-button-item, .checkbox-item, .form-check, .switch-item, .form-switch, .radio-button-standalone, .checkbox-standalone, .switch-item-standalone):has(input:is([aria-invalid=true], :user-invalid, .form-check-input.is-invalid)):has(input:active),
-[role=radiogroup][aria-invalid=true] .radio-button-item:has(input:active) {
+[role=radiogroup][aria-invalid=true] :where(.radio-button-item, .radio-button-standalone):has(input:active) {
   --bs-control-item-color-invalid: var(--bs-color-action-negative-pressed);
 }
 
