@@ -40,9 +40,7 @@
   @extend .link;
   text-decoration: none;
 
-  &:hover,
-  &:active,
-  &:focus-visible {
+  &:is(:hover, :active, :focus-visible) {
     text-decoration: underline;
   }
 

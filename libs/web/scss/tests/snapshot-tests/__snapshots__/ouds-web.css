@@ -5736,13 +5736,9 @@ optgroup {
   --bs-link-chevron-gap: 4px;
   text-decoration: none;
 }
-.link-chevron:hover, .link-chevron:active, .link-chevron:focus-visible,
-.link-external:hover,
-.link-external:active,
-.link-external:focus-visible,
-.link-expand:hover,
-.link-expand:active,
-.link-expand:focus-visible {
+.link-chevron:is(:hover, :active, :focus-visible),
+.link-external:is(:hover, :active, :focus-visible),
+.link-expand:is(:hover, :active, :focus-visible) {
   text-decoration: underline;
 }
 .link-chevron:hover,
@@ -5912,7 +5908,7 @@ optgroup {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-body-large);
 }
-.bullet-list.fs-bm, .bullet-list.fs-bm ul, .bullet-list.fs-bm ol {
+.bullet-list.fs-bm, .bullet-list.fs-bm :is(ul, ol) {
   --bs-bullet-list-padding-block: 6px;
   --bs-bullet-list-icon-container-width: var(--bs-icon-medium-with-body-medium);
   --bs-bullet-list-icon-size: var(--bs-icon-small-with-body-medium);
@@ -5923,7 +5919,7 @@ optgroup {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-body-medium);
 }
-.bullet-list.fw-normal, .bullet-list.fw-normal ul, .bullet-list.fw-normal ol {
+.bullet-list.fw-normal, .bullet-list.fw-normal :is(ul, ol) {
   font-weight: 400;
 }
 .bullet-list li {
@@ -6083,7 +6079,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   border-radius: var(--bs-btn-border-radius);
   background-color: var(--bs-btn-bg);
 }
-.btn:hover, .btn-close:hover, .btn:focus-visible, .btn-close:focus-visible, .btn.loading-indeterminate, .loading-indeterminate.btn-close, .btn.loading-determinate, .loading-determinate.btn-close, .btn:active, .btn-close:active {
+.btn:is(:hover, :focus-visible, .loading-indeterminate, .loading-determinate, :active), .btn-close:is(:hover, :focus-visible, .loading-indeterminate, .loading-determinate, :active) {
   padding: calc(var(--bs-btn-padding-y) - var(--bs-btn-interaction-border-width)) calc(var(--bs-btn-padding-end) - var(--bs-btn-interaction-border-width)) calc(var(--bs-btn-padding-y) - var(--bs-btn-interaction-border-width)) calc(var(--bs-btn-padding-start) - var(--bs-btn-interaction-border-width));
   border-width: var(--bs-btn-interaction-border-width);
 }
