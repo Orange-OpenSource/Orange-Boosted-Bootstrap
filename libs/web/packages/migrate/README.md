@@ -36,6 +36,7 @@ npx @ouds/web-migrate --from=ob1 "src/**/*.{css,scss,html,vue}"
 
 - Replaces known class names using a regex-based matcher.
 - Emits warnings for deprecated or removed classes that require manual follow-up.
+- Warns when radio button item or standalone classes need a manual validation review. Move any input-level `aria-invalid` and shared error `aria-describedby` to a named parent with `role="radiogroup"`; keep option-specific descriptions on the inputs. The CLI does not restructure groups or change these attributes automatically, and the warning can also appear for radios that do not use manual validation.
 
 ## Output
 

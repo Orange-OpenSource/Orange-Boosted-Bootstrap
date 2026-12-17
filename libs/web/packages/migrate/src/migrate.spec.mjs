@@ -69,6 +69,46 @@ describe('Migrate', () => {
     await expect(writtenFiles.get(filename)).toMatchFileSnapshot(getSnapshot(filename))
   })
 
+  it.each(['radio-button-item', 'radio-button-standalone'])('should warn without restructuring %s validation', async className => {
+    const markup = `<div class="${className}">
+      <input class="control-item-indicator" type="radio" aria-invalid="true" aria-describedby="error">
+    </div>`
+    let contents = markup
+    const results = await migrate({
+      files: 'radio.html',
+      disableGlobs: true,
+      fs: {
+        async readFile() {
+          return contents
+        },
+        async writeFile(_file, updated) {
+          contents = updated
+        }
+      }
+    })
+
+    expect(contents).toBe(markup)
+    expect(results[0].hasChanged).toBe(false)
+    expect(getReplacementsWarnings()).toEqual([
+      `Review manual radio validation for '${className}' in radio.html: move aria-invalid and the shared error aria-describedby, if present, from radio inputs to a named parent with role="radiogroup". Group structure must be updated manually. See: https://web.unified-design-system.orange.com/docs/components/radio-buttons#invalid`
+    ])
+  })
+
+  it('should not warn about radio validation for a checkbox', async () => {
+    await migrate({
+      files: 'checkbox.html',
+      disableGlobs: true,
+      dry: true,
+      fs: {
+        async readFile() {
+          return '<div class="checkbox-item"><input type="checkbox" aria-invalid="true"></div>'
+        }
+      }
+    })
+
+    expect(getReplacementsWarnings()).toEqual([])
+  })
+
   it('should keep warning of removal', async () => {
     const filename = 'tests/source-boosted.html'
     await decoratedMigrateForTest({

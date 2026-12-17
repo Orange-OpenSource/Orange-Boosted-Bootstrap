@@ -39,6 +39,11 @@ export const oudsReplacements = [
     })
   ],
 
+  ...['radio-button-item', 'radio-button-standalone'].map(className => warnForClass(className, {
+    message: 'Review manual radio validation for \'{class}\' in {file}: move aria-invalid and the shared error aria-describedby, if present, from radio inputs to a named parent with role="radiogroup". Group structure must be updated manually.',
+    link: 'https://web.unified-design-system.orange.com/docs/components/radio-buttons#invalid'
+  })),
+
   // Modals
   [...warnForClass('modal', {
     message: 'The modal in {file} needs to be updated to use the new modal dialog or fullscreen dialog component.'
