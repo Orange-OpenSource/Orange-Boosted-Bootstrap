@@ -8,9 +8,9 @@
   flex-shrink: 0;
   width: var(--#{$prefix}spinner-width);
   height: var(--#{$prefix}spinner-height);
-  color: #{$spinner-color}; // OUDS mod
+  color: #{$spinner-color};
   vertical-align: var(--#{$prefix}spinner-vertical-align);
-  background-color: transparent; // OUDS mod
+  background-color: transparent;
   // stylelint-disable-next-line property-disallowed-list
   border-radius: 50%;
   animation: var(--#{$prefix}spinner-animation-speed) linear infinite var(--#{$prefix}spinner-animation-name);
@@ -44,7 +44,6 @@
   // scss-docs-end spinner-border-sm-css-vars
 }
 
-// OUDS mod
 .spinner-border-lg {
   // scss-docs-start spinner-border-lg-css-vars
   --#{$prefix}spinner-width: #{$spinner-width-lg};
@@ -87,12 +86,10 @@
   --#{$prefix}spinner-height: #{$spinner-height-sm};
 }
 
-// OUDS mod
 .spinner-grow-lg {
   --#{$prefix}spinner-width: #{$spinner-width-lg};
   --#{$prefix}spinner-height: #{$spinner-height-lg};
 }
-// End mod
 
 @if $enable-reduced-motion {
   @media (prefers-reduced-motion: reduce) {

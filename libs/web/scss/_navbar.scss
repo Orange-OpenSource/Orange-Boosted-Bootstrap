@@ -6,40 +6,40 @@
 .navbar {
   // scss-docs-start navbar-css-vars
   --#{$prefix}navbar-padding-x: #{if($navbar-padding-x == null, 0, $navbar-padding-x)};
-  --#{$prefix}navbar-padding-y: 0; // OUDS mod: no padding in small breakpoints
-  --#{$prefix}navbar-font-weight: #{$navbar-font-weight}; // OUDS mod
-  --#{$prefix}navbar-border-width: #{$navbar-border-width}; // OUDS mod
-  --#{$prefix}navbar-border-color: #{$navbar-border-color}; // OUDS mod
-  --#{$prefix}navbar-bg: #{$navbar-light-bg}; // OUDS mod
+  --#{$prefix}navbar-padding-y: 0;
+  --#{$prefix}navbar-font-weight: #{$navbar-font-weight};
+  --#{$prefix}navbar-border-width: #{$navbar-border-width};
+  --#{$prefix}navbar-border-color: #{$navbar-border-color};
+  --#{$prefix}navbar-bg: #{$navbar-light-bg};
   --#{$prefix}navbar-color: #{$navbar-light-color};
   --#{$prefix}navbar-hover-color: #{$navbar-light-hover-color};
   --#{$prefix}navbar-disabled-color: #{$navbar-light-disabled-color};
   --#{$prefix}navbar-active-color: #{$navbar-light-active-color};
   --#{$prefix}navbar-brand-padding-y: #{$navbar-brand-padding-y};
-  --#{$prefix}navbar-brand-margin-y: #{$navbar-brand-margin-y-xs}; // OUDS mod
+  --#{$prefix}navbar-brand-margin-y: #{$navbar-brand-margin-y-xs};
   --#{$prefix}navbar-brand-margin-end: #{$navbar-brand-margin-end};
-  --#{$prefix}navbar-brand-logo-size: #{$navbar-brand-logo-size-xs}; // OUDS mod
-  --#{$prefix}navbar-brand-font-size: #{$navbar-brand-font-size-xs}; // OUDS mod
-  --#{$prefix}navbar-brand-letter-spacing: #{$navbar-brand-letter-spacing-xs}; // OUDS mod
+  --#{$prefix}navbar-brand-logo-size: #{$navbar-brand-logo-size-xs};
+  --#{$prefix}navbar-brand-font-size: #{$navbar-brand-font-size-xs};
+  --#{$prefix}navbar-brand-letter-spacing: #{$navbar-brand-letter-spacing-xs};
   --#{$prefix}navbar-brand-color: #{$navbar-light-brand-color};
   --#{$prefix}navbar-brand-hover-color: #{$navbar-light-brand-hover-color};
-  --#{$prefix}navbar-nav-padding-top: 0; // OUDS mod
-  --#{$prefix}navbar-nav-padding-x: 0; // OUDS mod
-  --#{$prefix}navbar-nav-padding-bottom: 0; // OUDS mod
-  --#{$prefix}navbar-nav-font-size: #{$font-size-base}; // OUDS mod
-  --#{$prefix}navbar-nav-line-height: #{$line-height-base}; // OUDS mod
-  --#{$prefix}navbar-nav-letter-spacing: #{$letter-spacing-base}; // OUDS mod
-  --#{$prefix}navbar-nav-link-padding-y: #{$navbar-nav-link-padding-y}; // OUDS mod
-  --#{$prefix}navbar-nav-link-padding-x: #{$navbar-nav-link-padding-x-xs}; // OUDS mod
-  --#{$prefix}navbar-nav-icon-padding-y: #{$navbar-nav-icon-padding-y-xs}; // OUDS mod
-  --#{$prefix}navbar-nav-icon-padding-x: #{$navbar-nav-icon-padding-x-xs}; // OUDS mod
-  --#{$prefix}navbar-nav-icon-size: #{$navbar-icon-size-xs}; // OUDS mod
+  --#{$prefix}navbar-nav-padding-top: 0;
+  --#{$prefix}navbar-nav-padding-x: 0;
+  --#{$prefix}navbar-nav-padding-bottom: 0;
+  --#{$prefix}navbar-nav-font-size: #{$font-size-base};
+  --#{$prefix}navbar-nav-line-height: #{$line-height-base};
+  --#{$prefix}navbar-nav-letter-spacing: #{$letter-spacing-base};
+  --#{$prefix}navbar-nav-link-padding-y: #{$navbar-nav-link-padding-y};
+  --#{$prefix}navbar-nav-link-padding-x: #{$navbar-nav-link-padding-x-xs};
+  --#{$prefix}navbar-nav-icon-padding-y: #{$navbar-nav-icon-padding-y-xs};
+  --#{$prefix}navbar-nav-icon-padding-x: #{$navbar-nav-icon-padding-x-xs};
+  --#{$prefix}navbar-nav-icon-size: #{$navbar-icon-size-xs};
   --#{$prefix}navbar-toggler-padding-y: #{$navbar-toggler-padding-y};
   --#{$prefix}navbar-toggler-padding-x: #{$navbar-toggler-padding-x};
-  --#{$prefix}navbar-toggler-font-size: #{$navbar-toggler-font-size-xs}; // OUDS mod
-  --#{$prefix}navbar-toggler-icon-bg: #{escape-svg($navbar-light-toggler-icon-bg-small)}; // OUDS mod
-  --#{$prefix}navbar-toggler-icon-color: #{$navbar-light-icon-color}; // OUDS mod
-  --#{$prefix}navbar-toggler-icon-hover-color: #{$navbar-light-icon-hover-color}; // OUDS mod
+  --#{$prefix}navbar-toggler-font-size: #{$navbar-toggler-font-size-xs};
+  --#{$prefix}navbar-toggler-icon-bg: #{escape-svg($navbar-light-toggler-icon-bg-small)};
+  --#{$prefix}navbar-toggler-icon-color: #{$navbar-light-icon-color};
+  --#{$prefix}navbar-toggler-icon-hover-color: #{$navbar-light-icon-hover-color};
   --#{$prefix}navbar-toggler-border-color: #{$navbar-light-toggler-border-color};
   --#{$prefix}navbar-toggler-border-radius: #{$navbar-toggler-border-radius};
   --#{$prefix}navbar-toggler-focus-width: #{$navbar-toggler-focus-width};
@@ -52,14 +52,11 @@
   align-items: center;
   justify-content: space-between; // space out brand from logo
   padding: var(--#{$prefix}navbar-padding-y) var(--#{$prefix}navbar-padding-x);
-  // OUDS mod
   font-weight: var(--#{$prefix}navbar-font-weight);
   box-shadow: inset 0 calc(-1 * var(--#{$prefix}navbar-border-width)) 0 var(--#{$prefix}navbar-border-color);
-  @include gradient-bg(var(--#{$prefix}navbar-bg)); // OUDS mod: instead of `@include gradient-bg()`
+  @include gradient-bg(var(--#{$prefix}navbar-bg));
   @include transition($navbar-transition);
-  // End mod
 
-  // OUDS mod: Difference between xs and md breakpoints
   // scss-docs-start orange-navbar-css-vars
   @include media-breakpoint-up(md) {
     --#{$prefix}navbar-padding-y: #{$navbar-padding-y};
@@ -77,7 +74,6 @@
     --#{$prefix}navbar-toggler-icon-bg: #{escape-svg($navbar-light-toggler-icon-bg)};
   }
   // scss-docs-end orange-navbar-css-vars
-  // End mod
 
   // Because flex properties aren't inherited, we need to redeclare these first
   // few properties so that content nested within behave properly.
@@ -85,8 +81,7 @@
   %container-flex-properties {
     display: flex;
     flex-wrap: inherit;
-    align-items: flex-end; // OUDS mod
-    // OUDS mod: no justify-content
+    align-items: flex-end;
   }
 
   > .container,
@@ -105,7 +100,6 @@
     }
   }
 
-  // OUDS mod
   .dropdown {
     svg {
       width: $spacer;
@@ -133,7 +127,6 @@
       }
     }
   }
-  // End mod
 }
 
 
@@ -141,7 +134,6 @@
 //
 // Used for brand, project, or site names.
 
-// OUDS mod
 .navbar-brand {
   position: relative;
   display: inline-flex;
@@ -189,7 +181,6 @@
     line-height: 1;
   }
 }
-// End mod
 
 
 // Navbar nav
@@ -198,23 +189,22 @@
 
 .navbar-nav {
   // scss-docs-start navbar-nav-css-vars
-  --#{$prefix}nav-link-padding-x: var(--#{$prefix}navbar-nav-link-padding-x); // OUDS mod
-  --#{$prefix}nav-link-padding-y: var(--#{$prefix}navbar-nav-link-padding-y); // OUDS mod
-  --#{$prefix}nav-link-font-size: var(--#{$prefix}navbar-nav-font-size, $font-size-base); // OUDS mod
+  --#{$prefix}nav-link-padding-x: var(--#{$prefix}navbar-nav-link-padding-x);
+  --#{$prefix}nav-link-padding-y: var(--#{$prefix}navbar-nav-link-padding-y);
+  --#{$prefix}nav-link-font-size: var(--#{$prefix}navbar-nav-font-size, $font-size-base);
   --#{$prefix}nav-link-font-weight: #{$nav-link-font-weight};
   --#{$prefix}nav-link-color: var(--#{$prefix}navbar-color);
   --#{$prefix}nav-link-hover-color: var(--#{$prefix}navbar-hover-color);
   --#{$prefix}nav-link-disabled-color: var(--#{$prefix}navbar-disabled-color);
   // scss-docs-end navbar-nav-css-vars
 
-  @include list-unstyled(); // OUDS mod
+  @include list-unstyled();
   display: flex;
   flex-direction: column; // cannot use `inherit` to get the `.navbar`s value
-  padding: var(--#{$prefix}navbar-nav-padding-top) var(--#{$prefix}navbar-nav-padding-x) var(--#{$prefix}navbar-nav-padding-bottom); // OUDS mod
-  font-size: var(--#{$prefix}navbar-nav-font-size); // OUDS mod
-  line-height: var(--#{$prefix}navbar-nav-line-height, $line-height-base); // OUDS mod
-  letter-spacing: var(--#{$prefix}navbar-nav-letter-spacing, $letter-spacing-base); // OUDS mod
-  // OUDS mod: Handle .nav-link and .nav-icon slightly differently than Bs
+  padding: var(--#{$prefix}navbar-nav-padding-top) var(--#{$prefix}navbar-nav-padding-x) var(--#{$prefix}navbar-nav-padding-bottom);
+  font-size: var(--#{$prefix}navbar-nav-font-size);
+  line-height: var(--#{$prefix}navbar-nav-line-height, $line-height-base);
+  letter-spacing: var(--#{$prefix}navbar-nav-letter-spacing, $letter-spacing-base);
   .nav-link {
     position: relative;
     padding-top: calc(var(--#{$prefix}navbar-nav-link-padding-y) - var(--#{$prefix}navbar-border-width));
@@ -267,7 +257,6 @@
   &.flex-row .nav-item {
     border: 0;
   }
-  // End mod
 
   .dropdown-menu {
     position: static;
@@ -280,22 +269,18 @@
 //
 
 .navbar-text {
-  // OUDS mod: no padding-top
-  padding-bottom: var(--#{$prefix}navbar-nav-link-padding-y); // OUDS mod
+  padding-bottom: var(--#{$prefix}navbar-nav-link-padding-y);
   color: var(--#{$prefix}navbar-color);
 
-  // OUDS mod: no a:focus
   a,
   a:hover {
     color: var(--#{$prefix}navbar-active-color);
   }
 }
 
-// OUDS mod: Navbar item
 .navbar-item {
   margin-bottom: var(--#{$prefix}navbar-nav-icon-padding-y);
 }
-// End mod
 
 // Responsive navbar
 //
@@ -305,15 +290,13 @@
 // When collapsed, prevent the toggleable navbar contents from appearing in
 // the default flexbox row orientation. Requires the use of `flex-wrap: wrap`
 // on the `.navbar` parent.
-.navbar-collapse.show, // OUDS mod: always keep nav-items at full width when transitioning
+.navbar-collapse.show,
 .navbar-collapse.collapsing {
   flex-basis: 100%;
-  // OUDS mod: no flex-grow to avoid weird behavior in expanded breakpoints and .show
   // For always expanded or extra full navbars, ensure content aligns itself
   // properly vertically. Can be easily overridden with flex utilities.
   align-items: center;
 
-  // OUDS mod: Handle icons support and padding of expanded navbars
   &[class*="d-"] {
     border-top: var(--#{$prefix}navbar-border-width) solid var(--#{$prefix}navbar-border-color);
 
@@ -327,18 +310,17 @@
       margin-top: var(--#{$prefix}navbar-padding-y);
     }
   }
-  // End mod
 }
 
 // Button for toggling the navbar when in its collapsed state
 .navbar-toggler {
-  padding: var(--#{$prefix}navbar-toggler-padding-y) calc(var(--#{$prefix}navbar-toggler-padding-x) / 2) var(--#{$prefix}navbar-toggler-padding-y) var(--#{$prefix}navbar-toggler-padding-x); // OUDS mod
-  margin-right: calc(-.5 * var(--#{$prefix}navbar-toggler-padding-x)); // OUDS mod
+  padding: var(--#{$prefix}navbar-toggler-padding-y) calc(var(--#{$prefix}navbar-toggler-padding-x) / 2) var(--#{$prefix}navbar-toggler-padding-y) var(--#{$prefix}navbar-toggler-padding-x);
+  margin-right: calc(-.5 * var(--#{$prefix}navbar-toggler-padding-x));
   font-size: var(--#{$prefix}navbar-toggler-font-size);
   line-height: 1;
   color: var(--#{$prefix}navbar-color);
   background-color: transparent; // remove default button style
-  border: 0; // OUDS mod: remove border to simplify calculations
+  border: 0;
   @include border-radius(var(--#{$prefix}navbar-toggler-border-radius));
   @include transition(var(--#{$prefix}navbar-toggler-transition));
 
@@ -348,11 +330,8 @@
 
   &:focus {
     text-decoration: none;
-    // OUDS mod: no outline;
-    // OUDS mod: no box-shadow
   }
 
-  // OUDS mod: close icon when opened & color state
   &:hover,
   &:active {
     .navbar-toggler-icon {
@@ -367,7 +346,6 @@
   &.collapsed {
     order: 7;
   }
-  // End mod
 }
 
 // Keep as a separate element so folks can easily override it with another icon
@@ -377,12 +355,8 @@
   width: 1.5em;
   height: 1.5em;
   vertical-align: middle;
-  // OUDS mod: no `background-image`
-  // OUDS mod: no `background-repeat`
-  // OUDS mod: no `background-position`
-  // OUDS mod: no `background-size`
-  background-color: var(--#{$prefix}navbar-toggler-icon-color); // OUDS mod
-  mask: var(--#{$prefix}navbar-toggler-icon-bg) no-repeat center 100%; // OUDS mod
+  background-color: var(--#{$prefix}navbar-toggler-icon-color);
+  mask: var(--#{$prefix}navbar-toggler-icon-bg) no-repeat center 100%;
 }
 
 .navbar-nav-scroll {
@@ -390,12 +364,10 @@
   overflow-y: auto;
 }
 
-// OUDS mod: Handle the nav-under responsiveness
 .navbar:not(.supra) + .navbar {
   padding: 0;
   margin-top: calc(-1 * var(--#{$prefix}navbar-border-width));
 }
-// End mod
 
 // scss-docs-start navbar-expand-loop
 // Generate series of `.navbar-expand-*` responsive classes for configuring
@@ -416,7 +388,6 @@
           position: absolute;
         }
 
-        // OUDS mod
         .nav-link {
           margin: 0;
           line-height: 1;
@@ -452,10 +423,8 @@
             margin-right: calc(-1 * var(--#{$prefix}navbar-nav-icon-padding-x));
           }
         }
-        // End mod
       }
 
-      // OUDS mod: Handle the responsiveness of the collapsing content in a global header
       .navbar-collapse.show,
       .navbar-collapse.collapsing {
         &[class*="d-"] {
@@ -484,7 +453,6 @@
           }
         }
       }
-      // End mod
 
       .navbar-nav-scroll {
         overflow: visible;

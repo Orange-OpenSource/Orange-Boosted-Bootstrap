@@ -3,13 +3,12 @@
 //
 
 .bd-code-snippet {
-  display: flex; // OUDS mod
-  flex-direction: column; // OUDS mod
-  margin-bottom: var(--bs-space-scaled-xsmall); // OUDS mod: instead of `margin: 0 ($bd-gutter-x * -.5) 1rem`
-  border: solid var(--bs-color-border-default); // OUDS mod: instead of `var(--bs-border-color)`
-  border-width: 1px; // OUDs mod: instead of `border-width: 1px 0`
-  @include border-radius(var(--bs-border-radius)); // OUDS mod: apply border-radius for all breakpoints
-  // OUDS mod: no margin-right, margin-left, border-width from md breakpoint
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--bs-space-scaled-xsmall);
+  border: solid var(--bs-color-border-default);
+  border-width: 1px;
+  @include border-radius(var(--bs-border-radius));
 }
 
 .bd-example {
@@ -19,7 +18,7 @@
   display: flow-root;
   padding: var(--bd-example-padding);
   margin: 0 ($bd-gutter-x * -.5) 1rem;
-  border: solid var(--bs-color-border-default); // OUDS mod: instead of `var(--bs-border-color)`
+  border: solid var(--bs-color-border-default);
   border-width: 1px 0;
 
   @include media-breakpoint-up(md) {
@@ -98,7 +97,6 @@
     margin-bottom: 0;
   }
 
-  // OUDS mod: rounded corners on first child elements when needed (especially for colored backgrounds)
   &.bd-first-rounded > :first-child {
     @include border-radius(calc(var(--bs-border-radius) - 1px) calc(var(--bs-border-radius) - 1px) 0 0);
   }
@@ -108,7 +106,6 @@
 // Grid examples
 //
 
-// OUDS mod: Adjust container padding within the documentation to prevent excessive spacing
 @each $breakpoint, $gutter-width in $grid-gutter-widths {
   @include media-breakpoint-up($breakpoint) {
     .bd-example-row [class^="container"] {
@@ -122,12 +119,11 @@
     }
   }
 }
-// End mod
 
 .bd-example-row [class^="col"],
 .bd-example-cols [class^="col"] > *,
-.bd-example-row [class*=":col"], // OUDS mod: for responsive row columns
-.bd-example-cols [class*=":col"] > *, // OUDS mod: for responsive row columns
+.bd-example-row [class*=":col"],
+.bd-example-cols [class*=":col"] > *,
 .bd-example-cssgrid [class*="grid"] > * {
   padding-top: .75rem;
   padding-bottom: .75rem;
@@ -150,7 +146,6 @@
   border: 1px solid rgba(var(--bd-primary-light-rgb), .3);
 }
 
-// OUDS mod
 .bd-example-spacings {
   background-color: rgba(var(--bd-primary-light-rgb), .15);
 }
@@ -160,7 +155,6 @@
   background-color: rgba(var(--bd-primary-light-rgb), .15);
   border: 1px solid rgba(var(--bd-primary-light-rgb), .3);
 }
-// End mod
 
 // Grid mixins
 .example-container {
@@ -203,11 +197,10 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 1rem;
-    font-weight: $font-weight-bold; // OUDS mod
-    color: var(--#{$prefix}color-content-muted); // OUDS mod: instead of `var(--bs-secondary-color)`
-    background-color: var(--#{$prefix}color-bg-secondary); // OUDS mod: instead of `var(--bs-tertiary-bg)`
-    border: var(--bs-border-width) solid var(--bs-color-border-default); // OUDS mod: instead of `var(--bs-border-width) solid var(--bs-border-color)`
-    // OUDS mod no `@include border-radius(var(--bs-border-radius))`
+    font-weight: $font-weight-bold;
+    color: var(--#{$prefix}color-content-muted);
+    background-color: var(--#{$prefix}color-bg-secondary);
+    border: var(--bs-border-width) solid var(--bs-color-border-default);
   }
 }
 
@@ -245,7 +238,7 @@
   --bs-popover-max-width: 12.5rem;
   --bs-popover-border-color: var(--bd-violet-bg);
   --bs-popover-header-bg: var(--bd-violet-bg);
-  --bs-popover-header-padding-y: .5rem; // OUDS mod
+  --bs-popover-header-padding-y: .5rem;
   --bs-popover-header-color: var(--bs-color-always-white);
   --bs-popover-body-padding-x: 1rem;
   --bs-popover-body-padding-y: .5rem;
@@ -264,11 +257,9 @@
   overflow: auto;
 }
 
-// OUDS mod
 .simple-list-example-scrollspy .active {
   color: var(--#{$prefix}color-content-brand-primary);
 }
-// End mod
 
 .bd-example-border-utils {
   [class^="border"] {
@@ -327,10 +318,9 @@
 }
 
 .bd-example-zindex-levels {
-  min-height: 16.625rem; // OUDS mod: instead of `15rem`
+  min-height: 16.625rem;
 
   > div {
-    // OUDS mod: no `color`
     background-color: var(--bd-primary-light);
     border: 1px solid var(--bs-color-border-brand-primary);
 
@@ -364,16 +354,15 @@
 //
 .highlight-container {
   background-color: var(--bd-pre-bg);
-  @include border-radius(var(--bs-border-radius)); // OUDS mod
+  @include border-radius(var(--bs-border-radius));
 }
 
 .highlight {
   position: relative;
-  padding: .75rem .75rem 0; // OUDS mod: instead of ` padding: .75rem ($bd-gutter-x * .5)`
-  white-space: nowrap; // OUDS mod
+  padding: .75rem .75rem 0;
+  white-space: nowrap;
   background-color: var(--bd-pre-bg);
-  @include border-radius(var(--bs-border-radius)); // OUDS mod: apply border-radius for all breakpoints
-  // OUDS mod: no `padding: .75rem 1.25rem` from breakpoint md
+  @include border-radius(var(--bs-border-radius));
 
   @include media-breakpoint-up(lg) {
     pre {
@@ -382,8 +371,8 @@
   }
 
   pre {
-    padding: 0 0 .75rem; // OUDS mod: instead of `padding: .25rem 0 .875rem`
-    margin: .5rem 0; // OUDS mod: instead of `margin-top: .8125rem` & `margin-bottom: 0`
+    padding: 0 0 .75rem;
+    margin: .5rem 0;
     overflow: overlay;
     white-space: pre;
     background-color: transparent;
@@ -392,7 +381,7 @@
 
   pre code {
     font-size: inherit;
-    color: var(--#{$prefix}color-content-default); // OUDS mod: instead of `var(--bs-body-color)`
+    color: var(--#{$prefix}color-content-default);
     word-wrap: normal;
   }
 }
@@ -410,10 +399,10 @@
 }
 
 .bd-file-ref {
-  position: relative; // OUDS mod
+  position: relative;
 
   .highlight-toolbar {
-    min-height: 3.5625rem; // OUDS mod
+    min-height: 3.5625rem;
 
     @include media-breakpoint-up(md) {
       @include border-top-radius(calc(var(--bs-border-radius) - 1px));
@@ -421,14 +410,11 @@
   }
 }
 
-// OUDS mod: no .bd-content .bd-code-snippet
-
 // For code elements outside of code snippets, use muted color by default
 code {
   color: var(--#{$prefix}color-content-muted);
 }
 
-// OUDS mod
 // scss-docs-start sticker-fs-4xlarge
 .sticker-fs-4xlarge {
   font-size: 3.75rem;
@@ -526,4 +512,3 @@ code {
   }
 }
 // scss-docs-end modal-fluid
-// End mod

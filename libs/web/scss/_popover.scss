@@ -3,8 +3,8 @@
   --#{$prefix}popover-zindex: #{$zindex-popover};
   --#{$prefix}popover-max-width: #{$popover-max-width};
   --#{$prefix}popover-font-size: #{$popover-font-size};
-  --#{$prefix}popover-line-height: #{$popover-line-height}; // OUDS mod
-  --#{$prefix}popover-font-weight: #{$popover-font-weight}; // OUDS mod
+  --#{$prefix}popover-line-height: #{$popover-line-height};
+  --#{$prefix}popover-font-weight: #{$popover-font-weight};
   --#{$prefix}popover-bg: #{$popover-bg};
   --#{$prefix}popover-border-width: #{$popover-border-width};
   --#{$prefix}popover-border-color: #{$popover-border-color};
@@ -13,16 +13,16 @@
   --#{$prefix}popover-box-shadow: #{$popover-box-shadow};
   --#{$prefix}popover-header-padding-x: #{$popover-header-padding-x};
   --#{$prefix}popover-header-padding-y: #{$popover-header-padding-y};
-  --#{$prefix}popover-header-padding-top: #{$popover-header-padding-top}; // OUDS mod
-  --#{$prefix}popover-header-padding-bottom: #{$popover-header-padding-bottom}; // OUDS mod
+  --#{$prefix}popover-header-padding-top: #{$popover-header-padding-top};
+  --#{$prefix}popover-header-padding-bottom: #{$popover-header-padding-bottom};
   --#{$prefix}popover-header-font-size: #{$popover-header-font-size};
-  --#{$prefix}popover-header-line-height: #{$popover-header-line-height}; // OUDS mod
+  --#{$prefix}popover-header-line-height: #{$popover-header-line-height};
   --#{$prefix}popover-header-color: #{$popover-header-color};
   --#{$prefix}popover-header-bg: #{$popover-header-bg};
   --#{$prefix}popover-body-padding-x: #{$popover-body-padding-x};
   --#{$prefix}popover-body-padding-y: #{$popover-body-padding-y};
-  --#{$prefix}popover-body-padding-top: #{$popover-body-padding-top}; // OUDS mod
-  --#{$prefix}popover-body-padding-bottom: #{$popover-body-padding-bottom}; // OUDS mod
+  --#{$prefix}popover-body-padding-top: #{$popover-body-padding-top};
+  --#{$prefix}popover-body-padding-bottom: #{$popover-body-padding-bottom};
   --#{$prefix}popover-body-color: #{$popover-body-color};
   --#{$prefix}popover-arrow-width: #{$popover-arrow-width};
   --#{$prefix}popover-arrow-height: #{$popover-arrow-height};
@@ -36,7 +36,7 @@
   // So reset our font and text properties to avoid inheriting weird values.
   @include reset-text();
   font-size: var(--#{$prefix}popover-font-size);
-  line-height: var(--#{$prefix}popover-line-height); // OUDS mod
+  line-height: var(--#{$prefix}popover-line-height);
   // Allow breaking very long words so they don't overflow the popover's bounds
   word-wrap: break-word;
   background-color: var(--#{$prefix}popover-bg);
@@ -77,7 +77,7 @@
     }
 
     &::after {
-      bottom: calc(var(--#{$prefix}popover-border-width) * 1.5); // OUDS mod: instead of `var(--#{$prefix}popover-border-width)`
+      bottom: calc(var(--#{$prefix}popover-border-width) * 1.5);
       border-top-color: var(--#{$prefix}popover-bg);
     }
   }
@@ -101,7 +101,7 @@
     }
 
     &::after {
-      left: calc(var(--#{$prefix}popover-border-width) * 1.5); // OUDS mod: instead of `var(--#{$prefix}popover-border-width)`
+      left: calc(var(--#{$prefix}popover-border-width) * 1.5);
       border-right-color: var(--#{$prefix}popover-bg);
     }
   }
@@ -124,7 +124,7 @@
     }
 
     &::after {
-      top: calc(var(--#{$prefix}popover-border-width) * 1.5); // OUDS mod: instead of `var(--#{$prefix}popover-border-width)`
+      top: calc(var(--#{$prefix}popover-border-width) * 1.5);
       border-bottom-color: var(--#{$prefix}popover-bg);
     }
   }
@@ -160,7 +160,7 @@
     }
 
     &::after {
-      right: calc(var(--#{$prefix}popover-border-width) * 1.5); // OUDS mod: instead of `var(--#{$prefix}popover-border-width)`
+      right: calc(var(--#{$prefix}popover-border-width) * 1.5);
       border-left-color: var(--#{$prefix}popover-bg);
     }
   }
@@ -185,17 +185,16 @@
 
 // Offset the popover to account for the popover arrow
 .popover-header {
-  padding: var(--#{$prefix}popover-header-padding-y, var(--#{$prefix}popover-header-padding-top)) var(--#{$prefix}popover-header-padding-x) var(--#{$prefix}popover-header-padding-y, var(--#{$prefix}popover-header-padding-bottom)); // OUDS mod: instead of `var(--#{$prefix}popover-header-padding-y) var(--#{$prefix}popover-header-padding-x)`
+  padding: var(--#{$prefix}popover-header-padding-y, var(--#{$prefix}popover-header-padding-top)) var(--#{$prefix}popover-header-padding-x) var(--#{$prefix}popover-header-padding-y, var(--#{$prefix}popover-header-padding-bottom));
   margin-bottom: 0; // Reset the default from Reboot
   font-size: var(--#{$prefix}popover-header-font-size);
-  font-weight: var(--#{$prefix}popover-font-weight); // OUDS mod
-  line-height: var(--#{$prefix}popover-header-line-height); // OUDS mod
+  font-weight: var(--#{$prefix}popover-font-weight);
+  line-height: var(--#{$prefix}popover-header-line-height);
   color: var(--#{$prefix}popover-header-color);
 
   /* rtl:remove */
-  letter-spacing: unset; // OUDS mod
+  letter-spacing: unset;
   background-color: var(--#{$prefix}popover-header-bg);
-  // OUDS mod: no `border-bottom`
   @include border-top-radius(var(--#{$prefix}popover-inner-border-radius));
 
   &:empty {
@@ -204,12 +203,10 @@
 }
 
 .popover-body {
-  padding: var(--#{$prefix}popover-body-padding-y, var(--#{$prefix}popover-body-padding-top)) var(--#{$prefix}popover-body-padding-x) var(--#{$prefix}popover-body-padding-y, var(--#{$prefix}popover-body-padding-bottom)); // OUDS mod: instead of padding: `var(--#{$prefix}popover-body-padding-y) var(--#{$prefix}popover-body-padding-x);`
+  padding: var(--#{$prefix}popover-body-padding-y, var(--#{$prefix}popover-body-padding-top)) var(--#{$prefix}popover-body-padding-x) var(--#{$prefix}popover-body-padding-y, var(--#{$prefix}popover-body-padding-bottom));
   color: var(--#{$prefix}popover-body-color);
 }
 
-// OUDS mod
 :not(.popover-header) + .popover-body {
   --#{$prefix}popover-body-padding-y: #{$popover-padding-y}; // Reset value to the default y padding popover one when there's only a body
 }
-// End mod

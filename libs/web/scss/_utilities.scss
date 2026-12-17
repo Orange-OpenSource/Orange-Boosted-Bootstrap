@@ -21,7 +21,7 @@ $utilities: map-merge(
     // scss-docs-start utils-float
     "float": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: float,
       values: (
         start: left,
@@ -34,7 +34,7 @@ $utilities: map-merge(
     // scss-docs-start utils-object-fit
     "object-fit": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: object-fit,
       values: (
         contain: contain,
@@ -82,7 +82,7 @@ $utilities: map-merge(
     // scss-docs-start utils-display
     "display": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       print: true,
       property: display,
       class: d,
@@ -96,13 +96,11 @@ $utilities: map-merge(
       values: (
         null: var(--#{$prefix}box-shadow),
         sm: var(--#{$prefix}box-shadow-sm),
-        lg: var(--#{$prefix}box-shadow-lg),
-        // OUDS mod: `none` value handled by `shadow-ouds`
+        lg: var(--#{$prefix}box-shadow-lg)
       ),
       bootstrap-compatibility: true
     ),
     // scss-docs-end utils-shadow
-    // OUDS mod
     // scss-docs-start utils-shadow-ouds
     "shadow-ouds": (
       property: box-shadow,
@@ -110,7 +108,6 @@ $utilities: map-merge(
       values: $ouds-elevations
     ),
     // scss-docs-end utils-shadow-ouds
-    // End mod
     // scss-docs-start utils-focus-ring
     "focus-ring": (
       css-var: true,
@@ -152,7 +149,6 @@ $utilities: map-merge(
       )
     ),
     // scss-docs-end utils-position
-    // OUDS mod
     // scss-docs-start utils-border-ouds
     "border-ouds": (
       property: border,
@@ -162,12 +158,10 @@ $utilities: map-merge(
       ),
     ),
     // scss-docs-end utils-border-ouds
-    // End mod
     // scss-docs-start utils-borders
     "border": (
       property: border,
       values: (
-        // OUDS mod: null value moved to border-ouds
         0: 0,
       ),
       bootstrap-compatibility: true
@@ -175,7 +169,6 @@ $utilities: map-merge(
     "border-top": (
       property: border-top,
       values: (
-        // OUDS mod: null value moved to border-top-ouds
         0: 0,
       ),
       bootstrap-compatibility: true
@@ -184,7 +177,6 @@ $utilities: map-merge(
       property: border-right,
       class: border-end,
       values: (
-        // OUDS mod: null value moved to border-end-ouds
         0: 0,
       ),
       bootstrap-compatibility: true
@@ -192,7 +184,6 @@ $utilities: map-merge(
     "border-bottom": (
       property: border-bottom,
       values: (
-        // OUDS mod: null value moved to border-bottom-ouds
         0: 0,
       ),
       bootstrap-compatibility: true
@@ -201,7 +192,6 @@ $utilities: map-merge(
       property: border-left,
       class: border-start,
       values: (
-        // OUDS mod: null value moved to border-start-ouds
         0: 0,
       ),
       bootstrap-compatibility: true
@@ -209,7 +199,6 @@ $utilities: map-merge(
     "border-color": (
       property: border-color,
       class: border,
-      // OUDS mod: no local-vars,
       values: $utilities-border-colors,
       bootstrap-compatibility: true
     ),
@@ -225,9 +214,7 @@ $utilities: map-merge(
       values: $border-widths,
       bootstrap-compatibility: true
     ),
-    // OUDS mod: no "border-opacity"
     // scss-docs-end utils-borders
-    // OUDS mod
     // scss-docs-start utils-borders-ouds
     "border-top-ouds": (
       property: border-top,
@@ -275,7 +262,6 @@ $utilities: map-merge(
       values: $ouds-border-colors
     ),
     // scss-docs-end utils-borders-ouds
-    // End mod
     // Sizing utilities
     // scss-docs-start utils-sizing
     "width": (
@@ -338,20 +324,20 @@ $utilities: map-merge(
     // scss-docs-start utils-flex
     "flex": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: flex,
       values: (fill: 1 1 auto)
     ),
     "flex-direction": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: flex-direction,
       class: flex,
       values: row column row-reverse column-reverse
     ),
     "flex-grow": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: flex-grow,
       class: flex,
       values: (
@@ -361,7 +347,7 @@ $utilities: map-merge(
     ),
     "flex-shrink": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: flex-shrink,
       class: flex,
       values: (
@@ -371,14 +357,14 @@ $utilities: map-merge(
     ),
     "flex-wrap": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: flex-wrap,
       class: flex,
       values: wrap nowrap wrap-reverse
     ),
     "justify-content": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: justify-content,
       values: (
         start: flex-start,
@@ -391,7 +377,7 @@ $utilities: map-merge(
     ),
     "align-items": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: align-items,
       values: (
         start: flex-start,
@@ -403,7 +389,7 @@ $utilities: map-merge(
     ),
     "align-content": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: align-content,
       values: (
         start: flex-start,
@@ -416,7 +402,7 @@ $utilities: map-merge(
     ),
     "align-self": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: align-self,
       values: (
         auto: auto,
@@ -429,7 +415,7 @@ $utilities: map-merge(
     ),
     "order": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: order,
       values: (
         first: -1,
@@ -446,49 +432,49 @@ $utilities: map-merge(
     // scss-docs-start utils-spacing
     // Margin utilities
     "margin": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin,
       class: m,
       values: map-merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-x": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-inline,
       class: mx,
       values: map-merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-y": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-block,
       class: my,
       values: map-merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-top": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-top,
       class: mt,
       values: map-merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-end": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-right,
       class: me,
       values: map-merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-bottom": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-bottom,
       class: mb,
       values: map-merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-start": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-left,
       class: ms,
       values: map-merge($spacers, (auto: auto)),
@@ -496,49 +482,49 @@ $utilities: map-merge(
     ),
     // Negative margin utilities
     "negative-margin": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin,
       class: m,
       values: $negative-spacers,
       bootstrap-compatibility: true
     ),
     "negative-margin-x": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-inline,
       class: mx,
       values: $negative-spacers,
       bootstrap-compatibility: true
     ),
     "negative-margin-y": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-block,
       class: my,
       values: $negative-spacers,
       bootstrap-compatibility: true
     ),
     "negative-margin-top": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-top,
       class: mt,
       values: $negative-spacers,
       bootstrap-compatibility: true
     ),
     "negative-margin-end": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-right,
       class: me,
       values: $negative-spacers,
       bootstrap-compatibility: true
     ),
     "negative-margin-bottom": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-bottom,
       class: mb,
       values: $negative-spacers,
       bootstrap-compatibility: true
     ),
     "negative-margin-start": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: margin-left,
       class: ms,
       values: $negative-spacers,
@@ -546,49 +532,49 @@ $utilities: map-merge(
     ),
     // Padding utilities
     "padding": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: padding,
       class: p,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "padding-x": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: padding-inline,
       class: px,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "padding-y": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: padding-block,
       class: py,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "padding-top": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: padding-top,
       class: pt,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "padding-end": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: padding-right,
       class: pe,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "padding-bottom": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: padding-bottom,
       class: pb,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "padding-start": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: padding-left,
       class: ps,
       values: $spacers,
@@ -596,28 +582,27 @@ $utilities: map-merge(
     ),
     // Gap utility
     "gap": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: gap,
       class: gap,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "row-gap": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: row-gap,
       class: row-gap,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     "column-gap": (
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: column-gap,
       class: column-gap,
       values: $spacers,
       bootstrap-compatibility: true
     ),
     // scss-docs-end utils-spacing
-    // OUDS mod
     // scss-docs-start utils-spacing-ouds
     // Scaled margin utilities
     "margin-scaled-ouds": (
@@ -890,7 +875,6 @@ $utilities: map-merge(
       values: $ouds-dimension-space-fixed
     ),
     // scss-docs-end utils-spacing-ouds
-    // End mod
     // Text
     // scss-docs-start utils-text
     "font-family": (
@@ -904,17 +888,14 @@ $utilities: map-merge(
       values: $font-sizes,
       bootstrap-compatibility: true
     ),
-    // OUDS mod: no font-style
     "font-weight": (
       property: font-weight,
       class: fw,
       values: (
         lighter: $font-weight-lighter,
         light: $font-weight-light,
-        // OUDS mod: no normal because handled by ouds map
         medium: $font-weight-medium,
         semibold: $font-weight-semibold,
-        // OUDS mod: no bold because handled by ouds map
         bolder: $font-weight-bolder
       ),
       bootstrap-compatibility: true
@@ -932,7 +913,7 @@ $utilities: map-merge(
     ),
     "text-align": (
       responsive: true,
-      responsive-bootstrap: true, // OUDS mod
+      responsive-bootstrap: true,
       property: text-align,
       class: text,
       values: (
@@ -981,22 +962,19 @@ $utilities: map-merge(
     "color": (
       property: color,
       class: text,
-      // OUDS mod: no local-vars
       values: map-merge(
         $utilities-text-colors,
         (
-          "muted": var(--#{$prefix}color-content-muted), // Deprecated in Bootstrap // OUDS mod: instead of `var(--#{$prefix}secondary-color)`
-          "black-50": var(--#{$prefix}color-content-muted), // Deprecated in Bootstrap // OUDS mod: instead of `rgba($black, .5)`
-          "white-50": var(--#{$prefix}color-content-muted), // Deprecated in Bootstrap // OUDS mod: instead of `rgba($white, .5)`
-          "body-secondary": var(--#{$prefix}color-content-muted), // OUDS mod: instead of `var(--#{$prefix}secondary-color)`
-          "body-tertiary": var(--#{$prefix}color-content-disabled), // OUDS mod: instead of `var(--#{$prefix}tertiary-color)`
-          "body-emphasis": var(--#{$prefix}color-content-default), // OUDS mod: instead of `var(--#{$prefix}emphasis-color)`
-          // OUDS mod: no "reset"
+          "muted": var(--#{$prefix}color-content-muted),
+          "black-50": var(--#{$prefix}color-content-muted),
+          "white-50": var(--#{$prefix}color-content-muted),
+          "body-secondary": var(--#{$prefix}color-content-muted),
+          "body-tertiary": var(--#{$prefix}color-content-disabled),
+          "body-emphasis": var(--#{$prefix}color-content-default),
         )
       ),
       bootstrap-compatibility: true
     ),
-    // OUDS mod: no "text-opacity"
     "text-color": (
       property: color,
       class: text,
@@ -1011,26 +989,19 @@ $utilities: map-merge(
       values: $ouds-text-colors
     ),
     // scss-docs-end utils-color-ouds
-    // OUDS mod: no "link-opacity"
-    // OUDS mod: no "link-offset"
-    // OUDS mod: no "link-underline
-    // OUDS mod: no "link-underline-opacity"
     // scss-docs-start utils-bg-color
     "background-color": (
       property: background-color,
       class: bg,
-      // OUDS mod: no local-vars
       values: map-merge(
         $utilities-bg-colors,
         (
-          // OUDS mod: no "transparent"
-          "body-secondary": var(--#{$prefix}color-bg-secondary), // OUDS mod: instead of `rgba(var(--#{$prefix}secondary-bg-rgb), var(--#{$prefix}bg-opacity))`
-          "body-tertiary": var(--#{$prefix}color-bg-secondary), // OUDS mod: instead of `rgba(var(--#{$prefix}tertiary-bg-rgb), var(--#{$prefix}bg-opacity))`
+          "body-secondary": var(--#{$prefix}color-bg-secondary),
+          "body-tertiary": var(--#{$prefix}color-bg-secondary),
         )
       ),
       bootstrap-compatibility: true,
     ),
-    // OUDS mod: no "bg-opacity"
     "subtle-background-color": (
       property: background-color,
       class: bg,
@@ -1067,13 +1038,12 @@ $utilities: map-merge(
       property: border-radius,
       class: rounded,
       values: (
-        // OUDS mod: null value moved to rounded-ouds
         0: 0,
         1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius-lg), // OUDS mod: instead of `var(--#{$prefix}border-radius)`
-        3: var(--#{$prefix}border-radius-xl), // OUDS mod: instead of `var(--#{$prefix}border-radius-lg)`
-        4: var(--#{$prefix}border-radius-xxl), // OUDS mod: instead of `var(--#{$prefix}border-radius-xl)`
-        5: $border-radius-xxl * 1.5, // OUDS mod: instead of `var(--#{$prefix}border-radius-xxl)`
+        2: var(--#{$prefix}border-radius-lg),
+        3: var(--#{$prefix}border-radius-xl),
+        4: var(--#{$prefix}border-radius-xxl),
+        5: $border-radius-xxl * 1.5,
       ),
       bootstrap-compatibility: true
     ),
@@ -1081,13 +1051,12 @@ $utilities: map-merge(
       property: border-top-left-radius border-top-right-radius,
       class: rounded-top,
       values: (
-        // OUDS mod: null value moved to rounded-top-ouds
         0: 0,
         1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius-lg), // OUDS mod: instead of `var(--#{$prefix}border-radius)`
-        3: var(--#{$prefix}border-radius-xl), // OUDS mod: instead of `var(--#{$prefix}border-radius-lg)`
-        4: var(--#{$prefix}border-radius-xxl), // OUDS mod: instead of `var(--#{$prefix}border-radius-xl)`
-        5: $border-radius-xxl * 1.5, // OUDS mod: instead of `var(--#{$prefix}border-radius-xxl)`
+        2: var(--#{$prefix}border-radius-lg),
+        3: var(--#{$prefix}border-radius-xl),
+        4: var(--#{$prefix}border-radius-xxl),
+        5: $border-radius-xxl * 1.5,
       ),
       bootstrap-compatibility: true
     ),
@@ -1095,13 +1064,12 @@ $utilities: map-merge(
       property: border-top-right-radius border-bottom-right-radius,
       class: rounded-end,
       values: (
-        // OUDS mod: null value moved to rounded-end-ouds
         0: 0,
         1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius-lg), // OUDS mod: instead of `var(--#{$prefix}border-radius)`
-        3: var(--#{$prefix}border-radius-xl), // OUDS mod: instead of `var(--#{$prefix}border-radius-lg)`
-        4: var(--#{$prefix}border-radius-xxl), // OUDS mod: instead of `var(--#{$prefix}border-radius-xl)`
-        5: $border-radius-xxl * 1.5, // OUDS mod: instead of `var(--#{$prefix}border-radius-xxl)`
+        2: var(--#{$prefix}border-radius-lg),
+        3: var(--#{$prefix}border-radius-xl),
+        4: var(--#{$prefix}border-radius-xxl),
+        5: $border-radius-xxl * 1.5,
       ),
       bootstrap-compatibility: true
     ),
@@ -1109,13 +1077,12 @@ $utilities: map-merge(
       property: border-bottom-right-radius border-bottom-left-radius,
       class: rounded-bottom,
       values: (
-        // OUDS mod: null value moved to rounded-bottom-ouds
         0: 0,
         1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius-lg), // OUDS mod: instead of `var(--#{$prefix}border-radius)`
-        3: var(--#{$prefix}border-radius-xl), // OUDS mod: instead of `var(--#{$prefix}border-radius-lg)`
-        4: var(--#{$prefix}border-radius-xxl), // OUDS mod: instead of `var(--#{$prefix}border-radius-xl)`
-        5: $border-radius-xxl * 1.5, // OUDS mod: instead of `var(--#{$prefix}border-radius-xxl)`
+        2: var(--#{$prefix}border-radius-lg),
+        3: var(--#{$prefix}border-radius-xl),
+        4: var(--#{$prefix}border-radius-xxl),
+        5: $border-radius-xxl * 1.5,
       ),
       bootstrap-compatibility: true
     ),
@@ -1123,18 +1090,16 @@ $utilities: map-merge(
       property: border-bottom-left-radius border-top-left-radius,
       class: rounded-start,
       values: (
-        // OUDS mod: null value moved to rounded-start-ouds
         0: 0,
         1: var(--#{$prefix}border-radius-sm),
-        2: var(--#{$prefix}border-radius-lg), // OUDS mod: instead of `var(--#{$prefix}border-radius)`
-        3: var(--#{$prefix}border-radius-xl), // OUDS mod: instead of `var(--#{$prefix}border-radius-lg)`
-        4: var(--#{$prefix}border-radius-xxl), // OUDS mod: instead of `var(--#{$prefix}border-radius-xl)`
-        5: $border-radius-xxl * 1.5, // OUDS mod: instead of `var(--#{$prefix}border-radius-xxl)`
+        2: var(--#{$prefix}border-radius-lg),
+        3: var(--#{$prefix}border-radius-xl),
+        4: var(--#{$prefix}border-radius-xxl),
+        5: $border-radius-xxl * 1.5,
       ),
       bootstrap-compatibility: true
     ),
     // scss-docs-end utils-border-radius
-    // OUDS mod
     // scss-docs-start utils-border-radius-ouds
     "rounded-ouds": (
       property: border-radius,
@@ -1162,7 +1127,6 @@ $utilities: map-merge(
       values: $ouds-border-radiuses
     ),
     // scss-docs-end utils-border-radius-ouds
-    // End mod
     // scss-docs-start utils-visibility
     "visibility": (
       property: visibility,

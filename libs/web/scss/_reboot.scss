@@ -25,12 +25,12 @@
 // Ability to the value of the root font sizes, affecting the value of `rem`.
 // null by default, thus nothing is generated.
 
-#{$ouds-root-selector} { // OUDS mod: instead of `:root`
+#{$ouds-root-selector} {
   @if $font-size-root != null {
     font-size: var(--#{$prefix}root-font-size);
   }
 
-  // OUDS mod: Improve focus visibility when fixed/sticky header is used
+  // Improve focus visibility when fixed/sticky header is used
   // See https://caniuse.com/?search=scroll-padding
   // scss-docs-start scroll-offset
   @if $enable-fixed-header {
@@ -47,7 +47,6 @@
     }
   }
   // scss-docs-end scroll-offset
-  // End mod
 }
 
 
@@ -61,34 +60,32 @@
 //    See https://developer.mozilla.org/fr/docs/Web/CSS/font-synthesis
 
 // scss-docs-start reboot-body-rules
-#{$ouds-root-selector} > * { // OUDS mod: instead of `body`
+#{$ouds-root-selector} > * {
   margin: 0; // 1
   font-family: var(--#{$prefix}body-font-family);
-  font-synthesis: none; // OUDS mod // 5
+  font-synthesis: none;
   font-size: var(--#{$prefix}body-font-size);
   font-weight: var(--#{$prefix}body-font-weight);
   line-height: var(--#{$prefix}body-line-height);
-  color: var(--#{$prefix}color-content-default); // OUDS mod: instead of `var(--#{$prefix}body-color)`
+  color: var(--#{$prefix}color-content-default);
   text-align: var(--#{$prefix}body-text-align);
 
   /* rtl:remove */
-  letter-spacing: var(--#{$prefix}body-letter-spacing); // OUDS mod
-  background-color: var(--#{$prefix}color-bg-primary); // 2 // OUDS mod: instead of `var(--#{$prefix}body-bg)`
+  letter-spacing: var(--#{$prefix}body-letter-spacing);
+  background-color: var(--#{$prefix}color-bg-primary); // 2
   -webkit-text-size-adjust: 100%; // 3
   -webkit-tap-highlight-color: rgba($black, 0); // 4
-  -webkit-font-smoothing: subpixel-antialiased; // OUDS mod
-  text-rendering: optimizespeed; // OUDS mod
+  -webkit-font-smoothing: subpixel-antialiased;
+  text-rendering: optimizespeed;
 }
 // scss-docs-end reboot-body-rules
 
 
-// OUDS mod: focus state
 // scss-docs-start focus-visibility
 :focus-visible {
   @include focus-visible();
 }
 // scss-docs-end focus-visibility
-// End mod
 
 
 // Content grouping
@@ -121,39 +118,39 @@ hr {
   color: var(--#{$prefix}heading-color);
 
   /* rtl:remove */
-  -webkit-font-smoothing: antialiased;  // OUDS mod
-  -moz-osx-font-smoothing: grayscale;   // OUDS mod
-  text-rendering: optimizelegibility;   // OUDS mod
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
 }
 
 h1 {
   @extend %heading;
-  @include get-font-size("heading-xlarge"); // OUDS mod: instead of `font-size: $h1-font-size`
+  @include get-font-size("heading-xlarge");
 }
 
 h2 {
   @extend %heading;
-  @include get-font-size("heading-large"); // OUDS mod: instead of `font-size: $h2-font-size`
+  @include get-font-size("heading-large");
 }
 
 h3 {
   @extend %heading;
-  @include get-font-size("heading-medium"); // OUDS mod: instead of `font-size: $h3-font-size`
+  @include get-font-size("heading-medium");
 }
 
 h4 {
   @extend %heading;
-  @include get-font-size("heading-small"); // OUDS mod: instead of `font-size: $h4-font-size`
+  @include get-font-size("heading-small");
 }
 
 h5 {
   @extend %heading;
-  @include get-font-size("body-large"); // OUDS mod: instead of `font-size: $h5-font-size`
+  @include get-font-size("body-large");
 }
 
 h6 {
   @extend %heading;
-  @include get-font-size("body-medium"); // OUDS mod: instead of `font-size: $h6-font-size`
+  @include get-font-size("body-medium");
 }
 // scss-docs-end ouds-font-implementation
 
@@ -166,7 +163,7 @@ h6 {
 p {
   margin-top: 0;
   margin-bottom: $paragraph-margin-bottom;
-  @include get-font-size("body-medium"); // OUDS mod
+  @include get-font-size("body-medium");
 }
 
 
@@ -186,15 +183,13 @@ abbr[title] {
 // Address
 
 address {
-  margin-bottom: $ouds-space-fixed-medium; // OUDS mod: instead of `1rem`
+  margin-bottom: $ouds-space-fixed-medium;
   font-style: normal;
   line-height: inherit;
 }
 
 
 // Lists
-
-// OUDS mod: no padding-left on ol and ul
 
 ol,
 ul,
@@ -211,7 +206,6 @@ ul ol {
   margin-bottom: 0;
 }
 
-// OUDS mod
 // Orange square list-style
 // stylelint-disable selector-max-type
 ul {
@@ -243,7 +237,6 @@ li {
 ol li::marker {
   color: inherit;
 }
-// End mod
 
 dt {
   font-weight: $dt-font-weight;
@@ -261,7 +254,7 @@ dd {
 
 .blockquote, // deprecated in OUDS Web v1.6
 blockquote {
-  margin: 0 0 $ouds-space-fixed-medium; // OUDS mod: instead of `0 0 1rem`
+  margin: 0 0 $ouds-space-fixed-medium;
 
   > p {
     @include get-font-size("body-large");
@@ -284,13 +277,11 @@ blockquote + figcaption {
   }
 }
 
-// OUDS mod: No italic
 i,
 em,
 cite {
-  font-style: normal; // OUDS mod: remove italic.
+  font-style: normal;
 }
-// End mod
 
 
 // Strong
@@ -298,9 +289,9 @@ cite {
 // Add the correct font weight in Chrome, Edge, and Safari
 
 b,
-em, // OUDS mod
+em,
 strong {
-  font-weight: $font-weight-bold; // OUDS mod: ensure 700
+  font-weight: $font-weight-bold;
 }
 
 
@@ -309,7 +300,7 @@ strong {
 // Add the correct font size in all browsers
 
 small {
-  @include get-font-size("body-small"); // OUDS mod: instead of `font-size: $small-font-size`
+  @include get-font-size("body-small");
 }
 
 
@@ -317,8 +308,8 @@ small {
 
 mark {
   padding: $mark-padding;
-  color: var(--#{$prefix}color-content-on-action-highlighted); // OUDS mod: instead of `var(--#{$prefix}highlight-color)`
-  background-color: var(--#{$prefix}color-action-highlighted); // OUDS mod: instead of `var(--#{$prefix}highlight-bg)`
+  color: var(--#{$prefix}color-content-on-action-highlighted);
+  background-color: var(--#{$prefix}color-action-highlighted);
 }
 
 
@@ -341,37 +332,34 @@ sup { top: -.5em; }
 
 // Links
 
-// OUDS mod: define link properties in a placeholder to be reused in link component
 %link-properties {
-  font-weight: $link-font-weight; // OUDS mod
-  color: var(--#{$prefix}link-color, $ouds-link-color-content-enabled); // OUDS mod: instead of rgba(var(--#{$prefix}link-color-rgb), var(--#{$prefix}link-opacity, 1));
+  font-weight: $link-font-weight;
+  color: var(--#{$prefix}link-color, $ouds-link-color-content-enabled);
   text-decoration: $link-decoration;
 
   &:hover {
-    --#{$prefix}link-color: #{$ouds-link-color-content-hover}; // OUDS mod
+    --#{$prefix}link-color: #{$ouds-link-color-content-hover};
     text-decoration: $link-hover-decoration;
   }
 
   &:focus-visible {
-    --#{$prefix}link-color: #{$ouds-link-color-content-focus}; // OUDS mod
+    --#{$prefix}link-color: #{$ouds-link-color-content-focus};
     text-decoration: $link-hover-decoration;
   }
 
   &:active {
-    --#{$prefix}link-color: #{$ouds-link-color-content-pressed}; // OUDS mod
+    --#{$prefix}link-color: #{$ouds-link-color-content-pressed};
     text-decoration: $link-hover-decoration;
   }
 
   &:where([aria-disabled="true"], :disabled) {
-    --#{$prefix}link-color: #{$ouds-color-action-disabled}; // OUDS mod
+    --#{$prefix}link-color: #{$ouds-color-action-disabled};
     text-decoration: $link-decoration;
     pointer-events: none;
   }
 }
-// End mod
 
 a {
-  // OUDS mod: use link properties placeholder
   @extend %link-properties;
 }
 
@@ -387,7 +375,7 @@ a {
 // causes specificity issues in many other styles that are too complex to fix.
 // See https://github.com/twbs/bootstrap/issues/19402
 
-a:not([href]):not([class]):not([aria-disabled="true"]) { // OUDS mod: Added `:not([aria-disabled="true])`
+a:not([href]):not([class]):not([aria-disabled="true"]) {
   &,
   &:hover {
     color: inherit;
@@ -398,7 +386,7 @@ a:not([href]):not([class]):not([aria-disabled="true"]) { // OUDS mod: Added `:no
 
 // Code
 
-var, // OUDS mod
+var,
 pre,
 code,
 kbd,
@@ -414,9 +402,9 @@ samp {
 pre {
   display: block;
   margin-top: 0; // 1
-  margin-bottom: $ouds-space-fixed-medium; // 2 // OUDS mod: instead of `1rem`
+  margin-bottom: $ouds-space-fixed-medium; // 2
   overflow: auto; // 3
-  @include get-font-size("code-medium"); // OUDS mod: instead of `font-size: $code-font-size`
+  @include get-font-size("code-medium");
   color: $pre-color;
 
   // Account for some code outputs that place code tags in pre tags
@@ -427,10 +415,10 @@ pre {
   }
 }
 
-var, // OUDS mod
+var,
 code {
   font-size: $code-font-size;
-  font-style: normal; // OUDS mod: <var> is italic in all browsers
+  font-style: normal;
   color: var(--#{$prefix}color-content-muted);
   word-wrap: break-word;
 }
@@ -445,7 +433,7 @@ kbd {
   font-size: $kbd-font-size;
   color: $kbd-color;
   background-color: $kbd-bg;
-  @include border-radius($border-radius-sm, $border-radius-sm); // OUDS mod: instead of `@include border-radius($border-radius-sm)`
+  @include border-radius($border-radius-sm, $border-radius-sm);
 
   kbd {
     padding: 0;
@@ -482,22 +470,22 @@ svg {
 //    See https://helpx.adobe.com/fonts/using/open-type-syntax.html#tnum
 
 table {
-  font-feature-settings: "tnum";      // OUDS mod: 2
-  font-variant-numeric: tabular-nums; // OUDS mod: 2
-  caption-side: top;                  // OUDS mod
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  caption-side: top;
   border-collapse: collapse;
 }
 
 caption {
   padding-top: $table-caption-padding-y;
   padding-bottom: $table-caption-padding-y;
-  @include get-font-size("heading-small"); // OUDS mod
-  font-weight: $font-weight-bold; // OUDS mod
+  @include get-font-size("heading-small");
+  font-weight: $font-weight-bold;
   color: $table-caption-color;
   text-align: left;
-  -webkit-font-smoothing: antialiased;  // OUDS mod
-  -moz-osx-font-smoothing: grayscale;   // OUDS mod
-  text-rendering: optimizelegibility;   // OUDS mod
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
 }
 
 // 1. Removes font-weight bold by inheriting
@@ -564,8 +552,8 @@ textarea {
   line-height: inherit;
 
   /* rtl:remove */
-  letter-spacing: inherit; // OUDS mod
-  box-shadow: none; // OUDS mod: prevent native validation styles to apply
+  letter-spacing: inherit;
+  box-shadow: none;
 }
 
 // Remove the inheritance of text transform in Firefox
@@ -653,8 +641,7 @@ legend {
   padding: 0;
   margin-bottom: $legend-margin-bottom;
   font-weight: $legend-font-weight;
-  // OUDS mod: no line-height
-  @include get-font-size("body-large"); // OUDS mod: instead of `font-size: $legend-font-size`
+  @include get-font-size("body-large");
 
   + * {
     clear: left; // 2
@@ -693,7 +680,7 @@ legend {
 
 [type="search"] {
   -webkit-appearance: textfield; // 1
-  outline-offset: -#{$focus-visible-outer-offset}; // 2 // OUDS mod
+  outline-offset: -#{$focus-visible-outer-offset}; // 2
 
   // 3. Better affordance and consistent appearance for search cancel button
   &::-webkit-search-cancel-button {
@@ -776,7 +763,6 @@ progress {
   display: none !important;
 }
 
-// OUDS mod
 // Selection
 ::selection {
   color: var(--#{$prefix}color-content-on-action-highlighted);
@@ -795,4 +781,3 @@ dialog,
   // custom prop fallback to mitigate Safari < 17.4 bug where the actual value is not applied correctly
   background-color: var(--#{$prefix}color-overlay-backdrop, $ouds-color-overlay-backdrop-light);
 }
-// End mod

@@ -10,7 +10,6 @@
     flex: 1 1 auto;
   }
 
-  // OUDS mod: rule slightly modified
   // Bring the hover, focused, and "active" buttons to the front to overlay
   // the borders properly
   > .btn-check:checked + .btn,
@@ -19,13 +18,10 @@
   > .btn.active {
     z-index: 1;
   }
-  // End mod
 
-  // OUDS mod
   &:focus-within {
     z-index: 1;
   }
-  // End mod
 }
 
 // Optional: Group multiple button groups together for a toolbar
@@ -42,13 +38,11 @@
 .btn-group {
   @include border-radius($border-radius);
 
-  // OUDS mod: rule slightlty modified
   // Prevent double borders when buttons are next to each other
   > :not(.btn-check:first-child) + .btn:not(.btn-toggle),
   > .btn-group:not(:first-child) {
     margin-left: calc(-1 * #{$btn-border-width});
   }
-  // End mod
 
   // Reset rounded corners
   > .btn:not(:last-child):not(.dropdown-toggle),
@@ -67,7 +61,6 @@
     @include border-start-radius(0);
   }
 
-  // OUDS mod
   > [class*="btn-outline-"]:not(:last-of-type) {
     border-right-width: 0;
 
@@ -88,27 +81,21 @@
       }
     }
   }
-  // End mod
 }
 
 // Sizing
 //
 // Remix the default button sizing classes into new ones for easier manipulation.
 
-// OUDS mod: no .btn-group-sm > .btn
-// OUDS mod: no .btn-group-lg > .btn
-
-
 //
 // Split button dropdowns
 //
 
 .dropdown-toggle-split {
-  min-width: calc($dropdown-padding-x * 2 + #{$caret-width} * 2); // OUDS mod
-  padding-right: calc($dropdown-padding-x - $btn-border-width); // OUDS mod
-  padding-left: calc($dropdown-padding-x - $btn-border-width); // OUDS mod
+  min-width: calc($dropdown-padding-x * 2 + #{$caret-width} * 2);
+  padding-right: calc($dropdown-padding-x - $btn-border-width);
+  padding-left: calc($dropdown-padding-x - $btn-border-width);
 
-  // OUDS mod
   .btn-group:not(.dropstart) &,
   .dropstart & ~ .btn {
     &:not(:hover):not(:focus):not(:active):not(.show) {
@@ -146,7 +133,6 @@
     color: $ouds-color-content-brand-primary;
     background-color: currentcolor;
   }
-  // End mod
 
   &::after,
   .dropup &::after,
@@ -158,8 +144,6 @@
     margin-right: 0;
   }
 }
-
-// OUDS mod: no .btn-sm, nor .btn-lg
 
 // The clickable button for toggling the menu
 // Set the same inset shadow as the :active state

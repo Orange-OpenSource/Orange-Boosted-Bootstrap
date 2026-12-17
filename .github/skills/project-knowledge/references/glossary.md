@@ -130,4 +130,3 @@ Reference glossary of project-specific terms. Consult when encountering unfamili
 | `core-sosh-` | Raw token prefix (Sosh brand) | `$core-sosh-color-magenta-500` |
 | `data-bs-` | Data attribute prefix for JS | `data-bs-toggle="modal"` |
 | `aria-` | ARIA attribute prefix | `aria-expanded` |
-| `// OUDS mod:` | Comment marking Bootstrap deviation | |

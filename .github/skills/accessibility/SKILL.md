@@ -42,7 +42,7 @@ description: 'WCAG 2.2 accessibility rules for OUDS Web. Use this skill when cre
 | Text | 7:1 | 4.5:1 |
 | UI components | 4.5:1 | 3:1 |
 
-When AA fallback needed: use larger/bolder text, redundant visual cues (never color alone), document with `// OUDS mod: AA fallback — [reason]`.
+When AA fallback needed: use larger/bolder text, redundant visual cues (never color alone), document with `// AA fallback: [reason]`.
 
 ---
 

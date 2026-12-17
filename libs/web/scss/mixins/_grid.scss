@@ -67,7 +67,7 @@
 
 @mixin make-grid-columns($columns: $grid-columns, $gutter: $grid-gutter-width, $breakpoints: $grid-breakpoints) {
   @each $breakpoint in map-keys($breakpoints) {
-    // OUDS mod: use breakpoint prefixes instead of infixes
+    // use breakpoint prefixes instead of infixes
     $breakpoint-prefix: breakpoint-prefix($breakpoint, $breakpoints);
 
     @include media-breakpoint-up($breakpoint, $breakpoints) {
@@ -112,15 +112,15 @@
       // Gutters
       //
       // Make use of `.g-*`, `.gx-*` or `.gy-*` utilities to change spacing between the columns.
-      @each $key, $value in $ouds-dimension-space-fixed { // OUDS mod: use `$ouds-dimension-space-fixed` instead of `$gutters`
+      @each $key, $value in $ouds-dimension-space-fixed {
         .#{$breakpoint-prefix}g-#{$key},
         .#{$breakpoint-prefix}gx-#{$key} {
-          --#{$prefix}gutter-x: #{$value if($enable-important-utilities, !important, null)}; // OUDS mod: `$enable-important-utilities` check is added
+          --#{$prefix}gutter-x: #{$value if($enable-important-utilities, !important, null)}; // `$enable-important-utilities` check is added
         }
 
         .#{$breakpoint-prefix}g-#{$key},
         .#{$breakpoint-prefix}gy-#{$key} {
-          --#{$prefix}gutter-y: #{$value if($enable-important-utilities, !important, null)}; // OUDS mod: `$enable-important-utilities` check is added
+          --#{$prefix}gutter-y: #{$value if($enable-important-utilities, !important, null)}; // `$enable-important-utilities` check is added
         }
       }
 
@@ -174,12 +174,12 @@
         @each $key, $value in $gutters {
           .g#{$infix}-#{$key},
           .gx#{$infix}-#{$key} {
-            --#{$prefix}gutter-x: #{$value if($enable-important-utilities, !important, null)}; // OUDS mod: `$enable-important-utilities` check is added
+            --#{$prefix}gutter-x: #{$value if($enable-important-utilities, !important, null)}; // `$enable-important-utilities` check is added
           }
 
           .g#{$infix}-#{$key},
           .gy#{$infix}-#{$key} {
-            --#{$prefix}gutter-y: #{$value if($enable-important-utilities, !important, null)}; // OUDS mod: `$enable-important-utilities` check is added
+            --#{$prefix}gutter-y: #{$value if($enable-important-utilities, !important, null)}; // `$enable-important-utilities` check is added
           }
         }
       }
@@ -188,7 +188,7 @@
 }
 
 @mixin make-cssgrid($columns: $grid-columns, $breakpoints: $grid-breakpoints) {
-  // OUDS mod: use breakpoint prefixes instead of infixes
+  // use breakpoint prefixes instead of infixes
   @each $breakpoint in map-keys($breakpoints) {
     $breakpoint-prefix: breakpoint-prefix($breakpoint, $breakpoints);
 
@@ -230,5 +230,4 @@
       }
     }
   }
-  // End mod
 }

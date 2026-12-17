@@ -1,12 +1,10 @@
 $prefix: bs-;
 $enable-important-utilities: false;
 
-// OUDS mod
 @import "../../config";
 @import "../../functions"; // Added because needed by "variables"
 @import "../../../packages/orange/scss/tokens";
 @import "../../variables"; // Added to avoid undefined variable error like `$white`
-// End mod
 @import "../../mixins/utilities";
 
 @mixin test-generate-utility($params...) {

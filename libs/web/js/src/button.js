@@ -33,7 +33,7 @@ class Button extends BaseComponent {
 
   // Public
   toggle() {
-    // OUDS mod: Determine current pressed state from aria-pressed attribute if present or active class as a fallback
+    // Determine current pressed state from aria-pressed attribute if present or active class as a fallback
     const ariaPressed = this._element.getAttribute('aria-pressed')
     const hasActiveClass = this._element.classList.contains(CLASS_NAME_ACTIVE)
 

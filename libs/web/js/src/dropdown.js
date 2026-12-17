@@ -71,7 +71,7 @@ const Default = {
   autoClose: true,
   boundary: 'clippingParents',
   display: 'dynamic',
-  offset: [0, 0], // OUDS mod
+  offset: [0, 0],
   popperConfig: null,
   reference: 'toggle'
 }

@@ -1,4 +1,3 @@
-// OUDS mod
 @each $weight, $url in $custom-font-cdn-urls {
   @font-face {
     font-family: $custom-font-name;
@@ -34,10 +33,9 @@
 }
 
 // Note that some of the following variables in `#{$ouds-root-selector}, [data-bs-theme="light"]` could be extracted into `#{$ouds-root-selector}` only selector since they are not modified by other color modes!
-// End mod
 
-@include color-mode(light, true) { // OUDS mod: instead of `:root, [data-bs-theme="light"]`
-  color-scheme: light; // OUDS mod
+@include color-mode(light, true) {
+  color-scheme: light;
 
   // Note: Custom variable values only support SassScript inside `#{}`.
 
@@ -78,11 +76,9 @@
     --#{$prefix}black-rgb: #{to-rgb($black)};
   }
 
-  // OUDS mod
   @each $icon, $svg in $svg-as-custom-props {
     --#{$prefix}#{$icon}: #{escape-svg($svg)};
   }
-  // End mod
 
   // Fonts
 
@@ -92,7 +88,6 @@
   --#{$prefix}font-monospace: #{inspect($font-family-monospace)};
   --#{$prefix}gradient: #{$gradient};
 
-  // OUDS mod
   // scss-docs-start root-font-variables-ouds
   --#{$prefix}font-size-display-large: #{px-to-rem($ouds-font-size-display-large-mobile)};
   --#{$prefix}font-size-display-medium: #{px-to-rem($ouds-font-size-display-medium-mobile)};
@@ -251,7 +246,6 @@
     --#{$prefix}font-max-width-boxed-text: #{px-to-rem($ouds-size-max-width-boxed-text-desktop)};
   }
   // scss-docs-end root-font-variables-ouds
-  // End mod
 
   // Root and body
   // scss-docs-start root-body-variables
@@ -262,7 +256,7 @@
   --#{$prefix}body-font-size: #{$font-size-base};
   --#{$prefix}body-font-weight: #{$font-weight-base};
   --#{$prefix}body-line-height: #{$line-height-base};
-  --#{$prefix}body-letter-spacing: #{$letter-spacing-base}; // OUDS mod
+  --#{$prefix}body-letter-spacing: #{$letter-spacing-base};
   @if $body-text-align != null {
     --#{$prefix}body-text-align: #{$body-text-align};
   }
@@ -316,7 +310,6 @@
   }
   // scss-docs-end root-border-var-ouds
 
-  // OUDS mod
   // scss-docs-start root-space-scaled-var-ouds
   --#{$prefix}space-scaled-none: #{$ouds-space-scaled-none-mobile};
   --#{$prefix}space-scaled-3xsmall: #{$ouds-space-scaled-3xsmall-mobile};
@@ -427,7 +420,6 @@
     --#{$prefix}icon-large-with-body-small: #{px-to-rem($ouds-size-icon-with-body-small-size-large-desktop)};
   }
   // scss-docs-end root-size-scaled-var-ouds
-  // End mod
 
   // scss-docs-start root-border-var
   @if $enable-bootstrap-compatibility {
@@ -464,18 +456,15 @@
   }
   // scss-docs-end root-form-validation-variables
 
-  --#{$prefix}form-color-disabled-filter: #{$form-color-disabled-filter}; // OUDS mod
-  --#{$prefix}form-select-indicator: #{$form-select-indicator}; // OUDS mod
-  --#{$prefix}form-select-disabled-indicator: #{$form-select-disabled-indicator}; // OUDS mod
+  --#{$prefix}form-color-disabled-filter: #{$form-color-disabled-filter};
+  --#{$prefix}form-select-indicator: #{$form-select-indicator};
+  --#{$prefix}form-select-disabled-indicator: #{$form-select-disabled-indicator};
 
-  // OUDS mod
   // Table-specific styles
   --#{$prefix}table-active-bg-factor: #{$table-active-bg-factor};
   --#{$prefix}table-hover-bg-factor: #{$table-hover-bg-factor};
   --#{$prefix}table-striped-bg-factor: #{$table-striped-bg-factor};
-  // End mod
 
-  // OUDS mod
   // Grid specific spacings
   @each $breakpoint, $gutter in $grid-gutter-widths {
     @include media-breakpoint-up($breakpoint) {
@@ -487,7 +476,6 @@
       --#{$prefix}grid-margin: #{$container-fluid-marg};
     }
   }
-  // End mod
 }
 
 @if $enable-dark-mode {
@@ -514,7 +502,6 @@
       --#{$prefix}tertiary-bg: #{$body-tertiary-bg-dark};
       --#{$prefix}tertiary-bg-rgb: #{to-rgb($body-tertiary-bg-dark)};
 
-      // OUDS mod
       @each $color, $value in $theme-colors-dark {
         --#{$prefix}#{$color}: #{$value};
       }
@@ -522,7 +509,6 @@
       @each $color, $value in $theme-colors-rgb-dark {
         --#{$prefix}#{$color}-rgb: #{$value};
       }
-      // End mod
 
       @each $color, $value in $theme-colors-text-dark {
         --#{$prefix}#{$color}-text-emphasis: #{$value};
@@ -553,7 +539,7 @@
       --#{$prefix}border-color-translucent: #{$border-color-translucent-dark};
     }
 
-    --#{$prefix}focus-ring-color: #{$focus-ring-color-dark}; // OUDS mod
+    --#{$prefix}focus-ring-color: #{$focus-ring-color-dark};
 
     @if $enable-bootstrap-compatibility {
       --#{$prefix}form-valid-color: #{$form-valid-color-dark};
@@ -561,16 +547,14 @@
       --#{$prefix}form-invalid-color: #{$form-invalid-color-dark};
       --#{$prefix}form-invalid-border-color: #{$form-invalid-border-color-dark};
     }
-    --#{$prefix}form-select-indicator: #{$form-select-indicator-dark}; // OUDS mod
-    --#{$prefix}form-select-disabled-indicator: #{$form-select-disabled-indicator-dark}; // OUDS mod
+    --#{$prefix}form-select-indicator: #{$form-select-indicator-dark};
+    --#{$prefix}form-select-disabled-indicator: #{$form-select-disabled-indicator-dark};
     --#{$prefix}form-color-disabled-filter: #{$form-color-disabled-filter-dark};
 
-    // OUDS mod
     // Table-specific styles
     --#{$prefix}table-active-bg-factor: #{$table-active-bg-factor-dark};
     --#{$prefix}table-hover-bg-factor: #{$table-hover-bg-factor-dark};
     --#{$prefix}table-striped-bg-factor: #{$table-striped-bg-factor-dark};
-    // End mod
     // scss-docs-end root-dark-mode-vars
   }
 }

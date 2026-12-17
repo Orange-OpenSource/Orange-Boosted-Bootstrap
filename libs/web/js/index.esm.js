@@ -11,9 +11,9 @@ export { default as Carousel } from './src/carousel.js'
 export { default as Collapse } from './src/collapse.js'
 export { default as Dropdown } from './src/dropdown.js'
 export { default as Offcanvas } from './src/offcanvas.js'
-export { default as OrangeNavbar } from './src/orange-navbar.js' // OUDS mod
+export { default as OrangeNavbar } from './src/orange-navbar.js'
 export { default as Popover } from './src/popover.js'
-export { default as QuantitySelector } from './src/quantity-selector.js' // OUDS mod
+export { default as QuantitySelector } from './src/quantity-selector.js'
 export { default as ScrollSpy } from './src/scrollspy.js'
 export { default as Tab } from './src/tab.js'
 export { default as Toast } from './src/toast.js'

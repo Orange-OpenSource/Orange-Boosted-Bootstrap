@@ -28,7 +28,6 @@
   margin-bottom: $spacer;
   vertical-align: $table-cell-vertical-align;
 
-  // OUDS mod
   //// Only rows have border
   //// Set line-height everywhere
 
@@ -63,7 +62,6 @@
   > tbody > th {
     font-weight: $font-weight-normal;
   }
-  // End mod
 
   > tbody {
     vertical-align: inherit;
@@ -73,7 +71,6 @@
     vertical-align: bottom;
   }
 
-  // OUDS mod
   // When using checkboxes in the first column, force width to ensure correct spacing on this column
   tr > *:has(.control-item-indicator[type="checkbox"]:not([role="switch"]), .control-item-indicator[type="radio"]) {
     width: 1%;
@@ -107,7 +104,6 @@
       vertical-align: middle;
     }
   }
-  // End mod
 }
 
 .table-group-divider {
@@ -119,12 +115,8 @@
 //
 
 .caption-bottom {
-  caption-side: bottom; // OUDS mod
+  caption-side: bottom;
 }
-
-// OUDS mod: no .table-bordered
-
-// OUDS mod: no .table-borderless
 
 // Zebra-striping
 //

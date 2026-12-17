@@ -8,7 +8,7 @@
   flex-wrap: wrap; // For form validation feedback
   align-items: stretch;
   width: 100%;
-  background-color: transparent; // OUDS mod
+  background-color: transparent;
 
   > .form-control,
   > .form-select,
@@ -72,7 +72,7 @@
 .input-group-lg > .btn {
   padding: $input-padding-y-lg $input-padding-x-lg;
   font-size: $input-font-size-lg;
-  line-height: var(--#{$prefix}font-line-height-body-large); // OUDS mod
+  line-height: var(--#{$prefix}font-line-height-body-large);
   @include border-radius($input-border-radius-lg);
 }
 
@@ -82,7 +82,7 @@
 .input-group-sm > .btn {
   padding: $input-padding-y-sm $input-padding-x-sm;
   font-size: $input-font-size-sm;
-  line-height: $line-height-sm; // OUDS mod
+  line-height: $line-height-sm;
   @include border-radius($input-border-radius-sm);
 }
 

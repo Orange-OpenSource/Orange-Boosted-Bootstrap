@@ -33,7 +33,7 @@ const CLASS_NAME_ACTIVE = 'active'
 
 const SELECTOR_DATA_SPY = '[data-bs-spy="scroll"]'
 const SELECTOR_TARGET_LINKS = '[href]'
-// OUDS mod @todo https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap/issues/3711
+// @todo https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap/issues/3711
 // we set these to ul and a to handle our TOC structure but for the final ScrollSpy
 // we should determine what is the best way to handle this
 const SELECTOR_NAV_LIST_GROUP = 'ul, .nav, .list-group'

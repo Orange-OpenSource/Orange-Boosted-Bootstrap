@@ -1,11 +1,4 @@
 .breadcrumb {
-  // scss-docs-start breadcrumb-css-vars
-  // OUDS mod: no breadcrumb-color, breadcrumb-padding-x, breadcrumb-padding-y, breadcrumb-margin-bottom, breadcrumb-font-size, breadcrumb-font-weight, breadcrumb-bg, breadcrumb-border-radius, breadcrumb-item-padding-x, breadcrumb-item-active-color
-
-  // Additional OUDS variables
-  // End mod
-  // scss-docs-end breadcrumb-css-vars
-
   @include list-unstyled();
   display: flex;
   @include get-font-size("label-medium");
@@ -32,7 +25,6 @@
       /* rtl:raw:
     transform: scaleX(-1);
     */
-      // End mod
     }
 
     a {

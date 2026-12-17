@@ -1,5 +1,3 @@
-// OUDS mod: no `.bd-gutter`
-
 .bd-layout {
   @include media-breakpoint-up(lg) {
     display: grid;
@@ -17,7 +15,6 @@
   grid-area: main;
 
   @include media-breakpoint-down(lg) {
-    // OUDS mod: no max-width
     margin-inline: auto;
   }
 

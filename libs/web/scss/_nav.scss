@@ -19,12 +19,12 @@
   padding-left: 0;
   margin-bottom: 0;
   list-style: none;
-  background-color: transparent; // OUDS mod
+  background-color: transparent;
 }
 
 .nav-link {
-  display: flex; // OUDS mod: instead of `block`
-  align-items: center; // OUDS mod
+  display: flex;
+  align-items: center;
   padding: var(--#{$prefix}nav-link-padding-y) var(--#{$prefix}nav-link-padding-x);
   font-size: var(--#{$prefix}nav-link-font-size);
   font-weight: var(--#{$prefix}nav-link-font-weight);
@@ -34,14 +34,13 @@
   border: 0;
   @include transition($nav-link-transition);
 
-  // OUDS mod: handle focus differently
   &:hover {
     color: var(--#{$prefix}nav-link-hover-color);
     text-decoration: if($link-hover-decoration == underline, none, null);
   }
 
   &:focus-visible {
-    z-index: $focus-visible-zindex; // OUDS mod: make sure the focused nav link is displayed over its next sibling
+    z-index: $focus-visible-zindex;
   }
 
   // Disabled state lightens text
@@ -62,10 +61,10 @@
   --#{$prefix}nav-tabs-border-width: #{$nav-tabs-border-width};
   --#{$prefix}nav-tabs-border-color: #{$nav-tabs-border-color};
   --#{$prefix}nav-tabs-border-radius: #{$nav-tabs-border-radius};
-  --#{$prefix}nav-tabs-link-padding-x: #{$nav-tabs-link-padding-x}; // OUDS mod
-  --#{$prefix}nav-tabs-link-hover-color: #{$nav-tabs-link-hover-color}; // OUDS mod
-  --#{$prefix}nav-tabs-link-hover-bg: #{$nav-tabs-link-hover-bg}; // OUDS mod
-  --#{$prefix}nav-tabs-link-border-width: var(--#{$prefix}nav-tabs-border-width) var(--#{$prefix}nav-tabs-border-width) 0; // OUDS mod
+  --#{$prefix}nav-tabs-link-padding-x: #{$nav-tabs-link-padding-x};
+  --#{$prefix}nav-tabs-link-hover-color: #{$nav-tabs-link-hover-color};
+  --#{$prefix}nav-tabs-link-hover-bg: #{$nav-tabs-link-hover-bg};
+  --#{$prefix}nav-tabs-link-border-width: var(--#{$prefix}nav-tabs-border-width) var(--#{$prefix}nav-tabs-border-width) 0;
   --#{$prefix}nav-tabs-link-hover-border-color: #{$nav-tabs-link-hover-border-color};
   --#{$prefix}nav-tabs-link-active-color: #{$nav-tabs-link-active-color};
   --#{$prefix}nav-tabs-link-active-bg: #{$nav-tabs-link-active-bg};
@@ -74,25 +73,22 @@
 
   border-bottom: var(--#{$prefix}nav-tabs-border-width) solid var(--#{$prefix}nav-tabs-border-color);
 
-  // OUDS mod: margins between tabs on bigger screen
   @include media-breakpoint-up(lg) {
     .nav-item + .nav-item {
       margin-left: var(--#{$prefix}nav-link-padding-y);
     }
   }
-  // End mod
 
   .nav-link {
-    padding: calc(1rem - var(--#{$prefix}nav-tabs-border-width)) calc(var(--#{$prefix}nav-tabs-link-padding-x) - var(--#{$prefix}nav-tabs-border-width)); // OUDS mod: instead of calc(-1 * var(--#{$prefix}nav-tabs-border-width));
+    padding: calc(1rem - var(--#{$prefix}nav-tabs-border-width)) calc(var(--#{$prefix}nav-tabs-link-padding-x) - var(--#{$prefix}nav-tabs-border-width));
     margin-bottom: calc(-1 * var(--#{$prefix}nav-tabs-border-width));
     border: var(--#{$prefix}nav-tabs-border-width) solid transparent;
-    border-width: var(--#{$prefix}nav-tabs-link-border-width); // OUDS mod
+    border-width: var(--#{$prefix}nav-tabs-link-border-width);
     @include border-top-radius(var(--#{$prefix}nav-tabs-border-radius));
 
-    // OUDS mod: no focus
     &:hover {
-      color: var(--#{$prefix}nav-tabs-link-hover-color); // OUDS mod
-      background-color: var(--#{$prefix}nav-tabs-link-hover-bg); // OUDS mod
+      color: var(--#{$prefix}nav-tabs-link-hover-color);
+      background-color: var(--#{$prefix}nav-tabs-link-hover-bg);
       // Prevents active .nav-link tab overlapping focus outline of previous/next .nav-link
       isolation: isolate;
       border-color: var(--#{$prefix}nav-tabs-link-hover-border-color);
@@ -120,15 +116,15 @@
 
 .nav-pills {
   // scss-docs-start nav-pills-css-vars
-  --#{$prefix}nav-pills-padding-x: #{$nav-pills-padding-x}; // OUDS mod
+  --#{$prefix}nav-pills-padding-x: #{$nav-pills-padding-x};
   --#{$prefix}nav-pills-border-radius: #{$nav-pills-border-radius};
   --#{$prefix}nav-pills-link-active-color: #{$nav-pills-link-active-color};
   --#{$prefix}nav-pills-link-active-bg: #{$nav-pills-link-active-bg};
   // scss-docs-end nav-pills-css-vars
 
   .nav-link {
-    padding-right: var(--#{$prefix}nav-pills-padding-x); // OUDS mod
-    padding-left: var(--#{$prefix}nav-pills-padding-x); // OUDS mod
+    padding-right: var(--#{$prefix}nav-pills-padding-x);
+    padding-left: var(--#{$prefix}nav-pills-padding-x);
     @include border-radius(var(--#{$prefix}nav-pills-border-radius));
   }
 
@@ -138,11 +134,9 @@
     @include gradient-bg(var(--#{$prefix}nav-pills-link-active-bg));
   }
 
-  // OUDS mod
   .nav-item + .nav-item {
     margin-left: calc(var(--#{$prefix}nav-link-padding-y) * .5);
   }
-  // End mod
 }
 
 //
@@ -153,29 +147,28 @@
   // scss-docs-start nav-underline-css-vars
   --#{$prefix}nav-underline-gap: #{$nav-underline-gap};
   --#{$prefix}nav-underline-border-width: #{$nav-underline-border-width};
-  --#{$prefix}nav-underline-border-color: #{$nav-underline-border-color}; // OUDS mod
-  --#{$prefix}nav-underline-border-radius: #{$nav-underline-border-radius}; // OUDS mod
-  --#{$prefix}nav-underline-link-padding-x: #{$nav-underline-link-padding-x}; // OUDS mod
-  --#{$prefix}nav-underline-link-hover-color: #{$nav-underline-link-hover-color}; // OUDS mod
-  --#{$prefix}nav-underline-link-hover-bg: transparent; // OUDS mod
-  --#{$prefix}nav-underline-link-border-width: #{$nav-underline-link-border-width}; // OUDS mod
-  --#{$prefix}nav-underline-link-hover-border-color: transparent; // OUDS mod
+  --#{$prefix}nav-underline-border-color: #{$nav-underline-border-color};
+  --#{$prefix}nav-underline-border-radius: #{$nav-underline-border-radius};
+  --#{$prefix}nav-underline-link-padding-x: #{$nav-underline-link-padding-x};
+  --#{$prefix}nav-underline-link-hover-color: #{$nav-underline-link-hover-color};
+  --#{$prefix}nav-underline-link-hover-bg: transparent;
+  --#{$prefix}nav-underline-link-border-width: #{$nav-underline-link-border-width};
+  --#{$prefix}nav-underline-link-hover-border-color: transparent;
   --#{$prefix}nav-underline-link-active-color: #{$nav-underline-link-active-color};
-  --#{$prefix}nav-underline-link-active-bg: #{$nav-underline-link-active-bg}; // OUDS mod
-  --#{$prefix}nav-underline-link-active-border-color: #{$nav-underline-link-active-border-color}; // OUDS mod
+  --#{$prefix}nav-underline-link-active-bg: #{$nav-underline-link-active-bg};
+  --#{$prefix}nav-underline-link-active-border-color: #{$nav-underline-link-active-border-color};
   // scss-docs-end nav-underline-css-vars
 
   gap: var(--#{$prefix}nav-underline-gap);
-  border-bottom: var(--#{$prefix}nav-underline-border-width) solid var(--#{$prefix}nav-underline-border-color); // OUDS mod
+  border-bottom: var(--#{$prefix}nav-underline-border-width) solid var(--#{$prefix}nav-underline-border-color);
 
-  // OUDS mod
   // Bigger gap between elements from lg breakpoint
   @include media-breakpoint-up(lg) {
     --#{$prefix}nav-underline-gap: #{$nav-underline-gap-lg};
   }
 
   .nav-link {
-    padding: calc(1rem - var(--#{$prefix}nav-underline-border-width)) calc(var(--#{$prefix}nav-underline-link-padding-x) - var(--#{$prefix}nav-underline-border-width)); // OUDS mod
+    padding: calc(1rem - var(--#{$prefix}nav-underline-border-width)) calc(var(--#{$prefix}nav-underline-link-padding-x) - var(--#{$prefix}nav-underline-border-width));
     margin-bottom: calc(-1 * var(--#{$prefix}nav-underline-border-width));
     border: var(--#{$prefix}nav-underline-border-width) solid transparent;
     border-width: var(--#{$prefix}nav-underline-link-border-width);
@@ -196,7 +189,6 @@
     background-color: var(--#{$prefix}nav-underline-link-active-bg);
     border-color: var(--#{$prefix}nav-underline-link-active-border-color);
   }
-  // End mod
 }
 
 
@@ -234,7 +226,6 @@
 // Hide tabbable panes to start, show them when `.active`
 
 .tab-content {
-  // OUDS mod
   // scss-docs-start tab-content-css-vars
   --#{$prefix}tab-content-padding-y: #{$spacer};
   --#{$prefix}tab-content-padding-x: #{calc($nav-tabs-link-padding-x - var(--#{$prefix}tab-content-border-width))};
@@ -246,18 +237,15 @@
   background-color: transparent;
   border: var(--#{$prefix}tab-content-border-width) solid var(--#{$prefix}tab-content-border-color);
   border-top: 0;
-  // End mod
 
   > .tab-pane {
     display: none;
   }
 
-  // OUDS mod
   > .tab-pane-with-nested-tab {
     display: none;
     margin: calc(-1 * var(--#{$prefix}tab-content-padding-y)) calc(-1 * var(--#{$prefix}tab-content-padding-x));
   }
-  // End mod
 
   > .active {
     display: block;

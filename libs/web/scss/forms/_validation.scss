@@ -6,7 +6,7 @@
 // server-side validation.
 
 // scss-docs-start form-validation-states-loop
-@if $enable-bootstrap-compatibility { // OUDS mod
+@if $enable-bootstrap-compatibility {
   @each $state, $data in $form-validation-states {
     @include form-validation-state($state, $data...);
   }

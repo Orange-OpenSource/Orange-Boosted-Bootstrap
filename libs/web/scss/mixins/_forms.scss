@@ -15,13 +15,13 @@
   }
 }
 
-// OUDS mod: no .#{$state}-tooltip, so no need for `$tooltip-*` args
+// no .#{$state}-tooltip, so no need for `$tooltip-*` args
 @mixin form-validation-state($state, $color, $icon, $border-color: $color) {
-  // OUDS mod: valid ≠ invalid
+  // valid ≠ invalid
   @if $state == "valid" {
     .#{$state}-feedback {
       display: none;
-      @extend .visually-hidden; // OUDS mod: Do not visually display .valid-feedback
+      @extend .visually-hidden; // Do not visually display .valid-feedback
     }
 
     @if $enable-validation-icons {
@@ -60,12 +60,11 @@
       margin-top: $form-feedback-margin-top;
       font-size: $form-feedback-font-size;
       font-style: $form-feedback-font-style;
-      font-weight: $font-weight-bold; // OUDS mod
-      line-height: $form-feedback-line-height; // OUDS mod
-      color: $form-feedback-color; // OUDS mod
-      background-color: transparent; // OUDS mod
+      font-weight: $font-weight-bold;
+      line-height: $form-feedback-line-height;
+      color: $form-feedback-color;
+      background-color: transparent;
 
-      // OUDS mod: status should not rely on color only
       @if $enable-validation-icons {
         &::before {
           flex-shrink: 0;
@@ -79,12 +78,10 @@
       }
     }
 
-    // OUDS mod: no .#{$state}-tooltip
-
     @include form-validation-state-selector($state) {
       ~ .#{$state}-feedback,
       ~ .#{$state}-tooltip {
-        display: flex; // OUDS mod
+        display: flex;
       }
     }
 
@@ -92,22 +89,13 @@
       @include form-validation-state-selector($state) {
         border-color: $border-color;
 
-        // OUDS mod: validation icon in .*-feedback
-
-        // OUDS mod: no box-shadow
-
-        // OUDS mod: focus styles don't match validation state
-
-        // OUDS mod: apply focus mixin to allow sufficient contrast between error field focused and non focused
         &:focus {
           @include focus-visible();
           border-color: $border-color !important; // stylelint-disable-line declaration-no-important
         }
-        // End mod
       }
     }
 
-    // OUDS mod: Change border-color when on error for form element QuantitySelector
     .quantity-selector .form-control {
       @include form-validation-state-selector($state) {
         // stylelint-disable-next-line scss/selector-no-redundant-nesting-selector
@@ -116,32 +104,20 @@
         }
       }
     }
-    // End mod
-
-    // OUDS mod: no icon in background for textarea
 
     .form-select {
       @include form-validation-state-selector($state) {
         border-color: $border-color;
 
-        // OUDS mod: no icon in background
-
-        // OUDS mod: no box-shadow
-
-        // OUDS mod: focus styles don't match validation state
-
-        // OUDS mod: apply focus mixin to allow sufficient contrast between error field focused and non focused
         &:focus {
           @include focus-visible();
           border-color: $border-color !important; // stylelint-disable-line declaration-no-important
         }
-        // End mod
       }
     }
 
-    // OUDS mod no form-check-inline
   }
-  // End mod
+
   .input-group {
     > .form-control:not(:focus),
     > .form-select:not(:focus),

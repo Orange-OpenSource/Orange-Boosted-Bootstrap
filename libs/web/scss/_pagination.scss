@@ -2,11 +2,11 @@
   // scss-docs-start pagination-css-vars
   --#{$prefix}pagination-padding-x: #{$pagination-padding-x};
   --#{$prefix}pagination-padding-y: #{$pagination-padding-y};
-  --#{$prefix}pagination-padding-end: #{$pagination-padding-end}; // OUDS mod
-  --#{$prefix}pagination-margin-y: #{$pagination-margin-y}; // OUDS mod
-  --#{$prefix}pagination-margin-x-first-last: #{$pagination-margin-x-first-last}; // OUDS mod
+  --#{$prefix}pagination-padding-end: #{$pagination-padding-end};
+  --#{$prefix}pagination-margin-y: #{$pagination-margin-y};
+  --#{$prefix}pagination-margin-x-first-last: #{$pagination-margin-x-first-last};
   --#{$prefix}pagination-font-size: #{$pagination-font-size};
-  --#{$prefix}pagination-font-weight: #{$font-weight-bold}; // OUDS mod
+  --#{$prefix}pagination-font-weight: #{$font-weight-bold};
   --#{$prefix}pagination-color: #{$pagination-color};
   --#{$prefix}pagination-bg: #{$pagination-bg};
   --#{$prefix}pagination-border-width: #{$pagination-border-width};
@@ -15,46 +15,42 @@
   --#{$prefix}pagination-hover-color: #{$pagination-hover-color};
   --#{$prefix}pagination-hover-bg: #{$pagination-hover-bg};
   --#{$prefix}pagination-hover-border-color: #{$pagination-hover-border-color};
-  // OUDS mod: no --#{$prefix}pagination-focus-color
-  // OUDS mod: no --#{$prefix}pagination-focus-bg
-  // OUDS mod: no --#{$prefix}pagination-focus-box-shadow
   --#{$prefix}pagination-active-color: #{$pagination-active-color};
   --#{$prefix}pagination-active-bg: #{$pagination-active-bg};
   --#{$prefix}pagination-active-border-color: #{$pagination-active-border-color};
-  --#{$prefix}pagination-active-item-color: #{$pagination-active-item-color}; // OUDS mod
-  --#{$prefix}pagination-active-item-bg: #{$pagination-active-item-bg}; // OUDS mod
-  --#{$prefix}pagination-active-item-border-color: #{$pagination-active-item-border}; // OUDS mod
+  --#{$prefix}pagination-active-item-color: #{$pagination-active-item-color};
+  --#{$prefix}pagination-active-item-bg: #{$pagination-active-item-bg};
+  --#{$prefix}pagination-active-item-border-color: #{$pagination-active-item-border};
   --#{$prefix}pagination-disabled-color: #{$pagination-disabled-color};
   --#{$prefix}pagination-disabled-bg: #{$pagination-disabled-bg};
   --#{$prefix}pagination-disabled-border-color: #{$pagination-disabled-border-color};
-  --#{$prefix}pagination-icon: #{$pagination-icon}; // OUDS mod
-  --#{$prefix}pagination-icon-size: #{$pagination-icon-size}; // OUDS mod
-  --#{$prefix}pagination-icon-width: #{$pagination-icon-width}; // OUDS mod
-  --#{$prefix}pagination-icon-height: #{$pagination-icon-height}; // OUDS mod
+  --#{$prefix}pagination-icon: #{$pagination-icon};
+  --#{$prefix}pagination-icon-size: #{$pagination-icon-size};
+  --#{$prefix}pagination-icon-width: #{$pagination-icon-width};
+  --#{$prefix}pagination-icon-height: #{$pagination-icon-height};
   // scss-docs-end pagination-css-vars
 
   display: flex;
   @include list-unstyled();
-  flex-wrap: if($pagination-margin-start == (-$pagination-border-width), null, wrap); // OUDS mod
-  margin: var(--#{$prefix}pagination-margin-y) 0; // OUDS mod
-  background-color: transparent; // OUDS mod
+  flex-wrap: if($pagination-margin-start == (-$pagination-border-width), null, wrap);
+  margin: var(--#{$prefix}pagination-margin-y) 0;
+  background-color: transparent;
 }
 
 .page-link {
   position: relative;
-  box-sizing: content-box; // OUDS mod
-  display: flex; // OUDS mod
-  align-items: center; // OUDS mod
-  justify-content: center; // OUDS mod
+  box-sizing: content-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: var(--#{$prefix}pagination-padding-y) var(--#{$prefix}pagination-padding-x);
   font-size: var(--#{$prefix}pagination-font-size);
-  font-weight: var(--#{$prefix}pagination-font-weight); // OUDS mod
+  font-weight: var(--#{$prefix}pagination-font-weight);
   color: var(--#{$prefix}pagination-color);
   text-decoration: if($link-decoration == none, null, none);
   background-color: var(--#{$prefix}pagination-bg);
   border: var(--#{$prefix}pagination-border-width) solid var(--#{$prefix}pagination-border-color);
   @include transition($pagination-transition);
-  // OUDS mod: embed icon as mask-image
   @include button-icon(
     var(--#{$prefix}pagination-icon),
     var(--#{$prefix}pagination-icon-size),
@@ -62,7 +58,6 @@
     $selector: ".page-item:first-child .page-link, .page-item:last-child .page-link",
     $position: calc(50% - 1px)
   );
-  // End mod
 
   &:hover {
     z-index: 2;
@@ -72,20 +67,17 @@
     border-color: var(--#{$prefix}pagination-hover-border-color);
   }
 
-  // OUDS mod: make sure the focused page link is displayed over its next sibling
+  // make sure the focused page link is displayed over its next sibling
   &:focus-visible {
     z-index: $focus-visible-zindex;
   }
-  // End mod
 
-  // OUDS mod
   &:active,
   &:active > & {
     color: var(--#{$prefix}pagination-active-item-color);
     background-color: var(--#{$prefix}pagination-active-item-bg);
     border-color: var(--#{$prefix}pagination-active-item-border-color);
   }
-  // End mod
 
   &.active,
   .active > & {
@@ -128,7 +120,6 @@
     }
   }
 
-  // OUDS mod
   &:first-child:not(.active) .page-link,
   &:last-child:not(.active) .page-link {
     border-color: currentcolor;
@@ -200,7 +191,6 @@
   @include media-breakpoint-up(xl) {
     @include pagination-max-items(12);
   }
-  // End mod
 }
 
 
@@ -208,4 +198,3 @@
 // Sizing
 //
 
-// OUDS mod: no pagination sizes

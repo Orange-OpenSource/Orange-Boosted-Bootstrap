@@ -7,15 +7,14 @@
 
 // Helpers
 @import "mixins/breakpoints";
-// OUDS mod: @import "mixins/color-mode"; is done inside the functions
 @import "mixins/color-scheme";
-@import "mixins/fonts"; // OUDS mod
+@import "mixins/fonts";
 @import "mixins/image";
 @import "mixins/resize";
 @import "mixins/visually-hidden";
 @import "mixins/reset-text";
 @import "mixins/text-truncate";
-@import "mixins/target-size"; // OUDS mod
+@import "mixins/target-size";
 @import "mixins/assistant";
 @import "mixins/loader";
 
@@ -35,7 +34,7 @@
 @import "mixins/box-shadow";
 @import "mixins/gradients";
 @import "mixins/transition";
-@import "mixins/focus"; // OUDS mod
+@import "mixins/focus";
 
 // Layout
 @import "mixins/container";
