@@ -79,14 +79,12 @@ describe('Carousel', () => {
       expect(carousel._interval).toBeNull()
     })
 
-    // OUDS mod
     it('should add class if `ride`!==`carousel`', () => {
       fixtureEl.innerHTML = '<div id="myCarousel" class="carousel slide" data-bs-ride="true"><ol class="carousel-indicators"></ol></div>'
 
       const carousel = new Carousel('#myCarousel')
       expect(carousel._element.classList).toContain('is-paused')
     })
-    // End mod
 
     it('should go to next item if right arrow key is pressed', () => {
       return new Promise(resolve => {
@@ -357,7 +355,6 @@ describe('Carousel', () => {
       })
     })
 
-    // OUDS mod
     it('should stay at the end when the next method is called and wrap is false', () => {
       return new Promise((resolve, reject) => {
         fixtureEl.innerHTML = [
@@ -554,7 +551,6 @@ describe('Carousel', () => {
       expect(buttonPlayPauselBySelector._element).toEqual(buttonPlayPauselEl)
       expect(buttonPlayPauselByElement._element).toEqual(buttonPlayPauselEl)
     })
-    // End mod
 
     it('should not add touch event listeners if touch = false', () => {
       fixtureEl.innerHTML = '<div></div>'
@@ -1153,7 +1149,6 @@ describe('Carousel', () => {
   })
 
   describe('pause', () => {
-    // OUDS mod
     it('should add paused class', () => {
       fixtureEl.innerHTML = [
         '<div id="myCarousel" class="carousel slide">',
@@ -1177,9 +1172,7 @@ describe('Carousel', () => {
       expect(carousel._interval).toBeFalsy()
       expect(carousel._element).toHaveClass('is-paused')
     })
-    // End mod
 
-    // OUDS mod: tests for Play/Pause button
     it('should add pause class on click on Play/Pause button when pause is on', () => {
       fixtureEl.innerHTML = [
         '<div id="myCarousel" class="carousel is-paused"></div>',
@@ -1495,7 +1488,6 @@ describe('Carousel', () => {
       expect(buttonPlayPauselEl.getAttribute('title')).toEqual('Pause Carousel')
       expect(buttonPlayPauselContentEl.innerHTML).toEqual('Pause Carousel')
     })
-    // End mod
 
     it('should trigger transitionend if the carousel have carousel-item-next or carousel-item-prev class, cause is sliding', () => {
       return new Promise(resolve => {
@@ -1527,7 +1519,6 @@ describe('Carousel', () => {
   })
 
   describe('cycle', () => {
-    // OUDS mod
     it('should remove the paused class', () => {
       fixtureEl.innerHTML = [
         '<div id="myCarousel" class="carousel slide">',
@@ -1548,7 +1539,6 @@ describe('Carousel', () => {
 
       expect(carousel._element).not.toHaveClass('is-paused')
     })
-    // End mod
 
     it('should set an interval', () => {
       fixtureEl.innerHTML = [
@@ -1629,7 +1619,6 @@ describe('Carousel', () => {
       expect(carousel._config.interval).toEqual(9385)
     })
 
-    // OUDS mod
     it('should set --bs-carousel-interval custom property on indicator if data-bs-interval is provided', () => {
       fixtureEl.innerHTML = [
         '<div id="myCarousel" class="carousel slide">',
@@ -1660,7 +1649,6 @@ describe('Carousel', () => {
 
       expect(secondIndicator.style.getPropertyValue('--bs-carousel-interval')).toEqual('9385ms')
     })
-    // End mod
   })
 
   describe('to', () => {

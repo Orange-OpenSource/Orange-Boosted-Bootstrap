@@ -47,9 +47,7 @@ const ScssProd = import.meta.env.PROD ? await import('@components/head/ScssProd.
 
 {robots && <meta name="robots" content={robots} />}
 
-<!-- OUDS mod -->
 <link rel="preload" href={getVersionedDocsPath('assets/img/ouds-web-sprite.svg')} as="image" type="image/svg+xml" />
-<!-- end mod -->
 
 <script is:inline src={getVersionedDocsPath('assets/js/color-modes.js')}></script>
 <script is:inline src={getVersionedDocsPath('assets/js/brand-picker.js')}></script>

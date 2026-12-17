@@ -188,7 +188,6 @@ class Collapse extends BaseComponent {
       this._element.classList.remove(CLASS_NAME_COLLAPSING)
       this._element.classList.add(CLASS_NAME_COLLAPSE)
 
-      // OUDS mod: Change the moment of the appliance of .collapsed
       for (const trigger of this._triggerArray) {
         const element = SelectorEngine.getElementFromSelector(trigger)
 
@@ -196,7 +195,6 @@ class Collapse extends BaseComponent {
           this._addAriaAndCollapsedClass([trigger], false)
         }
       }
-      // End mod
 
       EventHandler.trigger(this._element, EVENT_HIDDEN)
     }

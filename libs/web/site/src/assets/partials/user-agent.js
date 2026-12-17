@@ -10,10 +10,8 @@
  * For details, see https://creativecommons.org/licenses/by/3.0/.
  */
 
-// OUDS mod: Add userAgent on GitHub issues link
 export default () => {
   document.querySelectorAll('.add-user-agent').forEach(element => {
     element.href += `&user-agent=${encodeURIComponent(window.navigator.userAgent)}`
   })
 }
-// End mod

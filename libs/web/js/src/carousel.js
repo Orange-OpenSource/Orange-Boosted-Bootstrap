@@ -52,10 +52,10 @@ const CLASS_NAME_END = 'carousel-item-end'
 const CLASS_NAME_START = 'carousel-item-start'
 const CLASS_NAME_NEXT = 'carousel-item-next'
 const CLASS_NAME_PREV = 'carousel-item-prev'
-const CLASS_NAME_PAUSED = 'is-paused' // OUDS mod: used for progress indicators
-const CLASS_NAME_DONE = 'is-done' // OUDS mod: used for progress indicators
-const CLASS_NAME_PAUSE = 'pause' // OUDS mod: used for pause button
-const CLASS_NAME_PLAY = 'play' // OUDS mod: used for play button
+const CLASS_NAME_PAUSED = 'is-paused'
+const CLASS_NAME_DONE = 'is-done'
+const CLASS_NAME_PAUSE = 'pause'
+const CLASS_NAME_PLAY = 'play'
 
 const SELECTOR_ACTIVE = '.active'
 const SELECTOR_ITEM = '.carousel-item'
@@ -64,16 +64,16 @@ const SELECTOR_ITEM_IMG = '.carousel-item img'
 const SELECTOR_INDICATORS = '.carousel-indicators'
 const SELECTOR_DATA_SLIDE = '[data-bs-slide], [data-bs-slide-to]'
 const SELECTOR_DATA_RIDE = '[data-bs-ride="carousel"]'
-const SELECTOR_CONTROL_PREV = '.carousel-control-prev' // OUDS mod
-const SELECTOR_CONTROL_NEXT = '.carousel-control-next' // OUDS mod
-const SELECTOR_CONTROL_PAUSE = '.carousel-control-play-pause' // OUDS mod
-const SELECTOR_CAROUSEL_TO_PAUSE = 'data-bs-target' // OUDS mod
-const SELECTOR_CAROUSEL_PLAY_TEXT = 'data-bs-play-text' // OUDS mod
-const SELECTOR_CAROUSEL_PAUSE_TEXT = 'data-bs-pause-text' // OUDS mod
-const SELECTOR_CAROUSEL_DEFAULT_PLAY_TEXT = 'Play Carousel' // OUDS mod
-const SELECTOR_CAROUSEL_DEFAULT_PAUSE_TEXT = 'Pause Carousel' // OUDS mod
+const SELECTOR_CONTROL_PREV = '.carousel-control-prev'
+const SELECTOR_CONTROL_NEXT = '.carousel-control-next'
+const SELECTOR_CONTROL_PAUSE = '.carousel-control-play-pause'
+const SELECTOR_CAROUSEL_TO_PAUSE = 'data-bs-target'
+const SELECTOR_CAROUSEL_PLAY_TEXT = 'data-bs-play-text'
+const SELECTOR_CAROUSEL_PAUSE_TEXT = 'data-bs-pause-text'
+const SELECTOR_CAROUSEL_DEFAULT_PLAY_TEXT = 'Play Carousel'
+const SELECTOR_CAROUSEL_DEFAULT_PAUSE_TEXT = 'Pause Carousel'
 
-const PREFIX_CUSTOM_PROPS = 'bs-' // OUDS mod: should match `$prefix` in scss/_variables.scss
+const PREFIX_CUSTOM_PROPS = 'bs-'
 
 const KEY_TO_DIRECTION = {
   [ARROW_LEFT_KEY]: DIRECTION_RIGHT,
@@ -114,16 +114,15 @@ class Carousel extends BaseComponent {
 
     this._indicatorsElement = SelectorEngine.findOne(SELECTOR_INDICATORS, this._element)
 
-    this._playPauseButton = SelectorEngine.findOne(`${SELECTOR_CONTROL_PAUSE}[${SELECTOR_CAROUSEL_TO_PAUSE}="#${this._element.id}"]`) // OUDS mod
+    this._playPauseButton = SelectorEngine.findOne(`${SELECTOR_CONTROL_PAUSE}[${SELECTOR_CAROUSEL_TO_PAUSE}="#${this._element.id}"]`)
 
     this._addEventListeners()
 
     if (this._config.ride === CLASS_NAME_CAROUSEL) {
       this.cycle()
-    } else if (this._indicatorsElement) { // OUDS mod: set the animation properly on progress indicator
+    } else if (this._indicatorsElement) {
       this._element.classList.add(CLASS_NAME_PAUSED)
     }
-    // End mod
   }
 
   // Getters
@@ -158,13 +157,10 @@ class Carousel extends BaseComponent {
   }
 
   pause() {
-    // OUDS mod: reset the animation on progress indicator
     if (this._indicatorsElement) {
       this._element.classList.add(CLASS_NAME_PAUSED)
     }
-    // End mod
 
-    // OUDS mod: if a play-pause button is present, set the button to play
     if (this._playPauseButton !== null && this._playPauseButton.classList.contains(CLASS_NAME_PAUSE)) {
       this._playPauseButton.classList.remove(CLASS_NAME_PAUSE)
       this._playPauseButton.classList.add(CLASS_NAME_PLAY)
@@ -179,7 +175,6 @@ class Carousel extends BaseComponent {
 
       this._stayPaused = true
     }
-    // End mod
 
     if (this._isSliding) {
       triggerTransitionEnd(this._element)
@@ -189,13 +184,10 @@ class Carousel extends BaseComponent {
   }
 
   cycle() {
-    // OUDS mod: restart the animation on progress indicator
     if (this._indicatorsElement) {
       this._element.classList.remove(CLASS_NAME_PAUSED)
     }
-    // End mod
 
-    // OUDS mod: if a play-pause button is present, reset the button to pause
     if (this._playPauseButton !== null && this._playPauseButton.classList.contains(CLASS_NAME_PLAY)) {
       this._playPauseButton.classList.remove(CLASS_NAME_PLAY)
       this._playPauseButton.classList.add(CLASS_NAME_PAUSE)
@@ -210,7 +202,6 @@ class Carousel extends BaseComponent {
 
       this._stayPaused = false
     }
-    // End mod
 
     this._clearInterval()
     this._updateInterval()
@@ -232,11 +223,9 @@ class Carousel extends BaseComponent {
   }
 
   to(index) {
-    // OUDS mod: restart the animation on progress indicator
     if (this._indicatorsElement) {
       this._element.classList.remove(CLASS_NAME_DONE)
     }
-    // End mod
 
     const items = this._getItems()
     if (index > items.length - 1 || index < 0) {
@@ -334,7 +323,6 @@ class Carousel extends BaseComponent {
     }
   }
 
-  // OUDS mod: handle prev/next controls states
   _disableControl(element) {
     if (element.nodeName === 'BUTTON') {
       element.disabled = true
@@ -352,7 +340,6 @@ class Carousel extends BaseComponent {
       element.removeAttribute('tabindex')
     }
   }
-  // End mod
 
   _getItemIndex(element) {
     return this._getItems().indexOf(element)
@@ -387,13 +374,11 @@ class Carousel extends BaseComponent {
 
     this._config.interval = elementInterval || this._config.defaultInterval
 
-    // OUDS mod: set progress indicator's interval as custom property
     if (this._indicatorsElement && this._config.interval !== Default.interval) {
       const currentIndex = this._getItemIndex(element)
       const currentIndicator = SelectorEngine.findOne(`:nth-child(${currentIndex + 1})`, this._indicatorsElement)
       currentIndicator.style.setProperty(`--${PREFIX_CUSTOM_PROPS}carousel-interval`, `${this._config.interval}ms`)
     }
-    // End mod
   }
 
   _slide(order, element = null) {
@@ -404,7 +389,6 @@ class Carousel extends BaseComponent {
     const activeElement = this._getActive()
     const isNext = order === ORDER_NEXT
 
-    // OUDS mod: progress indicators animation when wrapping is disabled
     if (!this._config.wrap) {
       const isPrev = order === ORDER_PREV
       const activeIndex = this._getItemIndex(activeElement)
@@ -425,7 +409,6 @@ class Carousel extends BaseComponent {
         this._element.classList.remove(CLASS_NAME_DONE)
       }
     }
-    // End mod
 
     const nextElement = element || getNextActiveElement(this._getItems(), activeElement, isNext, this._config.wrap)
 
@@ -464,7 +447,6 @@ class Carousel extends BaseComponent {
     this._setActiveIndicatorElement(nextElementIndex)
     this._activeElement = nextElement
 
-    // OUDS mod: enable/disable prev/next controls when wrap=false
     if (!this._config.wrap) {
       const prevControl = SelectorEngine.findOne(SELECTOR_CONTROL_PREV, this._element)
       const nextControl = SelectorEngine.findOne(SELECTOR_CONTROL_NEXT, this._element)
@@ -478,7 +460,6 @@ class Carousel extends BaseComponent {
         this._disableControl(nextControl)
       }
     }
-    // End mod
 
     const directionalClassName = isNext ? CLASS_NAME_START : CLASS_NAME_END
     const orderClassName = isNext ? CLASS_NAME_NEXT : CLASS_NAME_PREV
@@ -544,7 +525,6 @@ class Carousel extends BaseComponent {
   }
 
   // Static
-  // OUDS mod: add pause button
   static PauseCarousel(event) {
     const pauseButton = event.target
     const pauseButtonAttribute = pauseButton.getAttribute(SELECTOR_CAROUSEL_TO_PAUSE)
@@ -555,7 +535,6 @@ class Carousel extends BaseComponent {
       carouselToPause.cycle()
     }
   }
-  // End mod
 }
 
 /**
@@ -590,7 +569,7 @@ EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_DATA_SLIDE, function (e
   carousel._maybeEnableCycle()
 })
 
-EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_CONTROL_PAUSE, Carousel.PauseCarousel) // OUDS mod
+EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_CONTROL_PAUSE, Carousel.PauseCarousel)
 
 EventHandler.on(window, EVENT_LOAD_DATA_API, () => {
   const carousels = SelectorEngine.find(SELECTOR_DATA_RIDE)

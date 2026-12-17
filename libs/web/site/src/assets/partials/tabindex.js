@@ -10,10 +10,8 @@
  * For details, see https://creativecommons.org/licenses/by/3.0/.
  */
 
-// OUDS mod: Add tabindex to <pre> elements with a class to ensure a proper focus
 export default () => {
   document.querySelectorAll('pre[class]').forEach(element => {
     element.tabIndex = 0
   })
 }
-// End mod

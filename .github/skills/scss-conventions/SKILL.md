@@ -1,6 +1,6 @@
 ---
 name: 'scss-conventions'
-description: 'SCSS coding conventions for OUDS Web. Use this skill whenever writing, editing, or reviewing SCSS files. Covers variable naming ($component-state-property-size formula), required !default flag, mandatory mixins (border-radius, transition), forbidden patterns (hardcoded values, raw tokens, lighten/darken, border:none), color-mode mixin usage, and OUDS mod markers. Invoke this skill for any SCSS work — even small edits can violate token or mixin rules.'
+description: 'SCSS coding conventions for OUDS Web. Use this skill whenever writing, editing, or reviewing SCSS files. Covers variable naming ($component-state-property-size formula), required !default flag, mandatory mixins (border-radius, transition), forbidden patterns (hardcoded values, raw tokens, lighten/darken, border:none), and color-mode mixin usage. Invoke this skill for any SCSS work — even small edits can violate token or mixin rules.'
 ---
 
 # SCSS Conventions
@@ -81,18 +81,6 @@ padding: 16px;
 @include color-mode(dark) {
   --#{$prefix}color-action-enabled: #{$ouds-color-action-enabled-dark};
 }
-```
-
----
-
-## Bootstrap override markers
-
-```scss
-display: flex; // OUDS mod: instead of `inline-block`
-
-// OUDS mod: loading buttons
-.btn.loading-indeterminate { ... }
-// End mod
 ```
 
 ---

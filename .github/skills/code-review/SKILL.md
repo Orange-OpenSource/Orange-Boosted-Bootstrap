@@ -26,7 +26,6 @@ For each changed file in the diff, verify:
 - [ ] **Colors via CSS custom props** — `var(--#{$prefix}color-*)` for dark mode
 - [ ] **`color-mode()` mixin** — not raw `[data-bs-theme]` or `prefers-color-scheme`
 - [ ] **`#{$ouds-root-selector}`** — not `:root` directly
-- [ ] **`// OUDS mod:`** comment on Bootstrap deviations
 
 ### JavaScript files (`js/src/**/*.js`)
 
@@ -79,7 +78,7 @@ For each changed file in the diff, verify:
 - `js/src/tooltip.js:15` — semicolon present → remove
 
 ### ⚠️ Warnings (should fix)
-- `scss/_card.scss:88` — missing `// OUDS mod:` on Bootstrap override
+- `scss/_card.scss:88` — raw `:root` used instead of `#{$ouds-root-selector}`
 
 ### ✅ Passed
 - Token cross-brand check: all present

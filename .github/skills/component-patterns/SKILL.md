@@ -1,6 +1,6 @@
 ---
 name: 'component-patterns'
-description: 'SCSS and JS structural patterns for OUDS Web components. Use this skill when creating, editing, or reviewing component SCSS files (scss/_*.scss, scss/forms/_*.scss) or JS component files (js/src/*.js). Covers CSS custom property declarations at top of class, state overrides via variable overrides (not property overrides), scss-docs-start/end markers, border-width compensation with calc(), mask-image icon pattern, responsive breakpoint overrides, and the OUDS mod comment convention.'
+description: 'SCSS and JS structural patterns for OUDS Web components. Use this skill when creating, editing, or reviewing component SCSS files (scss/_*.scss, scss/forms/_*.scss) or JS component files (js/src/*.js). Covers CSS custom property declarations at top of class, state overrides via variable overrides (not property overrides), scss-docs-start/end markers, border-width compensation with calc(), mask-image icon pattern, and responsive breakpoint overrides.'
 ---
 
 # Component Patterns
@@ -97,17 +97,4 @@ Override the variable at breakpoints, don't duplicate rulesets:
     --#{$prefix}comp-width: #{$desktop};
   }
 }
-```
-
----
-
-## OUDS mod markers
-
-Every deviation from Bootstrap upstream must be marked:
-
-```scss
-display: flex; // OUDS mod: instead of `inline-block`
-// OUDS mod: loading buttons
-.btn.loading-indeterminate { ... }
-// End mod
 ```

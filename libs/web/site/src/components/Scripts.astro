@@ -16,11 +16,9 @@ const { layout } = Astro.props
 <script src="../assets/application.js"></script>
 <script src="../assets/search.js"></script>
 
-<!-- OUDS mod -->
 <script is:inline src={getVersionedDocsPath('assets/js/tarteaucitron.min.js')}></script>
 <script src="../assets/tac.js"></script>
 
 <script src="../assets/copy.js"></script>
 
 {layout === 'docs' && <DocsScripts />}
-<!-- End mod -->
