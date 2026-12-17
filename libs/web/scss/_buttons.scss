@@ -62,11 +62,7 @@
   // OUDS mod: no transition
 
   // OUDS mod: apply common styles to hover, focus visible and loading states
-  &:hover,
-  &:focus-visible,
-  &.loading-indeterminate,
-  &.loading-determinate,
-  &:active {
+  &:is(:hover, :focus-visible, .loading-indeterminate, .loading-determinate, :active) {
     padding: calc(var(--#{$prefix}btn-padding-y) - var(--#{$prefix}btn-interaction-border-width)) calc(var(--#{$prefix}btn-padding-end) - var(--#{$prefix}btn-interaction-border-width)) calc(var(--#{$prefix}btn-padding-y) - var(--#{$prefix}btn-interaction-border-width)) calc(var(--#{$prefix}btn-padding-start) - var(--#{$prefix}btn-interaction-border-width));
     border-width: var(--#{$prefix}btn-interaction-border-width);
   }

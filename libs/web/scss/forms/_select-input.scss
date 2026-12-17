@@ -251,7 +251,7 @@
   }
 
   // Forgive Safari's selectors list
-  &:is(:has(:open), :has(:active)) {
+  &:has(:is(:open, :active)) {
     color: $ouds-color-action-negative-pressed;
   }
 

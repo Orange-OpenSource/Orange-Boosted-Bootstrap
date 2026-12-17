@@ -12,8 +12,7 @@
   @include get-font-size("body-large");
 
   &.fs-bm,
-  &.fs-bm ul,
-  &.fs-bm ol {
+  &.fs-bm :is(ul, ol) {
     --#{$prefix}bullet-list-padding-block: #{$ouds-bullet-list-space-padding-block-body-medium};
     --#{$prefix}bullet-list-icon-container-width: var(--#{$prefix}icon-medium-with-body-medium);
     --#{$prefix}bullet-list-icon-size: var(--#{$prefix}icon-small-with-body-medium);
@@ -22,8 +21,7 @@
   }
 
   &.fw-normal,
-  &.fw-normal ul,
-  &.fw-normal ol {
+  &.fw-normal :is(ul, ol) {
     font-weight: $ouds-font-weight-web-body-default;
   }
 

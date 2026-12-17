@@ -5096,7 +5096,7 @@ textarea.form-control-lg {
 .select-input-container:has(:user-invalid, [aria-invalid=true]):has(:focus-visible) {
   color: var(--bs-color-action-negative-focus);
 }
-.select-input-container:has(:user-invalid, [aria-invalid=true]):is(:has(:open), :has(:active)) {
+.select-input-container:has(:user-invalid, [aria-invalid=true]):has(:is(:open, :active)) {
   color: var(--bs-color-action-negative-pressed);
 }
 .select-input-container:has(:user-invalid, [aria-invalid=true]) > label {
@@ -5245,7 +5245,7 @@ optgroup {
   opacity: 0;
   transform: translate(0, -50%);
 }
-.text-input .text-input-container .input-container:has(.text-input-field:placeholder-shown:not([placeholder=" "]), .text-input-field[placeholder]:not(:placeholder-shown), .text-input-field:focus, .text-input-field:focus-visible) {
+.text-input .text-input-container .input-container:has(.text-input-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus)) {
   position: static;
   width: 100%;
   opacity: 1;
@@ -5360,7 +5360,7 @@ optgroup {
   right: calc(6px - var(--bs-text-input-border-width-left));
   z-index: 3;
 }
-.text-input .text-input-container:has(> button), .text-input .text-input-container:has(.loading-indeterminate, .loading-determinate) {
+.text-input .text-input-container:has(> button, .loading-indeterminate, .loading-determinate) {
   padding-right: calc(6px - var(--bs-text-input-border-width-left) + 48px + 12px);
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])) {
@@ -5368,7 +5368,7 @@ optgroup {
   --bs-text-input-label-color: var(--bs-color-action-negative-enabled);
   padding-right: calc(6px - var(--bs-text-input-border-width-left) + 48px + 12px);
 }
-.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button), .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(.loading-indeterminate, .loading-determinate) {
+.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button, .loading-indeterminate, .loading-determinate) {
   padding-right: 90px;
 }
 .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true]))::after {
@@ -5386,7 +5386,7 @@ optgroup {
   -webkit-mask: var(--bs-alert-error-icon) no-repeat 50%/1.5rem;
   mask: var(--bs-alert-error-icon) no-repeat 50%/1.5rem;
 }
-.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button)::after, .text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(.loading-indeterminate, .loading-determinate)::after {
+.text-input .text-input-container:has(.text-input-field:is(:user-invalid, [aria-invalid=true])):has(> button, .loading-indeterminate, .loading-determinate)::after {
   right: calc(60px - var(--bs-text-input-border-width-left));
   width: 1.5rem;
 }
@@ -5548,7 +5548,7 @@ optgroup {
 .text-area .text-area-container:has(label.visually-hidden) {
   padding-top: calc(10px - var(--bs-text-input-border-width-top));
 }
-.text-area .text-area-container:has(.text-area-field:placeholder-shown:not([placeholder=" "]), .text-area-field[placeholder]:not(:placeholder-shown), .text-area-field:focus:not(:read-only)):not(:has(label.visually-hidden)) > label {
+.text-area .text-area-container:has(.text-area-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus:not(:read-only))):not(:has(label.visually-hidden)) > label {
   width: unset;
   max-width: 100%;
   padding-top: calc(10px - var(--bs-text-input-border-width-top));
@@ -5558,7 +5558,7 @@ optgroup {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-small);
 }
-.text-area .text-area-container:has(.text-area-field:placeholder-shown:not([placeholder=" "]), .text-area-field[placeholder]:not(:placeholder-shown), .text-area-field:focus:not(:read-only)):not(:has(label.visually-hidden)) > label.is-required::after {
+.text-area .text-area-container:has(.text-area-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus:not(:read-only))):not(:has(label.visually-hidden)) > label.is-required::after {
   right: calc(66px - var(--bs-text-input-border-width-right));
 }
 .text-area .text-area-container:hover:has(.text-area-field:not(:focus, :disabled, :read-only, :user-invalid, [aria-invalid=true])) {
@@ -5726,13 +5726,9 @@ optgroup {
   --bs-link-chevron-gap: 4px;
   text-decoration: none;
 }
-.link-chevron:hover, .link-chevron:active, .link-chevron:focus-visible,
-.link-external:hover,
-.link-external:active,
-.link-external:focus-visible,
-.link-expand:hover,
-.link-expand:active,
-.link-expand:focus-visible {
+.link-chevron:is(:hover, :active, :focus-visible),
+.link-external:is(:hover, :active, :focus-visible),
+.link-expand:is(:hover, :active, :focus-visible) {
   text-decoration: underline;
 }
 .link-chevron:hover,
@@ -5902,7 +5898,7 @@ optgroup {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-body-large);
 }
-.bullet-list.fs-bm, .bullet-list.fs-bm ul, .bullet-list.fs-bm ol {
+.bullet-list.fs-bm, .bullet-list.fs-bm :is(ul, ol) {
   --bs-bullet-list-padding-block: 6px;
   --bs-bullet-list-icon-container-width: var(--bs-icon-medium-with-body-medium);
   --bs-bullet-list-icon-size: var(--bs-icon-small-with-body-medium);
@@ -5913,7 +5909,7 @@ optgroup {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-body-medium);
 }
-.bullet-list.fw-normal, .bullet-list.fw-normal ul, .bullet-list.fw-normal ol {
+.bullet-list.fw-normal, .bullet-list.fw-normal :is(ul, ol) {
   font-weight: 400;
 }
 .bullet-list li {
@@ -6072,7 +6068,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   border-radius: var(--bs-btn-border-radius);
   background-color: var(--bs-btn-bg);
 }
-.btn:hover, .btn-close:hover, .btn:focus-visible, .btn-close:focus-visible, .btn.loading-indeterminate, .loading-indeterminate.btn-close, .btn.loading-determinate, .loading-determinate.btn-close, .btn:active, .btn-close:active {
+.btn:is(:hover, :focus-visible, .loading-indeterminate, .loading-determinate, :active), .btn-close:is(:hover, :focus-visible, .loading-indeterminate, .loading-determinate, :active) {
   padding: calc(var(--bs-btn-padding-y) - var(--bs-btn-interaction-border-width)) calc(var(--bs-btn-padding-end) - var(--bs-btn-interaction-border-width)) calc(var(--bs-btn-padding-y) - var(--bs-btn-interaction-border-width)) calc(var(--bs-btn-padding-start) - var(--bs-btn-interaction-border-width));
   border-width: var(--bs-btn-interaction-border-width);
 }
@@ -6586,7 +6582,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-icon-size: 1rem;
 }
 
-.chip-suggestion .chip-interactive:where(:has(.icon)):where(:has(.icon)) {
+.chip-suggestion .chip-interactive:where(:has(.icon)) {
   --bs-chip-padding-start: 10px;
 }
 
@@ -9358,7 +9354,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-tag-background-color: var(--bs-color-surface-status-negative-muted);
   --bs-tag-asset-color: var(--bs-color-content-status-negative);
 }
-.tag:has(> .icon), .tag:has(> .status-icon), .tag:has(> .tag-bullet), .tag.loading:has(> .tag-loader) {
+.tag:has(> .icon, > .status-icon, > .tag-bullet), .tag.loading:has(> .tag-loader) {
   padding-left: calc(var(--bs-tag-padding-asset) - var(--bs-tag-border-width));
 }
 .tag > .icon,
