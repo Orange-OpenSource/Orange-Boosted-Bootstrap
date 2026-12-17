@@ -5255,7 +5255,7 @@ optgroup {
   opacity: 0;
   transform: translate(0, -50%);
 }
-.text-input .text-input-container .input-container:has(.text-input-field:placeholder-shown:not([placeholder=" "]), .text-input-field[placeholder]:not(:placeholder-shown), .text-input-field:focus, .text-input-field:focus-visible) {
+.text-input .text-input-container .input-container:has(.text-input-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus)) {
   position: static;
   width: 100%;
   opacity: 1;
@@ -5557,7 +5557,7 @@ optgroup {
 .text-area .text-area-container:has(label.visually-hidden) {
   padding-top: calc(10px - var(--bs-text-input-border-width-top));
 }
-.text-area .text-area-container:has(.text-area-field:placeholder-shown:not([placeholder=" "]), .text-area-field[placeholder]:not(:placeholder-shown), .text-area-field:focus:not(:read-only)):not(:has(label.visually-hidden)) > label {
+.text-area .text-area-container:has(.text-area-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus:not(:read-only))):not(:has(label.visually-hidden)) > label {
   width: unset;
   max-width: 100%;
   padding-top: calc(10px - var(--bs-text-input-border-width-top));
@@ -5567,7 +5567,7 @@ optgroup {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-small);
 }
-.text-area .text-area-container:has(.text-area-field:placeholder-shown:not([placeholder=" "]), .text-area-field[placeholder]:not(:placeholder-shown), .text-area-field:focus:not(:read-only)):not(:has(label.visually-hidden)) > label.is-required::after {
+.text-area .text-area-container:has(.text-area-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus:not(:read-only))):not(:has(label.visually-hidden)) > label.is-required::after {
   right: calc(6px + var(--bs-text-input-trailing-action-width) + var(--bs-text-input-column-gap) - var(--bs-text-input-border-width-right));
 }
 .text-area .text-area-container:hover:has(.text-area-field:not(:focus, :disabled, :read-only, :user-invalid, [aria-invalid=true])) {

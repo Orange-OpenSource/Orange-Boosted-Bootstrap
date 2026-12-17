@@ -148,7 +148,7 @@
       opacity: 0;
       transform: translate(0, -50%);
 
-      &:has(.text-input-field:placeholder-shown:not([placeholder=" "]), .text-input-field[placeholder]:not(:placeholder-shown), .text-input-field:focus, .text-input-field:focus-visible) {
+      &:has(.text-input-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus)) {
         position: static;
         width: 100%;
         opacity: 1;
@@ -536,7 +536,7 @@
       padding-top: calc($ouds-text-area-space-padding-block - var(--#{$prefix}text-input-border-width-top));
     }
 
-    &:has(.text-area-field:placeholder-shown:not([placeholder=" "]), .text-area-field[placeholder]:not(:placeholder-shown), .text-area-field:focus:not(:read-only)) {
+    &:has(.text-area-field:is(:placeholder-shown:not([placeholder=" "]), [placeholder]:not(:placeholder-shown), :focus:not(:read-only))) {
       &:not(:has(label.visually-hidden)) {
 
         > label {
