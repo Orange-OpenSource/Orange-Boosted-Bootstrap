@@ -49,8 +49,7 @@ execFile('java', ['-version'], (error, stdout, stderr) => {
     'Style rule .* not allowed outside an “@scope” rule in a “style” element in “body”.',
     'The “aria-invalid” attribute should not be used on element “input”, since its implicit role is “radio”.',
     'The “aria-disabled” attribute should not be used on element “div”, since its implicit role is “generic”.',
-    'The “aria-disabled” attribute should not be used on element “li”, since its implicit role is “listitem”.',
-    'The “aria-disabled” attribute should not be used on element “a”, since its implicit role is “generic”.'
+    'The “aria-disabled” attribute should not be used on element “li”, since its implicit role is “listitem”.'
     // End mod
   ].join('|')
 

@@ -18,8 +18,9 @@ const { name } = Astro.props
 <p>Disabled { name } using the <code>&lt;a&gt;</code> element behave a bit different:</p>
 
 <ul>
-  <li>Disabled { name } using <code>&lt;a&gt;</code> must include the <code>aria-disabled="true"</code> attribute to indicate the state of the element to assistive technologies, to make it visually appear disabled and disable all <code>pointer-events</code>.</li>
-  <li>Disabled { name } using <code>&lt;a&gt;</code> <em>should not</em> include the <code>href</code> attribute. In case you need to keep the <code>href</code>, please refer to <a href={getVersionedDocsPath('/components/links#disabled-link-accessibility-warning')}>disabled link accessibility warning</a>.</li>
+  <li>Disabled { name } using <code>&lt;a&gt;</code> must include the <code>[aria-disabled="true"]</code> attribute to indicate the state of the element to assistive technologies, to make it visually appear disabled and disable all <code>pointer-events</code>.</li>
+  <li>Disabled { name } using <code>&lt;a&gt;</code> <em>should not</em> include the <code>[href]</code> attribute. In case you need to keep the <code>[href]</code>, please refer to <a href={getVersionedDocsPath('/components/links#disabled-link-accessibility-warning')}>disabled link accessibility warning</a>.</li>
+  <li>Disabled { name } using <code>&lt;a&gt;</code> without the <code>[href]</code> attribute must include the <code>role="link"</code> attribute so that the <code>[aria-disabled="true"]</code> attribute can be applied.</li>
 </ul>
 
 <slot name="anchorExample" />
