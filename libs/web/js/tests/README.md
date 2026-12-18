@@ -7,6 +7,12 @@ Bootstrap's JavaScript unit tests use [Vitest](https://vitest.dev/) with Playwri
 To run the unit test suite, run `npm run js-test`.
 To debug the unit test suite in a visible browser, run `npm run js-debug`.
 
+The suite also includes documentation JavaScript specs under `site/src/assets/`. To run the accordion polyfill spec alone from the repository root, use:
+
+```sh
+npm exec -w @ouds/web-common -- vitest run --config vitest.config.mjs site/src/assets/partials/accordion-name-polyfill.spec.js
+```
+
 ## How do I add a new unit test?
 
 1. Locate and open the file dedicated to the plugin which you need to add tests to (`tests/unit/<plugin-name>.spec.js`).

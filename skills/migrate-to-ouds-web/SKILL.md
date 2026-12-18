@@ -61,6 +61,15 @@ For each warning line in the output:
 
 Example: if the warning mentions `.alert-success`, look up `alerts` in `using-ouds-web-version-<major>-<minor>` references to find the correct `.alert-positive` / `.alert-neutral` structure.
 
+When the warning output or migration diff mentions legacy accordion markup (commonly `.accordion`, `.accordion-item`, `.accordion-button`, `.accordion-collapse`, or `.accordion-body`):
+
+1. Do not apply an automatic `.accordion` replacement. The Boosted accordion DOM has changed substantially outside footers.
+2. Leave footer navigation accordions alone and follow the footer component reference.
+3. Replace other Boosted accordions with native `<details>` / `<summary>` markup built on `.item`, `.item-accordion`, `.item-container`, `.item-interactive`, `.item-content`, `.item-text-container`, and `.item-accordion-body`.
+4. Use the same `name` attribute on related `<details>` elements only when they should behave as an exclusive group.
+5. Use the `accordions` reference for card item, FAQ, list item, grouping, disabled, and accessibility variants.
+6. Browser support for the `<details name="...">` exclusive behavior may require the documented JavaScript polyfill.
+
 ## Step 5 — Post-migration checklist
 
 - [ ] Review `git diff` to verify all automated replacements are correct
@@ -69,6 +78,7 @@ Example: if the warning mentions `.alert-success`, look up `alerts` in `using-ou
 - [ ] Update CDN links in HTML files (`boosted.min.css` → `ouds-web.min.css`)
 - [ ] Search for leftover `class=" "` artifacts — the tool does **not** remove empty class attributes
 - [ ] Verify responsive breakpoints: OUDS Web uses 8 breakpoints with **prefix syntax** `{bp}:{utility}-{value}` (e.g. `lg:col-6`), not Bootstrap infix format (`col-lg-6`)
+- [ ] Verify accordion migrations: footer accordions keep their footer-specific DOM; other accordions use native `<details>` / `<summary>` and the OUDS Web item structure
 
 ## Known tool limitations
 
@@ -82,6 +92,8 @@ Example: if the warning mentions `.alert-success`, look up `alerts` in `using-ou
 - ❌ Don't use `"**/*.*"` glob — modifies binary and irrelevant files
 - ❌ Don't stop after automated replacements — warnings require manual action
 - ❌ Don't skip the `git diff` review — automated replacements may need adjustment
+- ❌ Don't replace a footer accordion blindly; footer markup has its own component-specific migration
+- ❌ Don't retain Bootstrap `aria-expanded` / `data-bs-*` collapse markup for a native OUDS Web accordion outside a footer
 
 ## References
 

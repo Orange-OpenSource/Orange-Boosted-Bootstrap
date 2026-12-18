@@ -250,6 +250,42 @@ export default () => {
     // js-docs-end skeleton-second-example
   }
 
+  // Polyfill for accordion name attribute support
+
+  // js-docs-start accordion-name-polyfill
+  // Add support for the `name` attribute on HTMLDetailsElement for accordion-like behavior
+  if (!('name' in HTMLDetailsElement.prototype)) {
+    const observer = new MutationObserver(mutations => {
+      // Process the latest openings first so they take precedence over earlier ones.
+      const processedNames = new Set()
+      for (const mutation of mutations.reverse()) {
+        const { target } = mutation
+        if (!(target instanceof HTMLDetailsElement) || mutation.oldValue !== null || !document.contains(target)) {
+          continue
+        }
+
+        const name = target.getAttribute('name')
+        if (!name || processedNames.has(name)) {
+          continue
+        }
+
+        processedNames.add(name)
+        for (const other of document.querySelectorAll(`details[name="${CSS.escape(name)}"][open]`)) {
+          if (other !== target) {
+            other.open = false
+          }
+        }
+      }
+    })
+    observer.observe(document, {
+      attributes: true,
+      attributeFilter: ['open'],
+      attributeOldValue: true,
+      subtree: true
+    })
+  }
+  // js-docs-end accordion-name-polyfill
+
   // -------------------------------
   // Show password live example
   // -------------------------------
