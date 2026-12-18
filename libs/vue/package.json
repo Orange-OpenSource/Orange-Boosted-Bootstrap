@@ -10,7 +10,7 @@
   },
   "devDependencies": {
     "@vue/test-utils": "^2.5.1",
-    "@vue/language-core": "^3.3.11"
+    "@vue/language-core": "^3.4.1"
   },
   "main": "./index.js",
   "types": "./index.d.ts",
