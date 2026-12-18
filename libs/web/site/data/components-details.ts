@@ -324,7 +324,7 @@ export const componentsDetails: ComponentCardData[] = [
   {
     name: 'Linear progress indicator',
     slug: 'linear-progress-indicator',
-    link: 'progress#linear-progress-indicator',
+    link: 'progress-indicator#linear-progress-indicator',
     category: 'Indicator',
     snippet: `
       <div class="progress w-75">
