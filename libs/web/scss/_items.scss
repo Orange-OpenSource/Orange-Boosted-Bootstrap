@@ -479,7 +479,8 @@
   }
 }
 
-
+// Reset styles of items in here instead of in .item, because there are styles inheriting from .item-list, .item-bg, ...
+// It helps for having nested items (items and accordions) without inheriting unwanted styles from parent items.
 .item-accordion-body {
   --#{$prefix}list-item-bg: initial;
   --#{$prefix}list-item-accordion-bg: initial;
@@ -577,6 +578,11 @@
     --#{$prefix}list-item-column-gap: #{$ouds-accordion-faq-space-column-gap-desktop};
     --#{$prefix}list-item-indicator-size: #{px-to-rem($ouds-accordion-faq-size-expanding-indicator-desktop)};
     --#{$prefix}accordion-content-padding-bottom: #{$ouds-accordion-faq-space-padding-block-bottom-expand-container-desktop};
+  }
+
+  // Handle weird spacing for the item slot within the accordion text container
+  > .item-accordion > .item-interactive .item-text-container .item-slot { // stylelint-disable-line selector-max-compound-selectors, selector-max-class
+    margin-top: var(--#{$prefix}list-item-padding-top);
   }
 
   > .item-accordion > .item-interactive .item-overline,

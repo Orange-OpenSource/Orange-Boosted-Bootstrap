@@ -10480,6 +10480,9 @@ ol.bullet-list > li > ol > li > ol > li::before {
     --bs-accordion-content-padding-bottom: 32px;
   }
 }
+.item-accordion-faq > .item-accordion > .item-interactive .item-text-container .item-slot {
+  margin-top: var(--bs-list-item-padding-top);
+}
 .item-accordion-faq > .item-accordion > .item-interactive .item-overline,
 .item-accordion-faq > li > .item-accordion > .item-interactive .item-overline {
   max-width: var(--bs-contextual-font-max-width, var(--bs-font-max-width-body-small));
