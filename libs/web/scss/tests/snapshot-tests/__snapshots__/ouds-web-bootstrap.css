@@ -6900,7 +6900,7 @@ textarea.form-control-lg {
   inset: 0;
   width: 100%;
   padding-top: calc(6px - var(--bs-text-input-border-width-top) + var(--bs-font-size-label-small) * var(--bs-font-line-height-label-small));
-  padding-right: calc(6px - var(--bs-text-input-border-width-right) + 48px + 48px);
+  padding-right: calc(6px - var(--bs-text-input-border-width-right) + 12px + 48px);
   padding-bottom: calc(6px - var(--bs-text-input-border-width-bottom));
   padding-left: calc(16px - var(--bs-text-input-border-width-left));
   font-weight: 500;
@@ -6942,7 +6942,7 @@ textarea.form-control-lg {
 .select-input-field:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid), .form-select:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) {
   --bs-text-input-background-color: var(--bs-color-surface-status-negative-muted);
   --bs-text-input-border-color: var(--bs-color-action-negative-enabled);
-  padding-right: calc(6px - var(--bs-text-input-border-width-right) + 48px + 48px + 6px + 1.5rem);
+  padding-right: calc(6px - var(--bs-text-input-border-width-right) + 12px + 48px + 6px + 1.5rem);
 }
 .select-input-field:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid):hover, .form-select:is(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid):hover {
   --bs-text-input-border-color: var(--bs-color-action-negative-hover);
@@ -6999,7 +6999,7 @@ textarea.form-control-lg {
   position: absolute;
   top: 50%;
   z-index: 1;
-  width: calc(100% - 6px - 16px - 48px - 48px);
+  width: calc(100% - 6px - 16px - 48px - 12px);
   max-height: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -7103,7 +7103,7 @@ textarea.form-control-lg {
   color: var(--bs-color-action-negative-pressed);
 }
 .select-input-container:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) > label, .form-select:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) > label {
-  max-width: calc(100% - 6px - 16px - 48px - 48px - 1.5rem - 6px);
+  max-width: calc(100% - 6px - 16px - 48px - 12px - 1.5rem - 6px);
 }
 .select-input-container:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) ~ .helper-text, .form-select:has(:user-invalid, [aria-invalid=true], .form-check-input.is-invalid) ~ .helper-text {
   display: none;
