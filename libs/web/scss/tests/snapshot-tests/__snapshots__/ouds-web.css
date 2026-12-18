@@ -10189,7 +10189,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   padding: 5px;
   margin: -5px;
 }
-.item-list .item:has(.item-interactive:focus-visible) {
+.item-list > .item:has(.item-interactive:focus-visible) {
   --bs-list-item-border-radius: 0px;
 }
 
@@ -10416,9 +10416,11 @@ ol.bullet-list > li > ol > li > ol > li::before {
   /* rtl:remove */
   letter-spacing: var(--bs-font-letter-spacing-label-medium);
 }
-.item-accordion-body > * {
-  --bs-accordion-content-padding-bottom: initial;
+.item-accordion-body > :where(:not(.item-outlined)) {
   --bs-list-item-border-width: initial;
+}
+.item-accordion-body > :where(:not(.item-small)) {
+  --bs-accordion-content-padding-bottom: initial;
 }
 .item-accordion-body > p {
   font-size: var(--bs-font-size-label-medium);

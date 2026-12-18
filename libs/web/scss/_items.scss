@@ -261,7 +261,7 @@
   padding: calc($focus-visible-outer-width + $focus-visible-inner-width); // Workaround to handle focus outline correctly
   margin: calc(-1 * ($focus-visible-outer-width + $focus-visible-inner-width));
 
-  .item:has(.item-interactive:focus-visible) {
+  > .item:has(.item-interactive:focus-visible) {
     --#{$prefix}list-item-border-radius: #{$ouds-list-item-border-radius-default};
   }
 }
@@ -512,9 +512,14 @@
   margin: 0;
   @include get-font-size("label-medium", false);
 
-  > * {
-    --#{$prefix}accordion-content-padding-bottom: initial;
+  // Reset when the variable is not redefined (higher in the file)
+  > :where(:not(.item-outlined)) {
     --#{$prefix}list-item-border-width: initial;
+  }
+
+  // Reset when the variable is not redefined (higher in the file)
+  > :where(:not(.item-small)) {
+    --#{$prefix}accordion-content-padding-bottom: initial;
   }
 
   > p {
