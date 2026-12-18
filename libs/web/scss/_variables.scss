@@ -684,7 +684,7 @@ $btn-icon-padding-x:          calc($ouds-button-space-padding-inline-icon-start-
 // Forms
 
 // scss-docs-start form-text-variables
-$form-text-margin-top:                  $ouds-text-input-space-padding-block-top-helper-text !default; // OUDS mod: instead of `.25rem !default`
+$form-text-margin-top:                  $ouds-text-input-space-padding-block-helper-text !default; // OUDS mod: instead of `.25rem !default`
 $form-text-font-size:                   null !default; // OUDS mod: instead of `$small-font-size`
 // OUDS mod: no $form-text-font-style:                  null !default;
 // OUDS mod: no $form-text-font-weight:                 null !default;

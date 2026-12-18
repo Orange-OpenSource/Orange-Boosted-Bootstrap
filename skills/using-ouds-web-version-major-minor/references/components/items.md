@@ -118,10 +118,12 @@ Supported assets, applied on `.item-leading-container` / `.item-trailing-contain
 ### Text container (fixed order)
 
 1. `.item-overline` (optional, not in small items)
-2. `.item-label` (**required**, optionally `.fw-bold`) — or a `.item-slot` in its place
+2. `.item-label` (**required**) — or a `.item-slot` in its place
 3. `.item-extra-label` (optional, not in small items)
 4. `.item-description` (optional)
 5. An additional trailing `.item-slot` (optional)
+
+Text and color utilities can be used on texts, like `.fw-bold` or `.text-status-info`.
 
 ```html
 <div class="item">

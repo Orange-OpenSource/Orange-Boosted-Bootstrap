@@ -21,7 +21,7 @@ export function generateToc(allHeadings: MarkdownHeading[], types?: string[]) {
       continue
     }
 
-    if (hasComponentTypes && types?.includes(heading.text)) {
+    if (hasComponentTypes && (types?.includes(heading.text)) || types?.includes(`Typography ${heading.text.toLowerCase()}`)) {
       heading.text = `[[comp]] ${heading.text}`
     }
 

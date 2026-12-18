@@ -1,16 +1,11 @@
 // Components custom properties applications
-// OUDS Core tokens version 1.11.0
+// OUDS Core tokens version 1.12.0
 // Sosh Core tokens version 1.4.0
-// Sosh System tokens version 2.7.0
+// Sosh System tokens version 2.8.0
 
 // scss-docs-start ouds-all-component-css-color
 // scss-docs-start ouds-component-css-color
 @include color-mode(light, true) {
-  --#{$prefix}link-mono-color-content-enabled: #{$core-ouds-color-functional-black};
-  --#{$prefix}link-mono-color-content-hover: #{$core-ouds-color-functional-black};
-  --#{$prefix}link-mono-color-content-pressed: #{$core-sosh-color-opacity-black-520};
-  --#{$prefix}link-mono-color-content-disabled: #{$core-sosh-color-opacity-black-280};
-  --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-black};
   --#{$prefix}button-color-bg-brand-pressed: #{$core-sosh-color-raspberry-500};
   --#{$prefix}button-color-bg-brand-loading: #{$core-sosh-color-raspberry-500};
   --#{$prefix}button-color-content-brand-pressed: #{$core-ouds-color-functional-white};
@@ -56,28 +51,30 @@
   --#{$prefix}progress-indicator-color-content-track: #{$core-ouds-color-functional-gray-light-400};
   --#{$prefix}progress-indicator-mono-color-content-track: #{$core-ouds-color-functional-gray-light-400};
   --#{$prefix}progress-indicator-mono-color-content-indicator: #{$core-ouds-color-functional-black};
+  --#{$prefix}link-mono-color-content-enabled: #{$core-ouds-color-functional-black};
+  --#{$prefix}link-mono-color-content-hover: #{$core-ouds-color-functional-black};
+  --#{$prefix}link-mono-color-content-pressed: #{$core-sosh-color-opacity-black-520};
+  --#{$prefix}link-mono-color-content-disabled: #{$core-sosh-color-opacity-black-280};
+  --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-black};
+  --#{$prefix}contained-tabs-color-border-divider-disabled: #{$core-sosh-color-functional-gray-light-400};
   --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-sosh-color-turbo-500};
   --#{$prefix}icon-color-content-status-warning-internal-shape: #{$core-sosh-color-turbo-750};
-  --#{$prefix}icon-color-content-status-warning-inverse-external-shape: #{$core-sosh-color-turbo-300};
-  --#{$prefix}link-color-chevron-hover: #{$ouds-color-action-hover-light}; // deprecated
-  --#{$prefix}link-color-chevron-pressed: #{$ouds-color-action-pressed-light}; // deprecated
-  --#{$prefix}link-color-chevron-focus: #{$ouds-color-action-focus-light}; // deprecated
   --#{$prefix}button-color-bg-brand-enabled: #{$ouds-color-surface-brand-secondary-light};
+  --#{$prefix}list-item-color-badge-safety-area: #{$ouds-color-bg-primary-light}; // deprecated
   --#{$prefix}list-item-color-bg-hover: #{$ouds-color-action-support-hover-light}; // deprecated
   --#{$prefix}list-item-color-bg-pressed: #{$ouds-color-action-support-pressed-light}; // deprecated
   --#{$prefix}list-item-color-bg-loading: #{$ouds-color-action-support-loading-light}; // deprecated
   --#{$prefix}list-item-color-bg-focus: #{$ouds-color-action-support-focus-light}; // deprecated
   --#{$prefix}list-item-color-content-loader: #{$ouds-color-content-default-light}; // deprecated
-  --#{$prefix}icon-color-content-status-warning-inverse-internal-shape: #{$ouds-color-opacity-transparent-dark};
+  --#{$prefix}link-color-chevron-hover: #{$ouds-color-action-hover-light}; // deprecated
+  --#{$prefix}link-color-chevron-pressed: #{$ouds-color-action-pressed-light}; // deprecated
+  --#{$prefix}link-color-chevron-focus: #{$ouds-color-action-focus-light}; // deprecated
+  --#{$prefix}line-tabs-color-content-selected-hover: #{$ouds-color-action-hover-light};
+  --#{$prefix}contained-tabs-color-content-selected-hover: #{$ouds-color-action-hover-light};
 }
 // scss-docs-end ouds-component-css-color
 
 @include color-mode(dark, true) {
-  --#{$prefix}link-mono-color-content-enabled: #{$core-ouds-color-functional-white};
-  --#{$prefix}link-mono-color-content-hover: #{$core-ouds-color-functional-white};
-  --#{$prefix}link-mono-color-content-pressed: #{$core-sosh-color-opacity-white-800};
-  --#{$prefix}link-mono-color-content-disabled: #{$core-sosh-color-opacity-white-440};
-  --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-white};
   --#{$prefix}button-color-bg-brand-pressed: #{$core-sosh-color-lochmara-light-640};
   --#{$prefix}button-color-bg-brand-loading: #{$core-sosh-color-lochmara-light-640};
   --#{$prefix}button-color-content-brand-pressed: #{$core-ouds-color-functional-black};
@@ -123,18 +120,25 @@
   --#{$prefix}progress-indicator-color-content-track: #{$core-ouds-color-functional-gray-dark-480};
   --#{$prefix}progress-indicator-mono-color-content-track: #{$core-ouds-color-functional-gray-dark-480};
   --#{$prefix}progress-indicator-mono-color-content-indicator: #{$core-ouds-color-functional-white};
+  --#{$prefix}link-mono-color-content-enabled: #{$core-ouds-color-functional-white};
+  --#{$prefix}link-mono-color-content-hover: #{$core-ouds-color-functional-white};
+  --#{$prefix}link-mono-color-content-pressed: #{$core-sosh-color-opacity-white-800};
+  --#{$prefix}link-mono-color-content-disabled: #{$core-sosh-color-opacity-white-440};
+  --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-white};
+  --#{$prefix}contained-tabs-color-border-divider-disabled: #{$core-sosh-color-functional-gray-dark-480};
   --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-sosh-color-turbo-300};
   --#{$prefix}icon-color-content-status-warning-internal-shape: #{$ouds-color-opacity-transparent-dark};
-  --#{$prefix}icon-color-content-status-warning-inverse-external-shape: #{$core-sosh-color-turbo-500};
-  --#{$prefix}link-color-chevron-hover: #{$ouds-color-action-hover-dark}; // deprecated
-  --#{$prefix}link-color-chevron-pressed: #{$ouds-color-action-pressed-dark}; // deprecated
-  --#{$prefix}link-color-chevron-focus: #{$ouds-color-action-focus-dark}; // deprecated
   --#{$prefix}button-color-bg-brand-enabled: #{$ouds-color-surface-brand-tertiary-dark};
+  --#{$prefix}list-item-color-badge-safety-area: #{$ouds-color-bg-primary-dark}; // deprecated
   --#{$prefix}list-item-color-bg-hover: #{$ouds-color-action-support-hover-dark}; // deprecated
   --#{$prefix}list-item-color-bg-pressed: #{$ouds-color-action-support-pressed-dark}; // deprecated
   --#{$prefix}list-item-color-bg-loading: #{$ouds-color-action-support-loading-dark}; // deprecated
   --#{$prefix}list-item-color-bg-focus: #{$ouds-color-action-support-focus-dark}; // deprecated
   --#{$prefix}list-item-color-content-loader: #{$ouds-color-content-default-dark}; // deprecated
-  --#{$prefix}icon-color-content-status-warning-inverse-internal-shape: #{$core-sosh-color-turbo-750};
+  --#{$prefix}link-color-chevron-hover: #{$ouds-color-action-hover-dark}; // deprecated
+  --#{$prefix}link-color-chevron-pressed: #{$ouds-color-action-pressed-dark}; // deprecated
+  --#{$prefix}link-color-chevron-focus: #{$ouds-color-action-focus-dark}; // deprecated
+  --#{$prefix}line-tabs-color-content-selected-hover: #{$ouds-color-content-on-action-hover-dark};
+  --#{$prefix}contained-tabs-color-content-selected-hover: #{$ouds-color-content-on-action-hover-dark};
 }
 // scss-docs-end ouds-all-component-css-color
