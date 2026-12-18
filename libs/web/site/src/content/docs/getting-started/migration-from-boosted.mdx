@@ -431,6 +431,11 @@ Now you should write:
 </div>
 - <span class="tag tag-small tag-positive"><span class="tag-status-icon"></span>New</span> An item has now much more variants, assets and applications. New dedicated classes have been added to handle this.
 
+### Progress indicator
+
+- <span class="tag tag-small tag-negative"><span class="tag-status-icon"></span>Breaking</span> The progress component has been redesigned as the [linear progress indicator]([[docsref:/components/progress-indicator]]). Stripes (`.progress-bar-striped`, `.progress-bar-animated`), stacked bars (`.progress-stacked`), sizes (`.progress-xs`, `.progress-sm`) and labels inside the bar are no longer available.
+- <span class="tag tag-small tag-negative"><span class="tag-status-icon"></span>Breaking</span> The indicator is now a native `<progress class="progress-bar">` element inside `.progress` (a `.progress-bar` `<div>` with `role="progressbar"` and its ARIA attributes remains possible). Its color is set with a status class on `.progress` (e.g. `.progress-positive`) instead of a background utility on `.progress-bar`.
+
 ### Scrollspy
 
 - <span class="tag tag-small tag-info"><span class="tag-status-icon"></span>Info</span> While Scrollspy has not been published yet, we have updated its implementation using the one from Bootstrap v6 to improve its behavior. This does not necessitate any action on your part as this is backward compatible and a drop-in replacement. You can find implementation details in [the related pull request](https://github.com/twbs/bootstrap/pull/42557) in Bootstrap repository.
