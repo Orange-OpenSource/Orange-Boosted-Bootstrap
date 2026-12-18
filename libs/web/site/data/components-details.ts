@@ -383,6 +383,16 @@ export const componentsDetails: ComponentCardData[] = [
       </p>`
   },
   {
+    name: 'Linear progress indicator',
+    slug: 'linear-progress-indicator',
+    link: 'progress-indicator#linear-progress-indicator',
+    category: 'Indicator',
+    snippet: `
+      <div class="progress w-75">
+        <progress class="progress-bar" value="40" max="100" aria-label="Linear progress indicator"></progress>
+      </div>`
+  },
+  {
     name: 'Link',
     link: 'links',
     category: 'Navigation',

@@ -1,85 +1,298 @@
-// Disable animation if transitions are disabled
-
-// scss-docs-start progress-keyframes
-@if $enable-transitions {
-  @keyframes progress-bar-stripes {
-    0% { background-position-x: var(--#{$prefix}progress-height); }
-  }
+// Global config
+#{$ouds-root-selector} {
+  --#{$prefix}progress-border-radius: #{$ouds-progress-indicator-border-radius-default};
 }
-// scss-docs-end progress-keyframes
 
-.progress,
-.progress-stacked {
+.use-rounded-corner-progress-indicator {
+  --#{$prefix}progress-border-radius: #{$ouds-progress-indicator-border-radius-rounded};
+}
+
+// Progress indicator (linear)
+//
+// `.progress` is always a `<div>` and draws the track, the stop indicator and the indeterminate animation. Two structures share it:
+// - `.progress-bar` child `<div>`: the gap between the indicator and the track is truly transparent.
+// - `<progress class="progress-bar">` child: native semantics, the gap is painted with `--#{$prefix}progress-gap-color`
+//   (to be set to the background color), as CSS cannot read the value of the `<progress>` to cut the track out.
+// The indeterminate type (`.progress-indeterminate` or a `<progress>` without `value`) also paints the gap.
+.progress {
   // scss-docs-start progress-css-vars
-  --#{$prefix}progress-height: #{$progress-height};
-  --#{$prefix}progress-font-size: #{$progress-font-size};
-  --#{$prefix}progress-bg: #{$progress-bg};
-  --#{$prefix}progress-border-radius: #{$progress-border-radius};
-  --#{$prefix}progress-box-shadow: #{$progress-box-shadow};
-  --#{$prefix}progress-bar-color: #{$progress-bar-color};
-  --#{$prefix}progress-bar-font-weight: #{$progress-bar-font-weight}; // OUDS mod
-  --#{$prefix}progress-bar-text-indent: #{$progress-bar-text-indent}; // OUDS mod
-  --#{$prefix}progress-bar-bg: #{$progress-bar-bg};
-  --#{$prefix}progress-bar-transition: #{$progress-bar-transition};
+  --#{$prefix}progress-height: #{px-to-rem($ouds-progress-indicator-size-linear-indicator-height)};
+  --#{$prefix}progress-gap: #{px-to-rem($progress-gap-default)};
+  --#{$prefix}progress-track-bg: #{$ouds-progress-indicator-mono-color-content-track};
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-accent};
+  --#{$prefix}progress-gap-color: #{$ouds-color-bg-primary}; // Paints the gap when it cannot be transparent (native `<progress>`, indeterminate)
+  --#{$prefix}progress-stop-size: 0;
   // scss-docs-end progress-css-vars
 
+  position: relative;
   display: flex;
   height: var(--#{$prefix}progress-height);
-  overflow: hidden; // force rounded corners by cropping it
-  font-size: var(--#{$prefix}progress-font-size);
-  background-color: var(--#{$prefix}progress-bg);
+  overflow: hidden; // Clips the indicator and the track when the value is close to the maximum
+  isolation: isolate; // The `z-index` of the children don't leak outside of the progress indicator
   @include border-radius(var(--#{$prefix}progress-border-radius));
-  @include box-shadow(var(--#{$prefix}progress-box-shadow));
+
+  &:not(.progress-indeterminate, :has(> progress))::after { // The track is the remaining space after the indicator and the gap
+    flex: 1 1 0;
+    min-width: 0;
+    margin-inline-start: var(--#{$prefix}progress-gap);
+    content: "";
+    background-color: var(--#{$prefix}progress-track-bg);
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
 }
 
-// OUDS mod
-.progress-xs {
-  // scss-docs-start progress-border-xs-css-vars
-  --#{$prefix}progress-height: #{$progress-height-xs};
-  // scss-docs-end progress-border-xs-css-vars
+// The track is the background when the indicator doesn't push it
+.progress-indeterminate,
+.progress:has(> progress) {
+  background-color: var(--#{$prefix}progress-track-bg);
 }
-
-.progress-sm {
-  // scss-docs-start progress-border-sm-css-vars
-  --#{$prefix}progress-height: #{$progress-height-sm};
-  // scss-docs-end progress-border-sm-css-vars
-}
-// End mod
 
 .progress-bar {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  font-weight: var(--#{$prefix}progress-bar-font-weight); // OUDS mod
-  color: var(--#{$prefix}progress-bar-color);
-  text-indent: var(--#{$prefix}progress-bar-text-indent); // OUDS mod
-  white-space: nowrap;
+  flex: none;
+  min-width: var(--#{$prefix}progress-height); // A null progress still displays a square indicator
+  max-width: 100%;
   background-color: var(--#{$prefix}progress-bar-bg);
-  @include transition(var(--#{$prefix}progress-bar-transition));
+  @include border-radius(var(--#{$prefix}progress-border-radius));
 }
 
-.progress-bar-striped {
-  @include gradient-striped();
-  background-size: var(--#{$prefix}progress-height) var(--#{$prefix}progress-height);
-}
+// Native `<progress>`: it only carries the value and the semantics, above a track drawn by `.progress`
+.progress-bar:is(progress) {
+  --#{$prefix}progress-gap-offset: var(--#{$prefix}progress-gap);
 
-.progress-stacked > .progress {
-  overflow: visible;
-}
-
-.progress-stacked > .progress > .progress-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
+  min-width: 0;
+  height: 100%;
+  appearance: none;
+  background: none;
+  border: 0;
+
+  // The gap is simulated with a shadow of the background color, as the pseudo-elements cannot be cut out of the track
+  &::-webkit-progress-bar {
+    background: none;
+  }
+
+  &::-webkit-progress-value {
+    background-color: var(--#{$prefix}progress-bar-bg);
+    box-shadow: var(--#{$prefix}progress-gap-offset) 0 0 var(--#{$prefix}progress-gap-color);
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
+
+  &::-moz-progress-bar {
+    appearance: none; // Needed by Firefox to paint the shadow
+    background-color: var(--#{$prefix}progress-bar-bg);
+    box-shadow: var(--#{$prefix}progress-gap-offset) 0 0 var(--#{$prefix}progress-gap-color);
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
+
+  // The indeterminate animation is drawn by `.progress`, the native element only remains for the semantics
+  &:indeterminate {
+    opacity: 0;
+  }
 }
 
-@if $enable-transitions {
-  .progress-bar-animated {
-    animation: $progress-bar-animation-timing progress-bar-stripes;
+/* rtl:raw:
+.progress-bar:is(progress) {
+  --#{$prefix}progress-gap-offset: calc(-1 * var(--#{$prefix}progress-gap));
+}
+*/
 
-    @if $enable-reduced-motion {
-      @media (prefers-reduced-motion: reduce) {
+// Typed `attr()` (as a string, the Sass parser and Stylelint take `<number>` for operators)
+$progress-attr-number: "type(<number>)" !default;
+
+// With typed `attr()`, the value of the `<progress>` can be read to draw the track after the indicator and the gap, which is then truly
+// transparent: the painted gap (`--#{$prefix}progress-gap-color`) above remains the fallback for the other browsers.
+@supports (width: attr(value #{$progress-attr-number})) {
+  .progress:has(> progress:not(:indeterminate)) {
+    background-color: transparent;
+  }
+
+  .progress-bar:is(progress):not(:indeterminate) {
+    --#{$prefix}progress-value: clamp(0%, calc(attr(value #{$progress-attr-number}, 0) / attr(max #{$progress-attr-number}, 1) * 100%), 100%);
+    --#{$prefix}progress-track-start: calc(max(var(--#{$prefix}progress-value), var(--#{$prefix}progress-height)) + var(--#{$prefix}progress-gap));
+    --#{$prefix}progress-track-radius: min(var(--#{$prefix}progress-border-radius), calc(var(--#{$prefix}progress-height) / 2));
+    --#{$prefix}progress-track-cap: calc(var(--#{$prefix}progress-track-start) + var(--#{$prefix}progress-track-radius)); // Center of the rounded start of the track
+
+    // A rounded start (circle) followed by the rest of the track, which is rounded at its end by the progress indicator itself
+    background-image: radial-gradient(circle at var(--#{$prefix}progress-track-cap) 50%, var(--#{$prefix}progress-track-bg) 0 var(--#{$prefix}progress-track-radius), transparent var(--#{$prefix}progress-track-radius)), linear-gradient(to right, transparent calc(var(--#{$prefix}progress-track-start) + var(--#{$prefix}progress-track-radius)), var(--#{$prefix}progress-track-bg) calc(var(--#{$prefix}progress-track-start) + var(--#{$prefix}progress-track-radius)));
+
+    &::-webkit-progress-value,
+    &::-moz-progress-bar {
+      box-shadow: none;
+    }
+  }
+
+  /* rtl:raw:
+  .progress-bar:is(progress):not(:indeterminate) {
+    --#{$prefix}progress-track-cap: calc(100% - var(--#{$prefix}progress-track-start) - var(--#{$prefix}progress-track-radius));
+  }
+  */
+}
+
+// A null native progress still displays a square indicator (the native one has no width), under the `<progress>`
+.progress:has(> progress:not(:indeterminate))::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--#{$prefix}progress-height);
+  content: "";
+  background-color: var(--#{$prefix}progress-bar-bg);
+  @include border-radius(var(--#{$prefix}progress-border-radius));
+}
+
+// Indeterminate
+// The track is the background of the element and the two indicators are its pseudo-elements.
+// Keyframes adapted from the Material Web linear progress: https://github.com/material-components/material-web/blob/main/progress/internal/_linear-progress.scss
+.progress-indeterminate,
+.progress:has(> progress:indeterminate) {
+  &::before,
+  &::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: 0;
+    content: "";
+    background-color: var(--#{$prefix}progress-bar-bg);
+    box-shadow: 0 0 0 var(--#{$prefix}progress-gap) var(--#{$prefix}progress-gap-color);
+    animation-duration: $progress-indeterminate-duration;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
+
+  &::before {
+    animation-name: progress-primary-start, progress-primary-end;
+  }
+
+  &::after {
+    animation-name: progress-secondary-start, progress-secondary-end;
+  }
+}
+
+// Each indicator is placed by its two edges (the margins of an element stretched between `inset-inline: 0`), which always move
+// forward: no `transform: scaleX()`, to keep the gap and the rounded ends undistorted.
+// The curves approximate the motion of the Material Web linear progress. Values are in % of the track width.
+@keyframes progress-primary-start {
+  0% { margin-inline-start: -99.17%; }
+  20% {
+    margin-inline-start: -99.17%;
+    animation-timing-function: cubic-bezier(.8, .2, .65, 1);
+  }
+  100% { margin-inline-start: 101.44%; }
+}
+
+@keyframes progress-primary-end {
+  0% { margin-inline-end: 191.17%; }
+  20% {
+    margin-inline-end: 191.17%;
+    animation-timing-function: cubic-bezier(.5, 0, .45, 1);
+  }
+  100% { margin-inline-end: -9.44%; }
+}
+
+@keyframes progress-secondary-start {
+  0% {
+    margin-inline-start: -8.89%;
+    animation-timing-function: cubic-bezier(.7, .1, .45, .9);
+  }
+  100% { margin-inline-start: 151.39%; }
+}
+
+@keyframes progress-secondary-end {
+  0% {
+    margin-inline-end: 100.89%;
+    animation-timing-function: cubic-bezier(.6, .8, .1, .5);
+  }
+  100% { margin-inline-end: -59.39%; }
+}
+
+// Without animation, a single static partial indicator remains
+@if $enable-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .progress-indeterminate,
+    .progress:has(> progress:indeterminate) {
+      &::before {
+        margin-inline: 0 (100% - $progress-indeterminate-static-width);
         animation: none;
+      }
+
+      &::after {
+        display: none;
       }
     }
   }
+}
+
+// Stop indicator: a square of the bar height (a circle with rounded corners) at the end of the progress indicator, above everything else.
+// It only exists for the determinate type.
+.progress-stop-indicator {
+  --#{$prefix}progress-stop-size: var(--#{$prefix}progress-height);
+
+  &:not(.progress-indeterminate, :has(> progress:indeterminate))::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 2;
+    width: var(--#{$prefix}progress-stop-size);
+    content: "";
+    background-color: var(--#{$prefix}progress-bar-bg);
+    @include border-radius(var(--#{$prefix}progress-border-radius));
+  }
+}
+
+// Gap size
+.progress-gap-small {
+  --#{$prefix}progress-gap: #{px-to-rem($progress-gap-small)};
+}
+
+// Status
+.progress-neutral {
+  --#{$prefix}progress-bar-bg: #{$ouds-progress-indicator-mono-color-content-indicator};
+}
+
+.progress-accent {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-accent};
+}
+
+.progress-negative {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-negative};
+}
+
+.progress-positive {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-positive};
+}
+
+.progress-info {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-info};
+}
+
+.progress-warning {
+  --#{$prefix}progress-bar-bg: #{$ouds-color-content-status-warning};
+}
+
+// Helper text
+.progress-helper {
+  display: flex;
+  flex-wrap: wrap; // The text wraps instead of overflowing when the space is limited
+  gap: $ouds-progress-indicator-space-column-gap;
+  justify-content: center;
+  max-width: initial;
+  padding-top: $ouds-progress-indicator-space-padding-block;
+  margin-bottom: 0;
+  font-weight: $ouds-font-weight-web-label-default;
+  color: $ouds-color-content-default;
+  @include get-font-size("label-medium");
+}
+
+.progress-helper-start {
+  justify-content: flex-start;
+}
+
+.progress-helper-end {
+  justify-content: flex-end;
+}
+
+.progress-helper-split {
+  justify-content: space-between;
 }

@@ -180,6 +180,7 @@ Always pin `<version>` to a specific release (e.g. `1.4.0`) rather than leaving 
 - [Links](references/components/links.md) - Link styles
 - [Modals](references/components/modals.md) - Native dialog modal and fullscreen dialog
 - [Password input](references/components/password-input.md) - Password field with toggle
+- [Progress](references/components/progress.md) - Linear progress indicator (determinate and indeterminate)
 - [Radio buttons](references/components/radio-buttons.md) - Radio button item and Radio button, states
 - [Select input](references/components/select-input.md) - Select inputs
 - [Skeleton](references/components/skeleton.md) - Loading placeholders
@@ -192,7 +193,7 @@ Always pin `<version>` to a specific release (e.g. `1.4.0`) rather than leaving 
 
 ### Not yet documented (do not invent markup)
 
-The OUDS Web documentation site has placeholder ("Coming soon") pages for the following components — **no OUDS Web-specific markup, classes, or design guidance exists for them yet**: `card`, `carousel`, `close-button`, `collapse`, `local-navigation`, `nav-tab`, `navbar`, `offcanvas`, `pagination`, `popover`, `progress`, `quantity-selector`, `range`, `scrollspy`, `spinner`, `stepped-process`, `sticker`, `title-bar`, `toast`, `tooltip`.
+The OUDS Web documentation site has placeholder ("Coming soon") pages for the following components — **no OUDS Web-specific markup, classes, or design guidance exists for them yet**: `card`, `carousel`, `close-button`, `collapse`, `local-navigation`, `nav-tab`, `navbar`, `offcanvas`, `pagination`, `popover`, `quantity-selector`, `range`, `scrollspy`, `spinner`, `stepped-process`, `sticker`, `title-bar`, `toast`, `tooltip`.
 
 If a task requires one of these, **tell the user it isn't documented in OUDS Web yet** instead of guessing markup or falling back to plain Bootstrap classes (OUDS Web's class names, tokens, and structure regularly diverge from Bootstrap, so a Bootstrap fallback would likely be wrong).
 
