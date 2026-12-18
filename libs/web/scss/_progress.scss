@@ -277,6 +277,7 @@ $progress-attr-number: "type(<number>)" !default;
   flex-wrap: wrap; // The text wraps instead of overflowing when the space is limited
   gap: $ouds-progress-indicator-space-column-gap;
   justify-content: center;
+  max-width: initial;
   padding-top: $ouds-progress-indicator-space-padding-block;
   margin-bottom: 0;
   font-weight: $ouds-font-weight-web-label-default;
