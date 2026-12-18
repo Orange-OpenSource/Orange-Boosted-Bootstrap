@@ -15,7 +15,7 @@ export default defineConfig({
     }
   },
   test: {
-    include: ['js/tests/unit/**/*.spec.js'],
+    include: ['js/tests/unit/**/*.spec.js', 'site/src/assets/**/*.spec.js'],
     globals: true,
     restoreMocks: true,
     setupFiles: ['js/tests/vitest.setup.mjs'],

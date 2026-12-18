@@ -156,7 +156,7 @@ export default [
     }
   },
   {
-    files: ['js/tests/unit/**'],
+    files: ['js/tests/unit/**', 'site/src/assets/**/*.spec.js'],
     languageOptions: { globals: { ...globals.jasmine } },
     rules: {
       'no-console': 'off',

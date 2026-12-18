@@ -5,6 +5,8 @@ on:
       - main
     paths:
       - 'libs/web/js/**'
+      - 'libs/web/site/src/assets/**/*.spec.js'
+      - 'libs/web/site/src/assets/partials/snippets.js'
       - 'package.json'
       - 'package-lock.json'
       - 'libs/web/package.json'
