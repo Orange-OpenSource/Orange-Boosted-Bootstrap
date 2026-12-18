@@ -17,7 +17,11 @@ const options = {
   includePaths: []
 }
 
-export const allTokens: IDeclaration[] = exporter(options).getArray()
+const converter = exporter(options)
+const getContent = converter.getContent.bind(converter)
+converter.getContent = () => getContent().replace(/^@(use|forward)\b[^;]*;[ \t]*$/gm, '')
+
+export const allTokens: IDeclaration[] = converter.getArray()
 
 /**
  * This function returns the current theme depending on the parameter passed (light, dark, root, root-inverted). You need to use a name containing 'modes-on' and it should exist in the _semantic.scss file.

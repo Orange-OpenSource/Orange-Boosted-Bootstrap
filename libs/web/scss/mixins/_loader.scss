@@ -1,3 +1,5 @@
+@use "../config" as *;
+
 @mixin loader($loading-color, $loading-size) {// OUDS mod: Animation keyframes
   @keyframes rotate-determinate {
     0% { stroke-dashoffset: 107 #{"/* rtl:ignore */"}; }

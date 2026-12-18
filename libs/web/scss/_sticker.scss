@@ -1,3 +1,7 @@
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+
 .sticker {
   // scss-docs-start sticker-css-vars
   --#{$prefix}sticker-size: #{$sticker-size-md};

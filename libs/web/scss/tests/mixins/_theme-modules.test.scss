@@ -1,0 +1,24 @@
+@use "sass:map";
+@use "@ouds/web-sosh/scss/ouds-web-reboot" as brand with ($prefix: test-);
+@use "@ouds/web-common/scss/functions";
+@use "@ouds/web-common/scss/variables";
+@use "@ouds/web-common/scss/variables-dark" as dark;
+@use "@ouds/web-common/scss/maps";
+
+@include describe("shared theme modules") {
+  @include it("uses the configured prefix for brand tokens and shared variables") {
+    @include assert-equal(brand.$ouds-color-content-default, var(--test-color-content-default));
+    @include assert-equal(variables.$local-nav-active-color, var(--test-primary));
+  }
+
+  @include it("derives the dark palette from the same brand as the light palette") {
+    @include assert-equal(variables.$primary, brand.$ouds-color-content-brand-primary-light);
+    @include assert-equal(dark.$primary-dark, brand.$ouds-color-content-brand-primary-dark);
+    @include assert-equal(map.get(maps.$theme-colors-rgb-dark, "primary"), functions.to-rgb(dark.$primary-dark));
+  }
+
+  @include it("keeps optional Sosh colors without requiring a heading marker") {
+    @include assert-equal(map.get(maps.$ouds-border-colors, "brand-secondary"), var(--test-color-border-brand-secondary));
+    @include assert-equal(brand.$ouds-heading-large-marker-img, null);
+  }
+}

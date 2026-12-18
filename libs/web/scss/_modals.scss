@@ -1,3 +1,9 @@
+@use "config" as *;
+@use "functions" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 // Global config
 #{$ouds-root-selector} {
   --#{$prefix}modal-border-radius: #{$ouds-modal-dialog-border-radius-default};

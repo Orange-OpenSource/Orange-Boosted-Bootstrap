@@ -1,0 +1,3 @@
+@use "../mixins/banner" as *;
+
+@include bsBanner(Reboot);

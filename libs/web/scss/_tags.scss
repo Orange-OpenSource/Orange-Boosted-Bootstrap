@@ -1,3 +1,9 @@
+@use "config" as *;
+@use "functions" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 .tag {
   $tag-loading-dasharray: 92;
   $tag-loading-animation: 2.1875s infinite linear rotate1-indeterminate, 1.25s linear infinite rotate2-indeterminate;

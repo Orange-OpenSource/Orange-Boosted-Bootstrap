@@ -1,3 +1,6 @@
+@use "../tokens" as *;
+@use "../variables" as *;
+
 // Minimum target size should be 44×44 CSS pixels
 //
 // See https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html

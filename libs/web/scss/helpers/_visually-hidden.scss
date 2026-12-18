@@ -1,8 +1,21 @@
-//
-// Visually hidden
-//
+@use "../tokens" as *;
+@use "../variables" as *;
+@use "../mixins" as *;
 
-.visually-hidden,
-.visually-hidden-focusable:not(:focus):not(:focus-within) {
-  @include visually-hidden();
+@mixin styles() {
+  //
+  // Visually hidden
+  //
+
+  // Extensions must live in the same module as the selector they extend.
+  @if $enable-bootstrap-compatibility {
+    .valid-feedback {
+      @extend .visually-hidden;
+    }
+  }
+
+  .visually-hidden,
+  .visually-hidden-focusable:not(:focus):not(:focus-within) {
+    @include visually-hidden();
+  }
 }

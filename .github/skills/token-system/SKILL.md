@@ -53,17 +53,21 @@ color: $ouds-color-content-default-light;
 
 `$core-ouds-*`, `$core-orange-*`, `$core-sosh-*` — no semantic meaning, breaks on redesign.
 
-### 4. Never edit auto-generated files
+### 4. Keep generated token values generator-owned
 
 Read-only per brand: `_raw.scss`, `_semantic.scss`, `_component.scss`, `_*-custom-props.scss`
 
 Only `_composite.scss` is hand-editable (elevation, fonts, SVG icons, Sass maps).
 
-### 5. Import order is critical
+The `@use` headers required for Sass modules are part of the generated-file format. Keep the external token generator in sync; do not make manual value edits in generated files.
+
+### 5. Module dependency order is critical
 
 ```
-_raw → _semantic → _semantic-colors-custom-props → _composite → _component-colors-custom-props → _component
+@forward raw → semantic → semantic-colors-custom-props → composite → component-colors-custom-props → component
 ```
+
+Use the brand `tokens` module with `@use` and a namespace, or load the brand `ouds-web` entry point to configure tokens and shared variables together.
 
 ### 6. New tokens → all 3 brands
 

@@ -1,3 +1,9 @@
+@use "sass:map";
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 //
 // Basic OUDS Web table
 //
@@ -176,7 +182,7 @@
 // Generate series of `.table-responsive-*` classes for configuring the screen
 // size of where your table will overflow.
 
-@each $breakpoint in map-keys($grid-breakpoints) {
+@each $breakpoint in map.keys($grid-breakpoints) {
   @include media-breakpoint-down($breakpoint) {
     $breakpoint-prefix: breakpoint-prefix($breakpoint, $grid-breakpoints);
     .#{$breakpoint-prefix}table-responsive {

@@ -1,3 +1,8 @@
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 .footer {
   // scss-docs-start footer-css-vars
   --#{$prefix}footer-gap: 0;

@@ -1,13 +1,7 @@
-$prefix: bs-;
-$enable-important-utilities: false;
+@use "@ouds/web-orange/scss/ouds-web-reboot" as brand;
+@use "@ouds/web-common/scss/mixins/utilities" as *;
 
-// OUDS mod
-@import "../../config";
-@import "../../functions"; // Added because needed by "variables"
-@import "../../../packages/orange/scss/tokens";
-@import "../../variables"; // Added to avoid undefined variable error like `$white`
-// End mod
-@import "../../mixins/utilities";
+brand.$enable-important-utilities: false;
 
 @mixin test-generate-utility($params...) {
   @include assert() {
@@ -41,7 +35,7 @@ $enable-important-utilities: false;
 
   @include describe("global $enable-important-utilities: true") {
     @include it("sets !important") {
-      $enable-important-utilities: true !global;
+      brand.$enable-important-utilities: true;
 
       @include test-generate-utility(
         (
@@ -58,7 +52,7 @@ $enable-important-utilities: false;
         }
       }
 
-      $enable-important-utilities: false !global;
+      brand.$enable-important-utilities: false;
     }
   }
 

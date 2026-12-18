@@ -1,3 +1,9 @@
+@use "sass:map";
+@use "sass:meta";
+@use "tokens" as *;
+@use "config" as *;
+@use "functions" as *;
+
 // Variables
 //
 // Variables should follow the `$component-state-property-size` formula for
@@ -132,15 +138,6 @@ $light-border-subtle:     $ouds-color-border-default-light !default; // OUDS mod
 $dark-border-subtle:      $ouds-color-border-default-light !default; // OUDS mod: instead of `$gray-500`
 // scss-docs-end theme-border-subtle-variables
 
-// Characters which are escaped by the escape-svg function
-$escaped-characters: (
-  ("<", "%3c"),
-  (">", "%3e"),
-  ("#", "%23"),
-  ("(", "%28"),
-  (")", "%29"),
-) !default;
-
 // Options
 //
 // Quickly modify global styling by enabling or disabling optional features.
@@ -153,6 +150,7 @@ $enable-transitions:              true !default;
 $enable-reduced-motion:           true !default;
 $enable-smooth-scroll:            true !default;
 $enable-grid-classes:             true !default;
+$include-column-box-sizing:       false !default;
 $enable-container-classes:        true !default;
 $enable-cssgrid:                  false !default;
 $enable-button-pointers:          true !default;
@@ -282,14 +280,14 @@ $grid-breakpoints: (
 // This adjustment ensures the map is in the correct ascending order for the checks that follow.
 // Note: This requires `$enable-bootstrap-compatibility` to be set before importing this file.
 @if $enable-bootstrap-compatibility {
-  $breakpoint-2xl: map-get($grid-breakpoints, 2xl);
-  $breakpoint-3xl: map-get($grid-breakpoints, 3xl);
-  $grid-breakpoints: map-remove($grid-breakpoints, 2xl, 3xl);
-  $grid-breakpoints: map-merge($grid-breakpoints, (xxl: $breakpoint-2xl, 2xl: $breakpoint-2xl, 3xl: $breakpoint-3xl));
+  $breakpoint-2xl: map.get($grid-breakpoints, 2xl);
+  $breakpoint-3xl: map.get($grid-breakpoints, 3xl);
+  $grid-breakpoints: map.remove($grid-breakpoints, 2xl, 3xl);
+  $grid-breakpoints: map.merge($grid-breakpoints, (xxl: $breakpoint-2xl, 2xl: $breakpoint-2xl, 3xl: $breakpoint-3xl));
 }
 
-@include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
-@include _assert-starts-at-zero($grid-breakpoints, "$grid-breakpoints");
+@include assert-ascending($grid-breakpoints, "$grid-breakpoints");
+@include assert-starts-at-zero($grid-breakpoints, "$grid-breakpoints");
 
 
 // Grid containers
@@ -320,7 +318,7 @@ $container-fluid-margin: (
 // scss-docs-end container-max-widths
 // End mod
 
-@include _assert-ascending($container-max-widths, "$container-max-widths");
+@include assert-ascending($container-max-widths, "$container-max-widths");
 
 
 // Grid columns
@@ -492,7 +490,7 @@ $display-font-sizes: (
 ) !default;
 
 @if $enable-bootstrap-compatibility {
-  $display-font-sizes: map-merge(
+  $display-font-sizes: map.merge(
     $display-font-sizes,
     (
       1: "display-large",
@@ -751,7 +749,7 @@ $input-plaintext-color:                 null !default; // OUDS mod: instead of `
 
 $input-height-inner:                    calc($input-line-height * 1em + $input-padding-y * 2) !default;
 $input-height-inner-half:               $spacer !default; // OUDS mod
-$input-height-inner-quarter:            map-get($spacers, 2) !default; // OUDS mod
+$input-height-inner-quarter:            map.get($spacers, 2) !default; // OUDS mod
 
 $input-height:                          2.5rem !default;
 $input-height-sm:                       1.875rem !default;
@@ -1387,7 +1385,7 @@ $popover-header-line-height:        1.11 !default; // OUDS mod
 $popover-header-bg:                 $popover-bg !default; // OUDS mod: instead of `var(--#{$prefix}secondary-bg)`
 $popover-header-color:              var(--#{$prefix}heading-color) !default; // OUDS mod: instead of `$headings-color`
 $popover-header-padding-top:        $popover-padding-y !default; // OUDS mod
-$popover-header-padding-bottom:     map-get($spacers, 2) !default; // OUDS mod
+$popover-header-padding-bottom:     map.get($spacers, 2) !default; // OUDS mod
 $popover-header-padding-y:          initial !default; // OUDS mod: instead of `.5rem`
 $popover-header-padding-x:          $spacer * .9 !default; // OUDS mod: instead of `$spacer`
 
@@ -1505,7 +1503,7 @@ $progress-border-radius:            var(--#{$prefix}border-radius) !default;
 $progress-box-shadow:               var(--#{$prefix}box-shadow-inset) !default;
 $progress-bar-color:                var(--#{$prefix}highlight-color) !default; // OUDS mod: instead of `$white`
 $progress-bar-font-weight:          $font-weight-bold !default; // OUDS mod
-$progress-bar-text-indent:          map-get($spacers, 2) !default; // OUDS mod
+$progress-bar-text-indent:          map.get($spacers, 2) !default; // OUDS mod
 $progress-bar-bg:                   var(--#{$prefix}primary) !default; // OUDS mod: instead of `$primary`
 $progress-bar-animation-timing:     1s linear infinite !default;
 $progress-bar-transition:           width .6s ease !default;
@@ -1720,8 +1718,8 @@ $step-link-active-color:      $black !default;
 $step-link-active-outline:    $black !default;
 $step-link-next-color:        var(--#{$prefix}link-color) !default;
 $step-link-line-height:       $line-height-sm !default;
-$step-link-marker:            counter(var(--bs-stepped-process-counter)) inspect("\A0") !default;
-$step-link-marker-lg:         counter(var(--bs-stepped-process-counter)) inspect(".\A0") !default;
+$step-link-marker:            counter(var(--bs-stepped-process-counter)) meta.inspect("\A0") !default;
+$step-link-marker-lg:         counter(var(--bs-stepped-process-counter)) meta.inspect(".\A0") !default;
 $step-link-text-decoration:   $link-decoration !default;
 // scss-docs-end stepped-process
 
@@ -1830,5 +1828,3 @@ $local-nav-border-color:        var(--#{$prefix}color-border-default) !default;
 $local-nav-border-width:        calc(var(--#{$prefix}border-width) * .5) !default;
 // scss-docs-end local-nav-variables
 // End mod
-
-@import "variables-dark"; // TODO: can be removed safely in v6, only here to avoid breaking changes in v5.3

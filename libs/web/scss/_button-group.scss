@@ -1,3 +1,9 @@
+@use "sass:map";
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 // Make the div behave like a button
 .btn-group,
 .btn-group-vertical {
@@ -125,10 +131,10 @@
         background:
           linear-gradient(
             transparent $btn-border-width,
-            transparent map-get($spacers, 1),
-            currentcolor map-get($spacers, 1),
-            currentcolor calc(100% - map-get($spacers, 1)),
-            transparent calc(100% - map-get($spacers, 1)),
+            transparent map.get($spacers, 1),
+            currentcolor map.get($spacers, 1),
+            currentcolor calc(100% - map.get($spacers, 1)),
+            transparent calc(100% - map.get($spacers, 1)),
             transparent calc(100% - $btn-border-width)
           );
       }

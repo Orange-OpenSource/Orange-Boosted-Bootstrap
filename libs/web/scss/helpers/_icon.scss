@@ -1,3 +1,9 @@
+@use "sass:string";
+@use "../config" as *;
+@use "../tokens" as *;
+@use "../variables" as *;
+@use "../maps" as *;
+
 // scss-docs-start ouds-font-icon-common
 %icon-size {
   flex-shrink: 0;
@@ -10,10 +16,10 @@
 
 @each $font-ref, $font-name in $ouds-font-sizes {
   @each $icon-size in $ouds-icon-sizes {
-    @if str-slice($font-name, 1, 5) != "/code" {
+    @if string.slice($font-name, 1, 5) != "/code" {
       .#{$font-ref}-#{$icon-size}-icon {
         @extend %icon-size;
-        font-size: var(--#{$prefix}icon-#{$icon-size}-with-#{str-slice($font-name, 2)}) if($enable-important-utilities, !important, null);
+        font-size: var(--#{$prefix}icon-#{$icon-size}-with-#{string.slice($font-name, 2)}) if($enable-important-utilities, !important, null);
       }
     }
   }

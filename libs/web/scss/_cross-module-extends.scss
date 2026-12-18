@@ -1,0 +1,65 @@
+@use "sass:list";
+@use "sass:map";
+@use "variables" as *;
+
+// Sass modules only apply an `@extend` to the extending module and to the modules it loads.
+// Some component extends also target selectors written in other components (e.g. `.btn` in
+// `_button-group.scss`, `.link` in the forms, `h1` in `_title-bars.scss`). Include this mixin
+// at the root of an entry point, after every component, to apply them to the whole stylesheet
+// like the legacy `@import` stack did.
+//
+// Keep this list in sync with the extends of `_typography-styles.scss`, `_links-styles.scss`
+// and `_buttons.scss`. `!optional` is required: the extending modules already declare the same
+// extends, and Sass would otherwise wrongly report their targets as not found.
+@mixin cross-module-extends() {
+  .h1 {
+    @extend h1 !optional;
+  }
+
+  .h2 {
+    @extend h2 !optional;
+  }
+
+  .h3 {
+    @extend h3 !optional;
+  }
+
+  .h4 {
+    @extend h4 !optional;
+  }
+
+  .h5 {
+    @extend h5 !optional;
+  }
+
+  .h6 {
+    @extend h6 !optional;
+  }
+
+  $displays: map.keys($display-font-sizes);
+  @for $i from list.length($displays) through 1 {
+    .display-#{list.nth($displays, $i)} {
+      @extend %heading !optional;
+    }
+  }
+
+  .small {
+    @extend small !optional;
+  }
+
+  .mark {
+    @extend mark !optional;
+  }
+
+  .link-chevron,
+  .link-external,
+  .link-expand {
+    @extend .link !optional;
+  }
+
+  .btn-close {
+    @extend .btn !optional;
+    @extend .btn-minimal !optional;
+    @extend .btn-icon !optional;
+  }
+}

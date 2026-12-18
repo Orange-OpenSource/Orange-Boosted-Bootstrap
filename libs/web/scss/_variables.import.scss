@@ -1,0 +1,6 @@
+// Legacy @import callers supply their token values as implicit configuration.
+@forward "tokens" hide brand-token;
+@forward "variables";
+// Preserve the automatic dark variables and contrast helpers for these callers.
+@forward "variables-dark";
+@forward "contrast";

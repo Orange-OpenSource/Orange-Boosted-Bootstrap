@@ -1,3 +1,10 @@
+@use "sass:meta";
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "contrast" as *;
+@use "mixins" as *;
+
 // Notes on the classes:
 //
 // 1. .carousel.pointer-event should ideally be pan-y (to allow for users to scroll vertically)
@@ -262,7 +269,7 @@
         background-color: inherit;
         transform-origin: left;
         animation: carousel-progress calc(#{$carousel-indicator-animation-interval} / 2) linear infinite, carousel-progress-half $carousel-indicator-animation-interval step-end infinite;
-        @include border-radius(inspect($carousel-indicator-active-radius), $carousel-indicator-active-radius);
+        @include border-radius(meta.inspect($carousel-indicator-active-radius), $carousel-indicator-active-radius);
       }
 
       @keyframes carousel-progress {

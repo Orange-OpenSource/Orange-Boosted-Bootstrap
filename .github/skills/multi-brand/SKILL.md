@@ -32,6 +32,7 @@ description: 'Multi-brand architecture for OUDS Web (Orange, Sosh, Orange Compac
 | `scss/tokens/_component.scss` | Never |
 | `scss/tokens/_*-custom-props.scss` | Never |
 | `scss/tokens/_composite.scss` | **Yes** |
+| `scss/_ouds-web-config.scss` | Yes |
 | `scss/ouds-web.scss` | Yes |
 
 ---
@@ -50,16 +51,13 @@ description: 'Multi-brand architecture for OUDS Web (Orange, Sosh, Orange Compac
 ## Brand entry point order
 
 ```scss
-// packages/<brand>/scss/ouds-web.scss
-@import "@ouds/web-common/scss/config";
-@import "@ouds/web-common/scss/functions";
-@import "@ouds/web-<brand>/scss/tokens";      // ← Brand tokens HERE
-@import "@ouds/web-common/scss/variables";    // Maps OUDS → Bootstrap
-@import "@ouds/web-common/scss/variables-dark";
-@import "@ouds/web-common/scss/maps";
-@import "@ouds/web-common/scss/mixins";
-// ... component imports
+// Consumer custom.scss
+@use "@ouds/web-<brand>/scss/ouds-web" as ouds with (
+  $body-bg: #000
+);
 ```
+
+For a custom component stack, first `@use` `@ouds/web-<brand>/scss/ouds-web-config` with any overrides, then `@use` the required shared component modules. The generated token sources also need Sass `@use` headers; keep the external token generator in sync so regeneration preserves them.
 
 ---
 

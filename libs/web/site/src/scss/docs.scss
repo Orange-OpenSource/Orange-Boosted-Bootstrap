@@ -32,11 +32,11 @@ $enable-cssgrid: true;
 $enable-bullet-list-tick: true;
 $enable-bootstrap-compatibility: true;
 // fusv-enable
-@import "../../../scss/grid";
+@import "@ouds/web-common/scss/grid";
 
 // Here to avoid any edge behavior in the docs
 .bd-bullet-list {
-  @import "../../../scss/bullet-list";
+  @import "@ouds/web-common/scss/bullet-list";
 }
 
 // Load docs components

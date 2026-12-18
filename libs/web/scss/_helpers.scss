@@ -1,11 +1,15 @@
-@import "helpers/color-bg";
-// OUDS mod: no @import "helpers/colored-links";
-@import "helpers/focus-ring";
-@import "helpers/icon";
+@use "sass:meta";
+@use "helpers/color-bg";
+// OUDS mod: no colored-links
+@use "helpers/focus-ring";
+@use "helpers/icon";
 // OUDS mod: no import of `icon-link`
-@import "helpers/position";
-@import "helpers/stacks";
-@import "helpers/visually-hidden";
-@import "helpers/stretched-link";
-@import "helpers/text-truncation";
-@import "helpers/vr";
+@use "helpers/position";
+@use "helpers/stacks";
+@use "helpers/visually-hidden";
+
+// Keep the remaining helpers after the visually-hidden rules in the cascade.
+@include visually-hidden.styles();
+@include meta.load-css("helpers/stretched-link");
+@include meta.load-css("helpers/text-truncation");
+@include meta.load-css("helpers/vr");

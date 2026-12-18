@@ -1,12 +1,7 @@
-@import "../../config";
-@import "../../functions";
-@import "../../../packages/orange/scss/tokens";
-@import "../../variables";
-@import "../../mixins";
+@use "@ouds/web-orange/scss/ouds-web-reboot" as brand;
+@use "@ouds/web-common/scss/mixins/box-shadow" as *;
 
-$original-enable-shadows: $enable-shadows;
-
-$enable-shadows: true !global;
+brand.$enable-shadows: true;
 
 @include describe("box-shadow mixin") {
   @include it("handles single none value") {
@@ -165,7 +160,7 @@ $enable-shadows: true !global;
   }
 
   @include it("respects $enable-shadows variable") {
-    $enable-shadows: false !global;
+    brand.$enable-shadows: false;
 
     @include assert() {
       @include output() {
@@ -180,8 +175,6 @@ $enable-shadows: true !global;
       }
     }
 
-    $enable-shadows: true !global;
+    brand.$enable-shadows: true;
   }
 }
-
-$enable-shadows: $original-enable-shadows !global;

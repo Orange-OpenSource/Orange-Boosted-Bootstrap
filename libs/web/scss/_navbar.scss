@@ -1,3 +1,10 @@
+@use "sass:map";
+@use "config" as *;
+@use "functions" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 // Navbar
 //
 // Provide a static navbar from which we expand to create full-width, fixed, and
@@ -400,7 +407,7 @@
 // scss-docs-start navbar-expand-loop
 // Generate series of `.navbar-expand-*` responsive classes for configuring
 // where your navbar collapses.
-@each $breakpoint in map-keys($grid-breakpoints) {
+@each $breakpoint in map.keys($grid-breakpoints) {
   $next: breakpoint-next($breakpoint, $grid-breakpoints);
   $breakpoint-prefix: breakpoint-prefix($next, $grid-breakpoints);
 
@@ -538,7 +545,7 @@
 
 
 .header-minimized {
-  @each $breakpoint in map-keys($grid-breakpoints) {
+  @each $breakpoint in map.keys($grid-breakpoints) {
     $next: breakpoint-next($breakpoint, $grid-breakpoints);
 
     .#{breakpoint-prefix($next, $grid-breakpoints)}navbar-expand,

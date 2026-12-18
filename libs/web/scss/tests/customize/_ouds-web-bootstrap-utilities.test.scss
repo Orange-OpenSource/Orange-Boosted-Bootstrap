@@ -1,27 +1,11 @@
-// stylelint-disable no-duplicate-at-import-rules
-
-$enable-bootstrap-compatibility: null !default;
-$utilities: ();
-$grid-breakpoints: (
-  2xs: 0,
-  xs: 390px, // 390px
-  sm: 480px, // 480px
-  md: 736px, // 736px
-  lg: 1024px, // 1024px
-  xl: 1320px, // 1320px
-  2xl: 1640px, // 1640px
-  3xl: 1880px // 1880px
-);
-$enable-important-utilities: true;
+@use "@ouds/web-orange/scss/ouds-web-reboot" as brand;
+@use "@ouds/web-common/scss/utilities/generate";
 
 @include describe("customize/ouds-web-bootstrap-utilities") {
   @include it("generates only OUDS utilities") {
     @include assert() {
       @include output() {
-        $enable-bootstrap-compatibility: false !global;
-        @import "../../config";
-        @import "../../functions";
-        @import "../../mixins";
+        brand.$enable-bootstrap-compatibility: false;
 
         $utilities: (
           "opacity": (
@@ -62,9 +46,9 @@ $enable-important-utilities: true;
             ),
             bootstrap-compatibility: true
           ),
-        ) !global;
+        );
 
-        @import "../../utilities/api";
+        @include generate.generate-utilities($utilities);
       }
       @include expect() {
         .opacity-invisible {
@@ -113,16 +97,7 @@ $enable-important-utilities: true;
   @include it("generates OUDS and Bootstrap utilities") {
     @include assert() {
       @include output() {
-        $enable-bootstrap-compatibility: true !global;
-        // This adjustment ensures the map is in the correct ascending order for the checks that follow.
-        // Note: This requires `$enable-bootstrap-compatibility` to be set before importing this file.
-        $breakpoint-2xl: map-get($grid-breakpoints, 2xl);
-        $breakpoint-3xl: map-get($grid-breakpoints, 3xl);
-        $grid-breakpoints: map-remove($grid-breakpoints, 2xl, 3xl);
-        $grid-breakpoints: map-merge($grid-breakpoints, (xxl: $breakpoint-2xl, 2xl: $breakpoint-2xl, 3xl: $breakpoint-3xl));
-        @import "../../config";
-        @import "../../functions";
-        @import "../../mixins";
+        brand.$enable-bootstrap-compatibility: true;
 
         $utilities: (
           "opacity": (
@@ -163,9 +138,9 @@ $enable-important-utilities: true;
             ),
             bootstrap-compatibility: true
           ),
-        ) !global;
+        );
 
-        @import "../../utilities/api";
+        @include generate.generate-utilities($utilities);
       }
 
       @include expect() {
@@ -236,4 +211,3 @@ $enable-important-utilities: true;
     }
   }
 }
-// stylelint-enable no-duplicate-at-import-rules

@@ -1,3 +1,7 @@
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+
 .title-bar {
   // scss-docs-start title-bar-css-vars
   --#{$prefix}title-bar-bg: #{$title-bar-bg};

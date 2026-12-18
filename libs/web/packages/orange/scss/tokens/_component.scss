@@ -4,6 +4,11 @@
 // Orange Core tokens version 1.2.0
 // Orange System tokens version 2.7.0
 
+@use "@ouds/web-common/scss/config" as *;
+@use "raw" as *;
+@use "semantic" as *;
+@use "semantic-colors-custom-props" as *;
+
 // Accordion
 
 // scss-docs-start ouds-component-accordion

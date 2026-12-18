@@ -1,11 +1,17 @@
-//
-// Form text
-//
+@use "../tokens" as *;
+@use "../variables" as *;
+@use "../mixins" as *;
 
-.form-text {
-  margin-top: $form-text-margin-top;
-  @include get-font-size("label-medium"); // OUDS mod: instead of font-size: $form-text-font-size;
-  // OUDS mod: no font-style
-  // OUDS mod: no font-weight
-  color: $form-text-color;
+@mixin styles() {
+  //
+  // Form text
+  //
+
+  .form-text {
+    margin-top: $form-text-margin-top;
+    @include get-font-size("label-medium"); // OUDS mod: instead of font-size: $form-text-font-size;
+    // OUDS mod: no font-style
+    // OUDS mod: no font-weight
+    color: $form-text-color;
+  }
 }

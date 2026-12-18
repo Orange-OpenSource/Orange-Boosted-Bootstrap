@@ -1,12 +1,8 @@
-// stylelint-disable selector-attribute-quotes
+@use "sass:color";
+@use "@ouds/web-orange/scss/ouds-web-reboot" as *;
+@use "@ouds/web-common/scss/config";
 
-@import "../../config";
-@import "../../functions";
-@import "../../../packages/orange/scss/tokens";
-@import "../../variables";
-@import "../../variables-dark";
-@import "../../maps";
-@import "../../mixins";
+// stylelint-disable selector-attribute-quotes
 
 @include describe("global $color-mode-type: data") {
   @include it("generates data attribute selectors for dark mode") {
@@ -19,7 +15,7 @@
           }
         }
         @include color-mode(dark, true) {
-          --custom-color: #{mix($indigo, $blue, 50%)};
+          --custom-color: #{color.mix($indigo, $blue, 50%)};
         }
       }
       @include expect() {
@@ -43,7 +39,7 @@
 
 @include describe("global $color-mode-type: media-query") {
   @include it("generates media queries for dark mode") {
-    $color-mode-type: media-query !global;
+    config.$color-mode-type: media-query;
 
     @include assert() {
       @include output() {
@@ -54,7 +50,7 @@
           }
         }
         @include color-mode(dark, true) {
-          --custom-color: #{mix($indigo, $blue, 50%)};
+          --custom-color: #{color.mix($indigo, $blue, 50%)};
         }
       }
       @include expect() {
@@ -72,6 +68,6 @@
       }
     }
 
-    $color-mode-type: data !global;
+    config.$color-mode-type: data;
   }
 }

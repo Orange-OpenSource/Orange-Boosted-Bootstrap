@@ -27,21 +27,17 @@ $enable-rounded: true;
 // fusv-enable
 
 // Load Bootstrap variables and mixins
-@import "../../../scss/variables";
-@import "../../../scss/maps";
-@import "../../../scss/mixins";
-
 // fusv-disable
 $enable-grid-classes: false;
 $enable-cssgrid: true;
 $enable-bullet-list-tick: true;
 $enable-bootstrap-compatibility: true;
 // fusv-enable
-@import "../../../scss/grid";
+@import "@ouds/web-common/scss/grid";
 
 // Here to avoid any edge behavior in the docs
 .bd-bullet-list {
-  @import "../../../scss/bullet-list";
+  @import "@ouds/web-common/scss/bullet-list";
 }
 
 
@@ -56,7 +52,7 @@ $enable-bootstrap-compatibility: true;
 @import "layout";
 @import "toc";
 @import "footer";
-@import "../../../scss/modals"; // need this to have access to modal mixins in the next file
+@import "@ouds/web-common/scss/modals"; // need this to have access to modal mixins in the next file
 @import "component-examples";
 // OUDS mod: no import "callouts";
 @import "clipboard-js";

@@ -1,3 +1,8 @@
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 .local-nav {
   // scss-docs-start local-nav-css-vars
   --#{$prefix}local-nav-padding-y: #{$local-nav-padding-y};

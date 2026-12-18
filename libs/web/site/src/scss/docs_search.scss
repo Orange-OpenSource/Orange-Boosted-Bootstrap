@@ -14,7 +14,7 @@ $enable-transitions:              true;
 $enable-reduced-motion:           true;
 $enable-rounded:                  true;
 
-@import "../../../scss/mixins";
+@import "@ouds/web-common/scss/mixins";
 
 @import "@docsearch/css/dist/style";
 @import "search";

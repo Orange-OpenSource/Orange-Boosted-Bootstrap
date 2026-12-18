@@ -1,12 +1,25 @@
-@import "forms/labels";
-@import "forms/form-text";
-@import "forms/form-control";
-@import "forms/control-item";
-@import "forms/form-range";
+@use "forms/labels";
+@use "forms/form-text";
+@use "forms/form-control";
+@use "forms/control-item";
+@use "forms/form-range";
 // OUDS mod: no floating-labels
-@import "forms/input-group";
-@import "forms/star-rating"; // OUDS mod
-@import "forms/validation";
-@import "forms/quantity-selector"; // OUDS mod
-@import "forms/select-input"; // OUDS mod
-@import "forms/text-input"; // OUDS mod
+@use "forms/input-group";
+@use "forms/star-rating"; // OUDS mod
+@use "forms/validation";
+@use "forms/quantity-selector"; // OUDS mod
+@use "forms/select-input"; // OUDS mod
+@use "forms/text-input"; // OUDS mod
+
+// Form selectors extend one another, so emit the rules in a single scope.
+@include labels.styles();
+@include form-text.styles();
+@include form-control.styles();
+@include control-item.styles();
+@include form-range.styles();
+@include input-group.styles();
+@include star-rating.styles();
+@include validation.styles();
+@include quantity-selector.styles();
+@include select-input.styles();
+@include text-input.styles();

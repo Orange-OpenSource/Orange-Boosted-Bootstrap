@@ -1,28 +1,15 @@
-@import "@ouds/web-common/scss/mixins/banner";
-@include bsBanner(Grid);
+@use "@ouds/web-common/scss/banners/ouds-web-grid";
 
-$include-column-box-sizing: true !default;
+@forward "ouds-web-config" with ($include-column-box-sizing: true !default);
+@use "ouds-web-config" as config;
 
-@import "@ouds/web-common/scss/config";
-@import "@ouds/web-common/scss/functions";
-@import "@ouds/web-orange/scss/tokens";
-@import "@ouds/web-common/scss/variables";
-@import "@ouds/web-common/scss/variables-dark";
-@import "@ouds/web-common/scss/maps";
+@use "@ouds/web-common/scss/containers";
+@use "@ouds/web-common/scss/grid";
+@use "@ouds/web-common/scss/utilities/generate";
 
-@import "@ouds/web-common/scss/mixins/breakpoints";
-@import "@ouds/web-common/scss/mixins/container";
-@import "@ouds/web-common/scss/mixins/grid";
-@import "@ouds/web-common/scss/mixins/utilities";
-
-@import "@ouds/web-common/scss/containers";
-@import "@ouds/web-common/scss/grid";
-
-@import "@ouds/web-common/scss/utilities";
 // Only use the utilities we need
-// stylelint-disable-next-line scss/dollar-variable-default
-$utilities: map-get-multiple(
-  $utilities,
+@include generate.generate-utilities(config.map-get-multiple(
+  config.$utilities,
   (
     "display",
     "order",
@@ -57,6 +44,4 @@ $utilities: map-get-multiple(
     "padding-bottom",
     "padding-start",
   )
-);
-
-@import "@ouds/web-common/scss/utilities/api";
+));

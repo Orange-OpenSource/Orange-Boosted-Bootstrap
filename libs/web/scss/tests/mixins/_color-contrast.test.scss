@@ -1,10 +1,4 @@
-@import "../../config";
-@import "../../functions";
-@import "../../../packages/orange/scss/tokens";
-@import "../../variables";
-@import "../../variables-dark";
-@import "../../maps";
-@import "../../mixins";
+@use "@ouds/web-orange/scss/ouds-web-reboot" as *;
 
 @include describe("color-contrast function") {
   @include it("should return a color when contrast ratio equals minimum requirement (WCAG 2.1 compliance)") {

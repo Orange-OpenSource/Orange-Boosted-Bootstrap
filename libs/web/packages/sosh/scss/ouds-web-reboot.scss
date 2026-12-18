@@ -1,12 +1,6 @@
-@import "@ouds/web-common/scss/mixins/banner";
-@include bsBanner(Reboot);
+@use "@ouds/web-common/scss/banners/ouds-web-reboot";
 
-@import "@ouds/web-common/scss/config";
-@import "@ouds/web-common/scss/functions";
-@import "@ouds/web-sosh/scss/tokens";
-@import "@ouds/web-common/scss/variables";
-@import "@ouds/web-common/scss/variables-dark";
-@import "@ouds/web-common/scss/maps";
-@import "@ouds/web-common/scss/mixins";
-@import "@ouds/web-common/scss/root";
-@import "@ouds/web-common/scss/reboot";
+@forward "ouds-web-config";
+
+@use "@ouds/web-common/scss/root";
+@use "@ouds/web-common/scss/reboot";

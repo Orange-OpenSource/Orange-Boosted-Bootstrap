@@ -11,7 +11,7 @@ toc: true
 Design tokens (from Figma) provide a shared language and mutual understanding of the design system between designers and developers. They also serve as a single source of truth for the design system, which is crucial for its maintenance and evolution. We have structured them into a three-tier architecture: raw scope, semantic scope, and component scope. For more information, please refer to the [design guidelines on design tokens](https://r.orange.fr/r/S-ouds-doc-token-intro).
 
 <Callout type="info">
-  We provide a file to import them all: `@ouds/web-[[config:brand]]/scss/tokens/_index.scss`. So in a Sass context `@import "@ouds/web-[[config:brand]]/scss/tokens";` will import all the tokens.
+  We provide a Sass module that forwards all brand tokens: `@ouds/web-[[config:brand]]/scss/tokens`. Load it with `@use "@ouds/web-[[config:brand]]/scss/tokens" as tokens;` and access values through the `tokens` namespace, for example `tokens.$ouds-border-radius-default`.
 
   Only [semantic](#semantic-tokens) and [composite tokens](#composite-tokens) should be used directly in projects. When possible, it is recommended to use these tokens via [utility classes]([[docsref:/utilities#using-our-utilities]]). All other tokens are intended for internal use by other tokens or by our components.
 </Callout>

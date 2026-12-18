@@ -1,3 +1,8 @@
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 .btn-assistant {
   --#{$prefix}btn-padding-start: #{$ouds-button-space-padding-inline-icon-start-default};
   --#{$prefix}btn-padding-end: #{$ouds-button-space-padding-inline-end-icon-start-default};

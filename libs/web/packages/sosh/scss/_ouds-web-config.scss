@@ -1,0 +1,14 @@
+// Sass configuration, brand tokens, functions, variables, maps, and mixins
+// shared by the entry points. Configure it with `@use ... with (...)`.
+@use "sass:meta";
+@forward "@ouds/web-common/scss/config";
+@forward "@ouds/web-common/scss/functions";
+@forward "tokens";
+@use "tokens" as brand-tokens;
+@use "@ouds/web-common/scss/tokens" as shared-tokens with ($brand-tokens: meta.module-variables("brand-tokens"));
+@forward "@ouds/web-common/scss/variables";
+@forward "@ouds/web-common/scss/variables-dark";
+@forward "@ouds/web-common/scss/contrast";
+@forward "@ouds/web-common/scss/maps";
+@forward "@ouds/web-common/scss/mixins";
+@forward "@ouds/web-common/scss/utilities";

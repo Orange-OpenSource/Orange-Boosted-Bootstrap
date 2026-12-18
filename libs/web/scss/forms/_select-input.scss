@@ -1,308 +1,316 @@
-// Select
+@use "../config" as *;
+@use "../functions" as *;
+@use "../tokens" as *;
+@use "../variables" as *;
+@use "../mixins" as *;
 
-.select-input {
-  @extend %text-item-common;
-  --#{$prefix}text-input-min-width: #{px-to-rem($ouds-select-input-size-min-width)};
-  --#{$prefix}text-input-min-height: #{px-to-rem($ouds-text-input-size-min-height)};
+@mixin styles() {
+  // Select
 
-  &.component-max-width {
-    max-width: px-to-rem($ouds-text-input-size-max-width);
-  }
-}
+  .select-input {
+    @extend %text-item-common;
+    --#{$prefix}text-input-min-width: #{px-to-rem($ouds-select-input-size-min-width)};
+    --#{$prefix}text-input-min-height: #{px-to-rem($ouds-text-input-size-min-height)};
 
-.select-input-field {
-  position: absolute;
-  inset: 0;
-  width: 100%; // Avoid a bug on FF 125 and less
-  padding-top: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-top) + var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small));
-  padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-trailing-action-width));
-  padding-bottom: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-bottom));
-  padding-left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
-  font-weight: $ouds-font-weight-system-web-moderate;
-  color: $ouds-color-content-default;
-  text-overflow: ellipsis;
-  appearance: none;
-  background-color: var(--#{$prefix}text-input-background-color);
-  border-color: var(--#{$prefix}text-input-border-color);
-  border-style: solid;
-  border-width: var(--#{$prefix}text-input-border-width-top) var(--#{$prefix}text-input-border-width-right) var(--#{$prefix}text-input-border-width-bottom) var(--#{$prefix}text-input-border-width-left);
-  @include border-radius(var(--#{$prefix}text-input-border-radius), 0);
-
-  &:hover {
-    --#{$prefix}text-input-background-color: #{$ouds-color-action-support-hover};
-    --#{$prefix}text-input-border-color: #{$ouds-text-input-color-border-hover};
+    &.component-max-width {
+      max-width: px-to-rem($ouds-text-input-size-max-width);
+    }
   }
 
-  &:focus-visible {
-    --#{$prefix}text-input-border-width-bottom: #{$ouds-text-input-border-width-focus};
-    --#{$prefix}text-input-background-color: #{$ouds-color-action-support-focus};
-    --#{$prefix}text-input-border-color: #{$ouds-text-input-color-border-focus};
-
-    // To avoid different behavior between browsers
-    // Chrome considers select as an input and doesn't make any difference between focus and focus-visible
-    // Firefox considers select as an element and does make a difference between focus and focus-visible
-    outline: 0;
-    box-shadow: none;
-  }
-
-  // Forgive Safari's selectors list
-  &:is(:open, :active) {
-    --#{$prefix}text-input-border-width-bottom: #{$ouds-text-input-border-width-focus};
-    --#{$prefix}text-input-background-color: #{$ouds-color-action-support-pressed};
-    --#{$prefix}text-input-border-color: #{$ouds-text-input-color-border-focus};
-  }
-
-  &:disabled:where(:not(.loading-indeterminate, .loading-determinate)) {
-    --#{$prefix}text-input-background-color: #{$ouds-color-action-support-disabled};
-    --#{$prefix}text-input-border-color: #{$ouds-color-action-disabled};
-    color: $ouds-color-action-disabled;
-  }
-
-  &:disabled {
-    pointer-events: none;
-  }
-}
-
-.select-input-field:is(:user-invalid, [aria-invalid="true"]) {
-  --#{$prefix}text-input-background-color: #{$ouds-color-surface-status-negative-muted};
-  --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-enabled};
-  padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap-trailing-error) + px-to-rem($ouds-button-size-icon-only-default));
-
-  &:hover {
-    --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-hover};
-  }
-
-  &:focus-visible {
-    --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-focus};
-  }
-
-  // Forgive Safari's selectors list
-  &:is(:open, :active) {
-    --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-pressed};
-  }
-}
-
-.select-input-container {
-  position: relative;
-  min-width: var(--#{$prefix}text-input-min-width);
-  min-height: var(--#{$prefix}text-input-min-height);
-  padding-top: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-top));
-  padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right));
-  padding-bottom: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-bottom));
-  padding-left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
-  color: $ouds-color-content-muted;
-  @include get-font-size("label-large");
-
-  &::after {
+  .select-input-field {
     position: absolute;
-    top: 50%;
-    right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) + $ouds-button-space-inset-icon-only-default);
-    display: block;
-    width: px-to-rem($ouds-button-size-icon-only-default);
-    height: px-to-rem($ouds-button-size-icon-only-default);
-    pointer-events: none;
-    content: "";
-    background-color: var(--#{$prefix}color-content-default);
-    mask: $select-input-chevron no-repeat 50% / px-to-rem($ouds-button-size-icon-only-default);
-    transform: translate(0, -50%);
-  }
-
-  // Leading icon
-  > img,
-  > svg {
-    position: absolute;
-    top: calc(var(--#{$prefix}text-input-min-height) / 2 - var(--#{$prefix}text-input-icon-size) / 2 - var(--#{$prefix}text-input-border-width-top));
-    left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
-    z-index: 2;
-    width: var(--#{$prefix}text-input-icon-size);
-    min-width: var(--#{$prefix}text-input-icon-size);
-    height: var(--#{$prefix}text-input-icon-size);
-    color: var(--#{$prefix}color-content-muted);
-    pointer-events: none;
-  }
-
-  > label {
-    position: absolute;
-    top: 50%;
-    z-index: 1;
-    width: calc(100% - var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-trailing-action-width) - var(--#{$prefix}text-input-column-gap));
-    max-height: 100%;
-    overflow: hidden;
+    inset: 0;
+    width: 100%; // Avoid a bug on FF 125 and less
+    padding-top: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-top) + var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small));
+    padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-trailing-action-width));
+    padding-bottom: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-bottom));
+    padding-left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+    font-weight: $ouds-font-weight-system-web-moderate;
+    color: $ouds-color-content-default;
     text-overflow: ellipsis;
-    pointer-events: none;
-    transform: translate(0, -50%);
-    @include transition(font-size .15s ease-in-out, top .15s ease-out);
-  }
+    appearance: none;
+    background-color: var(--#{$prefix}text-input-background-color);
+    border-color: var(--#{$prefix}text-input-border-color);
+    border-style: solid;
+    border-width: var(--#{$prefix}text-input-border-width-top) var(--#{$prefix}text-input-border-width-right) var(--#{$prefix}text-input-border-width-bottom) var(--#{$prefix}text-input-border-width-left);
+    @include border-radius(var(--#{$prefix}text-input-border-radius), 0);
 
-  &:has(> svg:not(.loader)),
-  &:has(> img) {
-    > .select-input-field {
-      padding-left: calc(var(--#{$prefix}text-input-icon-size) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+    &:hover {
+      --#{$prefix}text-input-background-color: #{$ouds-color-action-support-hover};
+      --#{$prefix}text-input-border-color: #{$ouds-text-input-color-border-hover};
     }
 
-    > label {
-      padding-left: calc(var(--#{$prefix}text-input-icon-size) + var(--#{$prefix}text-input-column-gap));
+    &:focus-visible {
+      --#{$prefix}text-input-border-width-bottom: #{$ouds-text-input-border-width-focus};
+      --#{$prefix}text-input-background-color: #{$ouds-color-action-support-focus};
+      --#{$prefix}text-input-border-color: #{$ouds-text-input-color-border-focus};
+
+      // To avoid different behavior between browsers
+      // Chrome considers select as an input and doesn't make any difference between focus and focus-visible
+      // Firefox considers select as an element and does make a difference between focus and focus-visible
+      outline: 0;
+      box-shadow: none;
+    }
+
+    // Forgive Safari's selectors list
+    &:is(:open, :active) {
+      --#{$prefix}text-input-border-width-bottom: #{$ouds-text-input-border-width-focus};
+      --#{$prefix}text-input-background-color: #{$ouds-color-action-support-pressed};
+      --#{$prefix}text-input-border-color: #{$ouds-text-input-color-border-focus};
+    }
+
+    &:disabled:where(:not(.loading-indeterminate, .loading-determinate)) {
+      --#{$prefix}text-input-background-color: #{$ouds-color-action-support-disabled};
+      --#{$prefix}text-input-border-color: #{$ouds-color-action-disabled};
+      color: $ouds-color-action-disabled;
+    }
+
+    &:disabled {
+      pointer-events: none;
     }
   }
 
-  &:has(:open)::after {
-    mask-image: $select-input-expanded-chevron;
+  .select-input-field:is(:user-invalid, [aria-invalid="true"]) {
+    --#{$prefix}text-input-background-color: #{$ouds-color-surface-status-negative-muted};
+    --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-enabled};
+    padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-column-gap-trailing-error) + px-to-rem($ouds-button-size-icon-only-default));
+
+    &:hover {
+      --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-hover};
+    }
+
+    &:focus-visible {
+      --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-focus};
+    }
+
+    // Forgive Safari's selectors list
+    &:is(:open, :active) {
+      --#{$prefix}text-input-border-color: #{$ouds-color-action-negative-pressed};
+    }
   }
 
-  &:has(.select-input-field:disabled:where(:not(.loading-indeterminate, .loading-determinate))) {
-    color: $ouds-color-action-disabled;
+  .select-input-container {
+    position: relative;
+    min-width: var(--#{$prefix}text-input-min-width);
+    min-height: var(--#{$prefix}text-input-min-height);
+    padding-top: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-top));
+    padding-right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-border-width-right));
+    padding-bottom: calc(var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}text-input-border-width-bottom));
+    padding-left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+    color: $ouds-color-content-muted;
+    @include get-font-size("label-large");
 
     &::after {
-      background-color: $ouds-color-content-disabled;
+      position: absolute;
+      top: 50%;
+      right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) + $ouds-button-space-inset-icon-only-default);
+      display: block;
+      width: px-to-rem($ouds-button-size-icon-only-default);
+      height: px-to-rem($ouds-button-size-icon-only-default);
+      pointer-events: none;
+      content: "";
+      background-color: var(--#{$prefix}color-content-default);
+      mask: $select-input-chevron no-repeat 50% / px-to-rem($ouds-button-size-icon-only-default);
+      transform: translate(0, -50%);
+    }
+
+    // Leading icon
+    > img,
+    > svg {
+      position: absolute;
+      top: calc(var(--#{$prefix}text-input-min-height) / 2 - var(--#{$prefix}text-input-icon-size) / 2 - var(--#{$prefix}text-input-border-width-top));
+      left: calc(var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+      z-index: 2;
+      width: var(--#{$prefix}text-input-icon-size);
+      min-width: var(--#{$prefix}text-input-icon-size);
+      height: var(--#{$prefix}text-input-icon-size);
+      color: var(--#{$prefix}color-content-muted);
+      pointer-events: none;
+    }
+
+    > label {
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      width: calc(100% - var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-trailing-action-width) - var(--#{$prefix}text-input-column-gap));
+      max-height: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      transform: translate(0, -50%);
+      @include transition(font-size .15s ease-in-out, top .15s ease-out);
+    }
+
+    &:has(> svg:not(.loader)),
+    &:has(> img) {
+      > .select-input-field {
+        padding-left: calc(var(--#{$prefix}text-input-icon-size) + var(--#{$prefix}text-input-column-gap) + var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-border-width-left));
+      }
+
+      > label {
+        padding-left: calc(var(--#{$prefix}text-input-icon-size) + var(--#{$prefix}text-input-column-gap));
+      }
+    }
+
+    &:has(:open)::after {
+      mask-image: $select-input-expanded-chevron;
+    }
+
+    &:has(.select-input-field:disabled:where(:not(.loading-indeterminate, .loading-determinate))) {
+      color: $ouds-color-action-disabled;
+
+      &::after {
+        background-color: $ouds-color-content-disabled;
+      }
+    }
+
+    &:has(.select-input-field:disabled) {
+      > label {
+        pointer-events: none;
+
+        &::after {
+          color: currentcolor;
+        }
+      }
+    }
+
+    // Forgive Safari's selectors list
+    &:is(:has(:open), :not(:has(:disabled:checked))) {
+      > label {
+        top: calc(var(--#{$prefix}text-input-padding-y) + .5 * (var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small)) + .5 * (var(--#{$prefix}text-input-min-height) - 2 * var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small) - var(--#{$prefix}font-size-label-large) * var(--#{$prefix}font-line-height-label-large)));
+        white-space: nowrap;
+        @include get-font-size("label-small");
+      }
+    }
+
+    .loader {
+      position: absolute;
+      top: 50%;
+      right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) + $ouds-button-space-inset-icon-only-default);
+      left: auto;
+      display: none;
+      width: px-to-rem($ouds-button-size-progress-indicator-default);
+      height: px-to-rem($ouds-button-size-progress-indicator-default);
+      pointer-events: none;
+      transform: translate(0, -50%) rotate(-90deg);
+
+      > .loader-inner {
+        fill: none;
+        stroke: var(--#{$prefix}color-content-default);
+        stroke-dasharray: var(--#{$prefix}loading-dasharray);
+        stroke-width: 6;
+        transform-origin: center;
+        animation: var(--#{$prefix}loading-animation);
+      }
+    }
+
+    &:has(.loading-indeterminate) {
+      --#{$prefix}loading-dasharray: 96;
+      --#{$prefix}loading-animation: 2.1875s infinite linear rotate1-indeterminate, 1.25s linear infinite rotate2-indeterminate;
+    }
+
+    &:has(.loading-determinate) {
+      --#{$prefix}loading-dasharray: 107;
+      --#{$prefix}loading-animation: var(--#{$prefix}loading-time) infinite linear rotate-determinate;
+    }
+
+    &:has(.loading-indeterminate, .loading-determinate) {
+      .loader {
+        display: block;
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+
+    ~ .link {
+      @extend %text-input-message;
     }
   }
 
-  &:has(.select-input-field:disabled) {
-    > label {
-      pointer-events: none;
+  .select-input-container:has(:user-invalid, [aria-invalid="true"]) {
+    color: $ouds-color-action-negative-enabled;
 
-      &::after {
-        color: currentcolor;
+    &::before {
+      position: absolute;
+      top: 50%;
+      right: calc(var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-trailing-action-padding-right) + var(--#{$prefix}text-input-column-gap-trailing-error));
+      z-index: 5;
+      display: block;
+      width: px-to-rem($ouds-button-size-icon-only-default);
+      height: px-to-rem($ouds-button-size-icon-only-default);
+      pointer-events: none;
+      content: "";
+      background-color: currentcolor;
+      mask: var(--#{$prefix}alert-error-icon) no-repeat 50% / px-to-rem($ouds-button-size-icon-only-default);
+      transform: translate(0, -50%);
+    }
+
+    &:has(:hover) {
+      color: $ouds-color-action-negative-hover;
+    }
+
+    &:has(:focus-visible) {
+      color: $ouds-color-action-negative-focus;
+    }
+
+    // Forgive Safari's selectors list
+    &:is(:has(:open), :has(:active)) {
+      color: $ouds-color-action-negative-pressed;
+    }
+
+    > label {
+      max-width: calc(100% - var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-trailing-action-width) - var(--#{$prefix}text-input-column-gap) - px-to-rem($ouds-button-size-icon-only-default) - var(--#{$prefix}text-input-column-gap-trailing-error));
+    }
+
+    ~ .helper-text {
+      display: none;
+    }
+
+    ~ .error-text {
+      display: block;
+    }
+  }
+
+  .select-input-container-outlined .select-input-field {
+    --#{$prefix}text-input-background-color: transparent;
+    --#{$prefix}text-input-border-width-top: #{$ouds-text-input-border-width-default};
+    --#{$prefix}text-input-border-width-right: #{$ouds-text-input-border-width-default};
+    --#{$prefix}text-input-border-width-left: #{$ouds-text-input-border-width-default};
+
+    // Forgive Safari's selectors list
+    &:is(:focus-visible, :active, :open) {
+      --#{$prefix}text-input-border-width-top: #{$ouds-text-input-border-width-focus};
+      --#{$prefix}text-input-border-width-right: #{$ouds-text-input-border-width-focus};
+      --#{$prefix}text-input-border-width-left: #{$ouds-text-input-border-width-focus};
+    }
+
+    // see https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap/issues/3465
+    @if $enable-bootstrap-compatibility {
+      &:is(:user-invalid, [aria-invalid="true"]) {
+        --#{$prefix}text-input-background-color: transparent;
       }
     }
   }
 
-  // Forgive Safari's selectors list
-  &:is(:has(:open), :not(:has(:disabled:checked))) {
-    > label {
-      top: calc(var(--#{$prefix}text-input-padding-y) + .5 * (var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small)) + .5 * (var(--#{$prefix}text-input-min-height) - 2 * var(--#{$prefix}text-input-padding-y) - var(--#{$prefix}font-size-label-small) * var(--#{$prefix}font-line-height-label-small) - var(--#{$prefix}font-size-label-large) * var(--#{$prefix}font-line-height-label-large)));
-      white-space: nowrap;
-      @include get-font-size("label-small");
-    }
-  }
-
-  .loader {
-    position: absolute;
-    top: 50%;
-    right: calc(var(--#{$prefix}text-input-trailing-action-padding-right) + $ouds-button-space-inset-icon-only-default);
-    left: auto;
-    display: none;
-    width: px-to-rem($ouds-button-size-progress-indicator-default);
-    height: px-to-rem($ouds-button-size-progress-indicator-default);
-    pointer-events: none;
-    transform: translate(0, -50%) rotate(-90deg);
-
-    > .loader-inner {
-      fill: none;
-      stroke: var(--#{$prefix}color-content-default);
-      stroke-dasharray: var(--#{$prefix}loading-dasharray);
-      stroke-width: 6;
-      transform-origin: center;
-      animation: var(--#{$prefix}loading-animation);
-    }
-  }
-
-  &:has(.loading-indeterminate) {
-    --#{$prefix}loading-dasharray: 96;
-    --#{$prefix}loading-animation: 2.1875s infinite linear rotate1-indeterminate, 1.25s linear infinite rotate2-indeterminate;
-  }
-
-  &:has(.loading-determinate) {
-    --#{$prefix}loading-dasharray: 107;
-    --#{$prefix}loading-animation: var(--#{$prefix}loading-time) infinite linear rotate-determinate;
-  }
-
-  &:has(.loading-indeterminate, .loading-determinate) {
-    .loader {
-      display: block;
-    }
-
-    &::after {
-      display: none;
-    }
-  }
-
-  ~ .link {
-    @extend %text-input-message;
-  }
-}
-
-.select-input-container:has(:user-invalid, [aria-invalid="true"]) {
-  color: $ouds-color-action-negative-enabled;
-
-  &::before {
-    position: absolute;
-    top: 50%;
-    right: calc(var(--#{$prefix}text-input-trailing-action-width) + var(--#{$prefix}text-input-trailing-action-padding-right) + var(--#{$prefix}text-input-column-gap-trailing-error));
-    z-index: 5;
-    display: block;
-    width: px-to-rem($ouds-button-size-icon-only-default);
-    height: px-to-rem($ouds-button-size-icon-only-default);
-    pointer-events: none;
-    content: "";
-    background-color: currentcolor;
-    mask: var(--#{$prefix}alert-error-icon) no-repeat 50% / px-to-rem($ouds-button-size-icon-only-default);
-    transform: translate(0, -50%);
-  }
-
-  &:has(:hover) {
-    color: $ouds-color-action-negative-hover;
-  }
-
-  &:has(:focus-visible) {
-    color: $ouds-color-action-negative-focus;
-  }
-
-  // Forgive Safari's selectors list
-  &:is(:has(:open), :has(:active)) {
-    color: $ouds-color-action-negative-pressed;
-  }
-
-  > label {
-    max-width: calc(100% - var(--#{$prefix}text-input-trailing-action-padding-right) - var(--#{$prefix}text-input-padding-x) - var(--#{$prefix}text-input-trailing-action-width) - var(--#{$prefix}text-input-column-gap) - px-to-rem($ouds-button-size-icon-only-default) - var(--#{$prefix}text-input-column-gap-trailing-error));
-  }
-
-  ~ .helper-text {
+  option:disabled[value=""] { // stylelint-disable-line selector-no-qualifying-type
     display: none;
   }
 
-  ~ .error-text {
-    display: block;
-  }
-}
-
-.select-input-container-outlined .select-input-field {
-  --#{$prefix}text-input-background-color: transparent;
-  --#{$prefix}text-input-border-width-top: #{$ouds-text-input-border-width-default};
-  --#{$prefix}text-input-border-width-right: #{$ouds-text-input-border-width-default};
-  --#{$prefix}text-input-border-width-left: #{$ouds-text-input-border-width-default};
-
-  // Forgive Safari's selectors list
-  &:is(:focus-visible, :active, :open) {
-    --#{$prefix}text-input-border-width-top: #{$ouds-text-input-border-width-focus};
-    --#{$prefix}text-input-border-width-right: #{$ouds-text-input-border-width-focus};
-    --#{$prefix}text-input-border-width-left: #{$ouds-text-input-border-width-focus};
+  option,
+  optgroup {
+    color: var(--#{$prefix}color-content-default);
+    background-color: var(--#{$prefix}color-bg-primary);
   }
 
-  // see https://github.com/Orange-OpenSource/Orange-Boosted-Bootstrap/issues/3465
   @if $enable-bootstrap-compatibility {
-    &:is(:user-invalid, [aria-invalid="true"]) {
-      --#{$prefix}text-input-background-color: transparent;
+    .form-select {
+      @extend .select-input;
+      @extend .select-input-container;
+      @extend .select-input-field;
+
+      appearance: auto;
     }
-  }
-}
-
-option:disabled[value=""] { // stylelint-disable-line selector-no-qualifying-type
-  display: none;
-}
-
-option,
-optgroup {
-  color: var(--#{$prefix}color-content-default);
-  background-color: var(--#{$prefix}color-bg-primary);
-}
-
-@if $enable-bootstrap-compatibility {
-  .form-select {
-    @extend .select-input;
-    @extend .select-input-container;
-    @extend .select-input-field;
-
-    appearance: auto;
   }
 }

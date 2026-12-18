@@ -1,3 +1,10 @@
+@use "sass:map";
+@use "config" as *;
+@use "functions" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "variables-dark" as *;
+
 // OUDS mod
 // scss-docs-start ouds-maps-borders
 $ouds-border-radiuses: (
@@ -23,15 +30,15 @@ $ouds-border-widths: (
 
 $ouds-border-colors: (
   "brand-primary": var(--#{$prefix}color-border-brand-primary),
-  "brand-secondary": if(variable-exists(ouds-color-border-brand-secondary-light), var(--#{$prefix}color-border-brand-secondary), null),
-  "brand-tertiary": if(variable-exists(ouds-color-border-brand-tertiary-light), var(--#{$prefix}color-border-brand-tertiary), null),
+  "brand-secondary": if($ouds-color-border-brand-secondary-light != null, var(--#{$prefix}color-border-brand-secondary), null),
+  "brand-tertiary": if($ouds-color-border-brand-tertiary-light != null, var(--#{$prefix}color-border-brand-tertiary), null),
   "default": var(--#{$prefix}color-border-default),
   "emphasized": var(--#{$prefix}color-border-emphasized),
   "minimal": var(--#{$prefix}color-border-minimal),
   "muted": var(--#{$prefix}color-border-muted),
   "on-brand-primary": var(--#{$prefix}color-border-on-brand-primary),
-  "on-brand-secondary": if(variable-exists(ouds-color-border-on-brand-secondary-light), var(--#{$prefix}color-border-on-brand-secondary), null),
-  "on-brand-tertiary": if(variable-exists(ouds-color-border-on-brand-tertiary-light), var(--#{$prefix}color-border-on-brand-tertiary), null),
+  "on-brand-secondary": if($ouds-color-border-on-brand-secondary-light != null, var(--#{$prefix}color-border-on-brand-secondary), null),
+  "on-brand-tertiary": if($ouds-color-border-on-brand-tertiary-light != null, var(--#{$prefix}color-border-on-brand-tertiary), null),
   "always-black": var(--#{$prefix}color-always-black),
   "always-white": var(--#{$prefix}color-always-white),
   "always-on-black": var(--#{$prefix}color-always-on-black),
@@ -96,11 +103,11 @@ $ouds-dimension-negative-space-fixed: (
   "ngridmargin": calc(-1 * var(--#{$prefix}grid-margin))
 ) !default;
 
-$ouds-dimension-negative-space-fixed: if($enable-negative-margins, map-merge(negativify-map($ouds-dimension-space-fixed), $ouds-dimension-negative-space-fixed), $ouds-dimension-negative-space-fixed) !default;
+$ouds-dimension-negative-space-fixed: if($enable-negative-margins, map.merge(negativify-map($ouds-dimension-space-fixed), $ouds-dimension-negative-space-fixed), $ouds-dimension-negative-space-fixed) !default;
 
 // *gridgap and *gridmargin should always be present and are not compatible with negativify-map as they are custom props
 // stylelint-disable-next-line scss/dollar-variable-default
-$ouds-dimension-space-fixed: map-merge(
+$ouds-dimension-space-fixed: map.merge(
   $ouds-dimension-space-fixed,
   (
     "gridgap": var(--#{$prefix}grid-gap),
@@ -164,8 +171,8 @@ $ouds-opacities: (
 // scss-docs-start ouds-maps-backgrounds
 $ouds-backgrounds-with-color: (
   "surface-brand-primary": var(--#{$prefix}color-surface-brand-primary),
-  "surface-brand-secondary": if(variable-exists(ouds-color-surface-brand-secondary-light), var(--#{$prefix}color-surface-brand-secondary), null),
-  "surface-brand-tertiary": if(variable-exists(ouds-color-surface-brand-tertiary-light), var(--#{$prefix}color-surface-brand-tertiary), null),
+  "surface-brand-secondary": if($ouds-color-surface-brand-secondary-light != null, var(--#{$prefix}color-surface-brand-secondary), null),
+  "surface-brand-tertiary": if($ouds-color-surface-brand-tertiary-light != null, var(--#{$prefix}color-surface-brand-tertiary), null),
   "surface-status-accent-emphasized": var(--#{$prefix}color-surface-status-accent-emphasized),
   "surface-status-accent-muted": var(--#{$prefix}color-surface-status-accent-muted),
   "surface-status-positive-emphasized": var(--#{$prefix}color-surface-status-positive-emphasized),
@@ -194,20 +201,20 @@ $ouds-backgrounds-without-color: (
   "opacity-lowest": var(--#{$prefix}color-opacity-lowest),
   "transparent": transparent,
 ) !default;
-$ouds-backgrounds: map-merge($ouds-backgrounds-with-color, $ouds-backgrounds-without-color) !default;
+$ouds-backgrounds: map.merge($ouds-backgrounds-with-color, $ouds-backgrounds-without-color) !default;
 // scss-docs-end ouds-maps-backgrounds
 
 // scss-docs-start ouds-maps-text-colors
 $ouds-text-colors: (
   "brand-primary": var(--#{$prefix}color-content-brand-primary),
-  "brand-secondary": if(variable-exists(ouds-color-content-brand-secondary), var(--#{$prefix}color-content-brand-secondary), null),
-  "brand-tertiary": if(variable-exists(ouds-color-content-brand-tertiary), var(--#{$prefix}color-content-brand-tertiary), null),
+  "brand-secondary": if($ouds-color-content-brand-secondary != null, var(--#{$prefix}color-content-brand-secondary), null),
+  "brand-tertiary": if($ouds-color-content-brand-tertiary != null, var(--#{$prefix}color-content-brand-tertiary), null),
   "default": var(--#{$prefix}color-content-default),
   "disabled": var(--#{$prefix}color-content-disabled),
   "muted": var(--#{$prefix}color-content-muted),
   "on-brand-primary": var(--#{$prefix}color-content-on-brand-primary),
-  "on-brand-secondary": if(variable-exists(ouds-color-content-on-brand-secondary), var(--#{$prefix}color-content-on-brand-secondary), null),
-  "on-brand-tertiary": if(variable-exists(ouds-color-content-on-brand-tertiary), var(--#{$prefix}color-content-on-brand-tertiary), null),
+  "on-brand-secondary": if($ouds-color-content-on-brand-secondary != null, var(--#{$prefix}color-content-on-brand-secondary), null),
+  "on-brand-tertiary": if($ouds-color-content-on-brand-tertiary != null, var(--#{$prefix}color-content-on-brand-tertiary), null),
   "on-status-accent-emphasized": var(--#{$prefix}color-content-on-status-accent-emphasized),
   "on-status-accent-muted": var(--#{$prefix}color-content-on-status-accent-muted),
   "on-status-info-emphasized": var(--#{$prefix}color-content-on-status-info-emphasized),
@@ -341,7 +348,7 @@ $utilities-colors: $theme-colors-rgb !default;
 // scss-docs-end utilities-colors
 
 // scss-docs-start utilities-text-colors
-$utilities-text: map-merge(
+$utilities-text: map.merge(
   $utilities-colors,
   (
     "primary":    var(--#{$prefix}color-content-brand-primary), // OUDS mod
@@ -372,7 +379,7 @@ $utilities-text-emphasis-colors: (
 // scss-docs-end utilities-text-colors
 
 // scss-docs-start utilities-bg-colors
-$utilities-bg: map-merge(
+$utilities-bg: map.merge(
   $utilities-colors,
   (
     "primary":    var(--#{$prefix}color-surface-brand-primary), // OUDS mod
@@ -403,7 +410,7 @@ $utilities-bg-subtle: (
 // scss-docs-end utilities-bg-colors
 
 // scss-docs-start utilities-border-colors
-$utilities-border: map-merge(
+$utilities-border: map.merge(
   $utilities-colors,
   (
     "primary":    var(--#{$prefix}color-border-brand-primary), // OUDS mod

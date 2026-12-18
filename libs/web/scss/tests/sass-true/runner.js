@@ -10,7 +10,7 @@ const sass = require('sass')
 
 module.exports = (filename, { describe, it }) => {
   const data = fs.readFileSync(filename, 'utf8')
-  const TRUE_SETUP = '$true-terminal-output: false; @import "true";'
+  const TRUE_SETUP = '@use "true" as * with ($terminal-output: false);\n'
   const sassString = TRUE_SETUP + data
 
   runSass(
@@ -21,6 +21,6 @@ module.exports = (filename, { describe, it }) => {
       sass
     },
     sassString,
-    { loadPaths: [path.dirname(filename)] }
+    { loadPaths: [path.dirname(filename), ...require.resolve.paths('@ouds/web-common')] }
   )
 }

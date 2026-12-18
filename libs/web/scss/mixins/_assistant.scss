@@ -1,3 +1,7 @@
+@use "../config" as *;
+@use "../tokens" as *;
+@use "../variables" as *;
+
 @mixin assistant {
   --#{$prefix}assistant-gradient-unit: 82deg;
   --#{$prefix}assistant-border-gradient:

@@ -17,7 +17,7 @@ Figma (design decisions)
   → Merged to main
 ```
 
-### Generated files per brand (5 files, all read-only)
+### Generated files per brand (5 files, values are generator-owned)
 
 | File | Content |
 |---|---|
@@ -35,6 +35,8 @@ Figma (design decisions)
 - Embedded SVG icon data URIs
 - Sass maps
 - Heading marker SVG and dimensions (`$ouds-heading-large-marker-img/-width/-height`, set to `null` for a brand without a marker)
+
+Generated files include Sass `@use` directives that declare dependencies between token layers. Keep these directives in the external token generator so regeneration preserves the module-compatible output; generated token values remain generator-owned.
 
 ---
 

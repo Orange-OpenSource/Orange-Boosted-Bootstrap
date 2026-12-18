@@ -1,8 +1,15 @@
+@use "sass:map";
+@use "config" as *;
+@use "functions" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "maps" as *;
+
 // Utilities
 
 $utilities: () !default;
 // stylelint-disable-next-line scss/dollar-variable-default
-$utilities: map-merge(
+$utilities: map.merge(
   (
     // scss-docs-start utils-vertical-align
     "align": (
@@ -449,49 +456,49 @@ $utilities: map-merge(
       responsive-bootstrap: true, // OUDS mod
       property: margin,
       class: m,
-      values: map-merge($spacers, (auto: auto)),
+      values: map.merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-x": (
       responsive-bootstrap: true, // OUDS mod
       property: margin-inline,
       class: mx,
-      values: map-merge($spacers, (auto: auto)),
+      values: map.merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-y": (
       responsive-bootstrap: true, // OUDS mod
       property: margin-block,
       class: my,
-      values: map-merge($spacers, (auto: auto)),
+      values: map.merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-top": (
       responsive-bootstrap: true, // OUDS mod
       property: margin-top,
       class: mt,
-      values: map-merge($spacers, (auto: auto)),
+      values: map.merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-end": (
       responsive-bootstrap: true, // OUDS mod
       property: margin-right,
       class: me,
-      values: map-merge($spacers, (auto: auto)),
+      values: map.merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-bottom": (
       responsive-bootstrap: true, // OUDS mod
       property: margin-bottom,
       class: mb,
-      values: map-merge($spacers, (auto: auto)),
+      values: map.merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     "margin-start": (
       responsive-bootstrap: true, // OUDS mod
       property: margin-left,
       class: ms,
-      values: map-merge($spacers, (auto: auto)),
+      values: map.merge($spacers, (auto: auto)),
       bootstrap-compatibility: true
     ),
     // Negative margin utilities
@@ -696,43 +703,43 @@ $utilities: map-merge(
       responsive: true,
       property: margin,
       class: m,
-      values: map-merge($ouds-dimension-space-fixed, (auto: auto))
+      values: map.merge($ouds-dimension-space-fixed, (auto: auto))
     ),
     "margin-x-ouds": (
       responsive: true,
       property: margin-inline,
       class: mx,
-      values: map-merge($ouds-dimension-space-fixed, (auto: auto))
+      values: map.merge($ouds-dimension-space-fixed, (auto: auto))
     ),
     "margin-y-ouds": (
       responsive: true,
       property: margin-block,
       class: my,
-      values: map-merge($ouds-dimension-space-fixed, (auto: auto))
+      values: map.merge($ouds-dimension-space-fixed, (auto: auto))
     ),
     "margin-top-ouds": (
       responsive: true,
       property: margin-top,
       class: mt,
-      values: map-merge($ouds-dimension-space-fixed, (auto: auto))
+      values: map.merge($ouds-dimension-space-fixed, (auto: auto))
     ),
     "margin-end-ouds": (
       responsive: true,
       property: margin-right,
       class: me,
-      values: map-merge($ouds-dimension-space-fixed, (auto: auto))
+      values: map.merge($ouds-dimension-space-fixed, (auto: auto))
     ),
     "margin-bottom-ouds": (
       responsive: true,
       property: margin-bottom,
       class: mb,
-      values: map-merge($ouds-dimension-space-fixed, (auto: auto))
+      values: map.merge($ouds-dimension-space-fixed, (auto: auto))
     ),
     "margin-start-ouds": (
       responsive: true,
       property: margin-left,
       class: ms,
-      values: map-merge($ouds-dimension-space-fixed, (auto: auto))
+      values: map.merge($ouds-dimension-space-fixed, (auto: auto))
     ),
     // Negative fixed margin utilities
     "negative-margin-ouds": (
@@ -982,7 +989,7 @@ $utilities: map-merge(
       property: color,
       class: text,
       // OUDS mod: no local-vars
-      values: map-merge(
+      values: map.merge(
         $utilities-text-colors,
         (
           "muted": var(--#{$prefix}color-content-muted), // Deprecated in Bootstrap // OUDS mod: instead of `var(--#{$prefix}secondary-color)`
@@ -1020,7 +1027,7 @@ $utilities: map-merge(
       property: background-color,
       class: bg,
       // OUDS mod: no local-vars
-      values: map-merge(
+      values: map.merge(
         $utilities-bg-colors,
         (
           // OUDS mod: no "transparent"

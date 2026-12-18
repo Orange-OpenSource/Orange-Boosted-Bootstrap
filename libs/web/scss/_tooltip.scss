@@ -1,3 +1,8 @@
+@use "config" as *;
+@use "tokens" as *;
+@use "variables" as *;
+@use "mixins" as *;
+
 // Base class
 .tooltip {
   // scss-docs-start tooltip-css-vars

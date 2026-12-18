@@ -3,30 +3,34 @@
 ---
 
 <style is:global lang="scss">
-  $ouds-root-selector: '&';
+  @use '../../../../packages/orange/scss/_ouds-web-config' as * with ($ouds-root-selector: "[data-bs-brand='orange']");
+
   [data-bs-brand='orange'] {
     $brand: 'orange';
-    @import '../../../../scss/config';
-    @import '../../../../scss/functions';
-    @import '../../../../packages/orange/scss/tokens';
     @import '../../scss/docs_prod';
     @import '../../../static/orange/docs/[version]/assets/fonts/solaris-icons';
+    @import '../../scss/docs_search';
   }
+</style>
+
+<style is:global lang="scss">
+  @use '../../../../packages/orange-compact/scss/_ouds-web-config' as * with ($ouds-root-selector: "[data-bs-brand='orange-compact']");
+
   [data-bs-brand='orange-compact'] {
     $brand: 'orange-compact';
-    @import '../../../../scss/config';
-    @import '../../../../scss/functions';
-    @import '../../../../packages/orange-compact/scss/tokens';
     @import '../../scss/docs_prod';
     @import '../../../static/orange-compact/docs/[version]/assets/fonts/solaris-icons';
+    @import '../../scss/docs_search';
   }
+</style>
+
+<style is:global lang="scss">
+  @use '../../../../packages/sosh/scss/_ouds-web-config' as * with ($ouds-root-selector: "[data-bs-brand='sosh']");
+
   [data-bs-brand='sosh'] {
     $brand: 'sosh';
-    @import '../../../../scss/config';
-    @import '../../../../scss/functions';
-    @import '../../../../packages/sosh/scss/tokens';
     @import '../../scss/docs_prod';
     @import '../../../static/sosh/docs/[version]/assets/fonts/solaris-icons';
+    @import '../../scss/docs_search';
   }
-  @import '../../scss/docs_search';
 </style>

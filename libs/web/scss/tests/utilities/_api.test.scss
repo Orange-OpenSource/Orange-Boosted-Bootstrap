@@ -1,12 +1,5 @@
-@import "../../config";
-@import "../../functions";
-@import "../../../packages/orange/scss/tokens";
-@import "../../variables";
-@import "../../variables-dark";
-@import "../../maps";
-@import "../../mixins";
-
-$utilities: ();
+@use "@ouds/web-orange/scss/ouds-web-reboot" as brand;
+@use "@ouds/web-common/scss/utilities/generate";
 
 @include describe("utilities/api") {
   @include it("generates utilities for each breakpoints") {
@@ -25,18 +18,17 @@ $utilities: ();
         values: (large: 1.25rem),
         print: true
       )
-    ) !global;
+    );
 
-    $grid-breakpoints: (
+    brand.$grid-breakpoints: (
       xs: 0,
       sm: 333px,
       md: 666px
-    ) !global;
-
+    );
 
     @include assert() {
       @include output() {
-        @import "../../utilities/api";
+        @include generate.generate-utilities($utilities);
       }
 
       @include expect() {
