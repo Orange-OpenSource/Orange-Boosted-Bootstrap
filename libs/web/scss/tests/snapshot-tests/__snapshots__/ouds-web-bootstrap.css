@@ -12112,6 +12112,26 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-progress-gap-offset: calc(-1 * var(--bs-progress-gap));
 }
 */
+@supports (width: attr(value type(<number>))) {
+  .progress:has(> progress:not(:indeterminate)) {
+    background-color: transparent;
+  }
+  .progress-bar:is(progress):not(:indeterminate) {
+    --bs-progress-value: clamp(0%, calc(attr(value type(<number>), 0) / attr(max type(<number>), 1) * 100%), 100%);
+    --bs-progress-track-start: calc(max(var(--bs-progress-value), var(--bs-progress-height)) + var(--bs-progress-gap));
+    --bs-progress-track-radius: min(var(--bs-progress-border-radius), calc(var(--bs-progress-height) / 2));
+    --bs-progress-track-cap: calc(var(--bs-progress-track-start) + var(--bs-progress-track-radius));
+    background-image: radial-gradient(circle at var(--bs-progress-track-cap) 50%, var(--bs-progress-track-bg) 0 var(--bs-progress-track-radius), transparent var(--bs-progress-track-radius)), linear-gradient(to right, transparent calc(var(--bs-progress-track-start) + var(--bs-progress-track-radius)), var(--bs-progress-track-bg) calc(var(--bs-progress-track-start) + var(--bs-progress-track-radius)));
+  }
+  .progress-bar:is(progress):not(:indeterminate)::-webkit-progress-value, .progress-bar:is(progress):not(:indeterminate)::-moz-progress-bar {
+    box-shadow: none;
+  }
+  /* rtl:raw:
+  .progress-bar:is(progress):not(:indeterminate) {
+    --bs-progress-track-cap: calc(100% - var(--bs-progress-track-start) - var(--bs-progress-track-radius));
+  }
+  */
+}
 .progress:has(> progress:not(:indeterminate))::after {
   position: absolute;
   inset-block: 0;
