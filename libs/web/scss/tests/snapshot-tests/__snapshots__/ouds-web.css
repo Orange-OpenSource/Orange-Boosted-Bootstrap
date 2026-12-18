@@ -10081,6 +10081,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
+  max-width: initial;
   padding-top: 8px;
   margin-bottom: 0;
   font-weight: 400;
