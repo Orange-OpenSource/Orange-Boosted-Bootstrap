@@ -1264,19 +1264,12 @@ $card-spacer-x:                     $spacer !default;
 $card-title-spacer-y:               $spacer * .5 !default;
 $card-title-color:                  null !default;
 $card-subtitle-color:               null !default;
-$card-border-width:                 var(--#{$prefix}border-width) !default;
-$card-border-color:                 var(--#{$prefix}color-border-default) !default; // OUDS mod: instead of `var(--#{$prefix}border-color-translucent)`
-$card-border-radius:                var(--#{$prefix}border-radius) !default;
-$card-box-shadow:                   null !default;
-$card-inner-border-radius:          calc(#{$card-border-radius} - #{$card-border-width}) !default;
 $card-cap-padding-y:                $card-spacer-bottom * .5 !default; // OUDS mod: instead of $card-spacer-y * .5 !default;
 $card-cap-padding-x:                $card-spacer-x !default;
 $card-cap-bg:                       var(--#{$prefix}highlight-bg) !default; // OUDS mod: instead of `rgba(var(--#{$prefix}body-color-rgb), .03)`
 $card-cap-color:                    var(--#{$prefix}highlight-color) !default; // OUDS mod: instead of `null`
 $card-cap-font-weight:              $font-weight-bold !default; // OUDS mod
 $card-height:                       null !default;
-$card-color:                        null !default;
-$card-bg:                           var(--#{$prefix}body-bg) !default;
 $card-img-overlay-padding:          $spacer !default;
 $card-group-margin:                 $grid-gutter-width * .5 !default;
 $card-footer-color:                 var(--#{$prefix}secondary-color) !default; // OUDS mod

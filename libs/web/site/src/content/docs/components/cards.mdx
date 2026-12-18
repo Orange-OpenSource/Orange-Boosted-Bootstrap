@@ -1,0 +1,236 @@
+---
+title: Cards
+description: A card is a surface-like UI element that groups related information within a single non-interactive surface that can include independently interactive elements.
+aliases:
+  - "/docs/components/card/"
+toc: true
+types:
+  - Card
+---
+
+<Callout type="info" title="Design guidelines">
+  For usage guidance, please refer to the [content card design guidelines](https://r.orange.fr/r/S-ouds-doc-content-card).
+</Callout>
+
+## Overview
+
+### Component types
+
+<ul class="list-unstyled grid gap-medium mb-medium">
+  <li class="g-col-6">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary">
+        <div class="card m-2 ratio-16x9 p-medium gap-medium justify-content-center" inert>
+          <span>Filled card example</span>
+          <button type="button" class="btn btn-default">Default</button>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#card">Card</a> is a surface-like UI element that groups related information within a single non-interactive surface that can include independently interactive elements.</div>
+    </div>
+  </li>
+</ul>
+
+## [[comp]] Card
+
+Card is a surface-like UI element that groups related information within a single non-interactive surface that can include independently interactive elements.
+
+Card comes in various variants and states to convey hierarchy or emphasis.
+
+### Accessibility
+
+The Card component is a non-interactive surface that can include multiple independent interactive elements within its slot.
+
+Each interactive element must have its own semantic role according to the action it performs.
+
+### Variants
+
+#### Filled
+
+This is the default card variant.
+
+```html buttonLabel="filled variant" class="bd-btn-example"
+<div class="card p-medium">
+  <span>Filled card example</span>
+</div>
+```
+
+Filled variant comes with several options specific to this variant.
+
+##### Divider
+
+Add `.card-divider` to `.card`.
+
+```html buttonLabel="filled divider variant" class="bd-btn-example"
+<ul class="list-unstyled">
+  <li>
+    <div class="card card-divider p-medium">
+      <span>Divider card example</span>
+    </div>
+  </li>
+  <li>
+    <div class="card p-medium">
+      <span>Divider card example</span>
+    </div>
+  </li>
+</ul>
+```
+
+##### Background
+
+Add `.card-no-background` to `.card` to remove predefined background.
+
+```html buttonLabel="Filled no background variant" class="bd-btn-example"
+<div class="card card-no-background p-medium">
+  <span>No background card example</span>
+</div>
+```
+
+#### Outlined
+
+Add `.card-outlined` for a minimalist card with a transparent background and a visible stroke outlining the content.
+
+```html buttonLabel="outlined variant" class="bd-btn-example"
+<div class="card card-outlined p-medium">
+  <span>Outlined card example</span>
+</div>
+```
+
+#### Elevated
+
+Add `.card-elevated` to create a visual separation thanks to a predefined shadow, giving the card a raised appearance.
+
+```html buttonLabel="elevated variant" class="bd-btn-example"
+<div class="card card-elevated p-medium">
+  <span>Elevated card example</span>
+</div>
+```
+
+##### Alternative background
+
+Add `.card-alternative` to `.card-elevated` to switch to an alternative background of the elevated variant.
+
+```html buttonLabel="alternative background variant" class="bd-btn-example"
+<div class="card card-elevated card-alternative p-medium">
+  <span>Alternative background card example</span>
+</div>
+```
+
+#### Inverse background
+
+<CalloutSoon />
+
+#### Rounded corners
+
+Rounded corners inputs is a project-wide option therefore all your inputs should either be rounded or not. Add `.use-rounded-corner-cards` on a top container (for example `<body>`) to use rounded corners.
+
+<Callout type="warning">
+  Rounded corners could be used in more emotional, immersive contexts or those tied to specific visual identities. **For standard or business-oriented usage, keep the default square corners.**
+</Callout>
+
+<Callout type="info">
+  We use a `<div>` as a parent container because we cannot use `<body>` in an example.
+</Callout>
+
+```html buttonLabel="rounded corners variant" class="bd-btn-example"
+<div class="use-rounded-corner-cards">
+  <div class="card p-medium">
+    <span>Rounded corner card example</span>
+  </div>
+</div>
+```
+
+### States
+
+#### Disabled
+
+Cards can be disabled by using `[aria-disabled="true"]` or `.disabled` on the `.card` element or any ancestors.
+
+When the card is disabled, its nested interactive components must also be disabled. For example, if you have a slot with a button, you want to disable the button to apply the right behavior and the correct visual state.
+
+```html buttonLabel="disabled cards" class="d-flex flex-column gap-medium"
+<ul class="list-unstyled">
+  <li>
+    <div class="card mb-2 p-medium gap-medium" aria-disabled="true">
+      <span>Filled disabled card example</span>
+      <!-- Disabled via its attribute -->
+      <button class="btn btn-strong" disabled>Slot</button>
+    </div>
+  </li>
+  <li>
+    <div class="card card-outlined mb-2 p-medium gap-medium" aria-disabled="true">
+      <span>Outlined disabled card example</span>
+      <!-- Disabled via its attribute -->
+      <a class="link" aria-disabled="true">This is a disabled link</a>
+    </div>
+  </li>
+  <li>
+    <div class="card card-elevated p-medium gap-medium disabled">
+      <span>Elevated disabled card example</span>
+      <!-- Disabled via its attribute -->
+      <div class="text-input mb-medium">
+        <div class="text-input-container">
+          <label for="exampleTextInputDisabledEmpty">Firstname</label>
+          <input type="text" class="text-input-field" id="exampleTextInputDisabledEmpty" placeholder=" " disabled>
+        </div>
+      </div>
+    </div>
+  </li>
+</ul>
+```
+
+#### Skeleton
+
+<SkeletonRedirect component="card" />
+
+```html buttonLabel="item skeleton"
+<div aria-busy="true" inert>
+  <div class="card p-medium">
+    <span>Skeleton card example</span>
+  </div>
+</div>
+```
+
+## [[comp]] Action Card
+
+<CalloutSoon />
+
+
+## Layout
+
+Cards are vertically centered.
+
+By default, no spacing nor padding is predefined. You may use the spacing utilities to add spacing and padding as needed.
+
+```html buttonLabel="complex content card"
+  <div class="card p-medium row-gap-medium w-50">
+
+    <h2 class="">Before activating your eSIM</h2>
+    <p>Make sure your device is connected to Wi-Fi and compatible with eSIM. Once activation starts, it may take a few minutes to complete.</p>
+    <ul class="item-list">
+
+      <li class="item item-navigation">
+        <div class="item-container">
+          <div class="item-content">
+            <div class="item-text-container">
+              <a href="#" class="item-label item-interactive">Check device compatibility</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="item item-navigation">
+        <div class="item-container">
+          <div class="item-content">
+            <div class="item-text-container">
+              <a href="#" class="item-label item-interactive">Learn how eSIM activation works</a>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+
+    <button class="btn btn-strong">Activate eSIM</button>
+
+  </div>
+```

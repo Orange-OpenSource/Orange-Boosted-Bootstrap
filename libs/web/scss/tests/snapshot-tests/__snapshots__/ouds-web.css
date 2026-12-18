@@ -8605,6 +8605,10 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-navbar-nav-link-padding-y: 14px;
 }
 
+:root {
+  --bs-card-border-radius: 0px;
+}
+
 .card {
   --bs-card-spacer-top: 0.75rem;
   --bs-card-spacer-bottom: 1rem;
@@ -8612,42 +8616,76 @@ ol.bullet-list > li > ol > li > ol > li::before {
   --bs-card-title-spacer-y: 0.5rem;
   --bs-card-title-color: ;
   --bs-card-subtitle-color: ;
-  --bs-card-border-width: var(--bs-border-width);
-  --bs-card-border-color: var(--bs-color-border-default);
-  --bs-card-border-radius: var(--bs-border-radius);
-  --bs-card-box-shadow: ;
-  --bs-card-inner-border-radius: calc(var(--bs-border-radius) - var(--bs-border-width));
+  --bs-card-inner-border-radius: calc(var(--bs-card-border-radius) - var(--bs-card-border-width));
   --bs-card-cap-padding-y: 0.5rem;
   --bs-card-cap-padding-x: 1rem;
   --bs-card-cap-bg: var(--bs-highlight-bg);
   --bs-card-cap-color: var(--bs-highlight-color);
   --bs-card-cap-font-weight: 700;
   --bs-card-height: ;
-  --bs-card-color: ;
-  --bs-card-bg: var(--bs-body-bg);
   --bs-card-img-overlay-padding: 1rem;
   --bs-card-group-margin: 0.5rem;
   --bs-card-footer-color: var(--bs-secondary-color);
+  --bs-card-color: var(--bs-color-content-default);
+  --bs-card-bg: var(--bs-color-action-support-enabled);
+  --bs-card-border-width: 0;
+  --bs-card-border-color: transparent;
+  --bs-card-box-shadow: 0 0 0 0 var(--bs-elevation-color-none);
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   height: var(--bs-card-height);
+  color: var(--bs-card-color);
   word-wrap: break-word;
   background-color: var(--bs-card-bg);
   background-clip: border-box;
   border: var(--bs-card-border-width) solid var(--bs-card-border-color);
+  box-shadow: var(--bs-card-box-shadow);
   border-radius: var(--bs-card-border-radius);
 }
 .card > hr {
   margin-right: 0;
   margin-left: 0;
 }
+.card:not(.card-outlined, .card-elevated, .card-inverse-background).card-divider {
+  border-bottom: 1px solid var(--bs-color-border-muted);
+}
+.card:not(.card-outlined, .card-elevated, .card-inverse-background).card-no-background:not([aria-disabled=true], .disabled, [aria-busy=true]) {
+  --bs-card-bg: transparent;
+}
+.card.card-outlined {
+  --bs-card-bg: transparent;
+  --bs-card-border-width: 1px;
+  --bs-card-border-color: var(--bs-color-border-default);
+}
+.card.card-outlined[aria-disabled=true], .card.card-outlined.disabled {
+  --bs-card-border-color: var(--bs-color-action-disabled);
+}
+.card.card-elevated {
+  --bs-card-bg: var(--bs-card-color-bg-elevated-enabled);
+  --bs-card-box-shadow: 0 1px 2px 0 var(--bs-elevation-color-raised);
+}
+.card.card-elevated.card-alternative {
+  --bs-card-bg: var(--bs-color-action-support-enabled);
+}
+.card.card-elevated:is([aria-disabled=true], .disabled) {
+  --bs-card-bg: var(--bs-card-color-bg-elevated-disabled);
+}
+.card.card-elevated:is([aria-disabled=true], .disabled).card-alternative {
+  --bs-card-bg: var(--bs-color-action-support-disabled);
+}
+.card:is([aria-disabled=true], .disabled) {
+  --bs-card-color: var(--bs-color-content-disabled);
+}
+
+.use-rounded-corner-cards {
+  --bs-card-border-radius: 12px !important;
+}
 
 .card-body {
   flex: 1 1 auto;
   padding: var(--bs-card-spacer-top) var(--bs-card-spacer-x) var(--bs-card-spacer-bottom);
-  color: var(--bs-card-color);
 }
 
 .card-title {
@@ -12281,7 +12319,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
     transform: translate3d(100%, 0, 0);
   }
 }
-.skeleton, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item), [aria-busy=true] :is(.alert, .btn, .btn-close, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
+.skeleton, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item), [aria-busy=true] :is(.alert, .btn, .btn-close, .card, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
 .link-external,
 .link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input) {
   position: relative;
@@ -12291,14 +12329,14 @@ ol.bullet-list > li > ol > li > ol > li::before {
   background-color: transparent;
   border: 0;
 }
-.skeleton > *, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item) > *, [aria-busy=true] :is(.alert, .btn, .btn-close, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
+.skeleton > *, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item) > *, [aria-busy=true] :is(.alert, .btn, .btn-close, .card, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
 .link-external,
 .link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input) > * {
   visibility: hidden;
 }
-.skeleton::before, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::before, [aria-busy=true] :is(.alert, .btn, .btn-close, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
+.skeleton::before, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::before, [aria-busy=true] :is(.alert, .btn, .btn-close, .card, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
 .link-external,
-.link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input)::before, .skeleton::after, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::after, [aria-busy=true] :is(.alert, .btn, .btn-close, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
+.link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input)::before, .skeleton::after, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::after, [aria-busy=true] :is(.alert, .btn, .btn-close, .card, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
 .link-external,
 .link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input)::after {
   all: unset;
@@ -12308,7 +12346,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   display: block;
   content: "";
 }
-.skeleton::before, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::before, [aria-busy=true] :is(.alert, .btn, .btn-close, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
+.skeleton::before, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::before, [aria-busy=true] :is(.alert, .btn, .btn-close, .card, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
 .link-external,
 .link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input)::before {
   width: unset !important;
@@ -12317,7 +12355,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   -webkit-mask: unset !important;
   mask: unset !important;
 }
-.skeleton::after, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::after, [aria-busy=true] :is(.alert, .btn, .btn-close, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
+.skeleton::after, [aria-busy=true] :is(.bullet-list > li, .checkbox-item, .radio-button-item, .switch-item, .item)::after, [aria-busy=true] :is(.alert, .btn, .btn-close, .card, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
 .link-external,
 .link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input)::after {
   background: linear-gradient(270deg, var(--bs-color-opacity-transparent) 3%, var(--bs-color-opacity-lower) 47%, var(--bs-color-opacity-transparent) 97%);
@@ -12325,7 +12363,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   animation: skeleton-wave 1.25s 2s ease-in-out infinite;
 }
 
-[aria-busy=true] :is(.alert, .btn, .btn-close, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
+[aria-busy=true] :is(.alert, .btn, .btn-close, .card, .checkbox-standalone, .chip-interactive, .icon-interactive, .icon-assistant, .link, .link-chevron,
 .link-external,
 .link-expand, .radio-button-standalone, .select-input, .switch-standalone > .control-item-indicator, .tag, .text-area, .text-input) {
   --bs-skeleton-margin-block: 0;

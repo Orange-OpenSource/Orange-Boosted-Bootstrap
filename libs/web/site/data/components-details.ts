@@ -151,6 +151,13 @@ export const componentsDetails: ComponentCardData[] = [
     snippet: `<button type="button" class="btn btn-default">Label</button>`
   },
   {
+    name: 'Card',
+    slug: 'card',
+    link: 'cards#card',
+    category: 'Content display',
+    snippet: `<div class="card p-medium">Label</div>`
+  },
+  {
     name: 'Categorical tag',
     slug: 'categorical-tag',
     link: 'tags#categorical-tag',
