@@ -99,6 +99,38 @@
 }
 */
 
+// Typed `attr()` (as a string, the Sass parser and Stylelint take `<number>` for operators)
+$progress-attr-number: "type(<number>)" !default;
+
+// With typed `attr()`, the value of the `<progress>` can be read to draw the track after the indicator and the gap, which is then truly
+// transparent: the painted gap (`--#{$prefix}progress-gap-color`) above remains the fallback for the other browsers.
+@supports (width: attr(value #{$progress-attr-number})) {
+  .progress:has(> progress:not(:indeterminate)) {
+    background-color: transparent;
+  }
+
+  .progress-bar:is(progress):not(:indeterminate) {
+    --#{$prefix}progress-value: clamp(0%, calc(attr(value #{$progress-attr-number}, 0) / attr(max #{$progress-attr-number}, 1) * 100%), 100%);
+    --#{$prefix}progress-track-start: calc(max(var(--#{$prefix}progress-value), var(--#{$prefix}progress-height)) + var(--#{$prefix}progress-gap));
+    --#{$prefix}progress-track-radius: min(var(--#{$prefix}progress-border-radius), calc(var(--#{$prefix}progress-height) / 2));
+    --#{$prefix}progress-track-cap: calc(var(--#{$prefix}progress-track-start) + var(--#{$prefix}progress-track-radius)); // Center of the rounded start of the track
+
+    // A rounded start (circle) followed by the rest of the track, which is rounded at its end by the progress indicator itself
+    background-image: radial-gradient(circle at var(--#{$prefix}progress-track-cap) 50%, var(--#{$prefix}progress-track-bg) 0 var(--#{$prefix}progress-track-radius), transparent var(--#{$prefix}progress-track-radius)), linear-gradient(to right, transparent calc(var(--#{$prefix}progress-track-start) + var(--#{$prefix}progress-track-radius)), var(--#{$prefix}progress-track-bg) calc(var(--#{$prefix}progress-track-start) + var(--#{$prefix}progress-track-radius)));
+
+    &::-webkit-progress-value,
+    &::-moz-progress-bar {
+      box-shadow: none;
+    }
+  }
+
+  /* rtl:raw:
+  .progress-bar:is(progress):not(:indeterminate) {
+    --#{$prefix}progress-track-cap: calc(100% - var(--#{$prefix}progress-track-start) - var(--#{$prefix}progress-track-radius));
+  }
+  */
+}
+
 // A null native progress still displays a square indicator (the native one has no width), under the `<progress>`
 .progress:has(> progress:not(:indeterminate))::after {
   position: absolute;

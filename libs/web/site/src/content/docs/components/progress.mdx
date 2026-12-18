@@ -45,7 +45,7 @@ A progress indicator is a non-interactive element. Its container, `.progress`, i
 Two structures are available, they share the same classes, custom properties and tokens:
 
 - the **`<div role="progressbar">`** structure follows the design strictly: the gap between the indicator and the track is truly transparent, whatever the background is;
-- the **`<progress>`** structure (a `.progress-bar` `<progress>` inside `.progress`) keeps native semantics, but the gap is only simulated (see [native `<progress>` element](#native-progress-element)).
+- the **`<progress>`** structure (a `.progress-bar` `<progress>` inside `.progress`) keeps native semantics, and its gap is transparent in recent browsers, otherwise only simulated (see [native `<progress>` element](#native-progress-element)).
 
 OUDS Web doesn't provide any JavaScript to update a progress indicator: it is up to you to update the value (and the matching ARIA attributes) in your own code.
 
@@ -242,11 +242,17 @@ If you want to keep the native semantics, use a `<progress class="progress-bar">
 </div>
 ```
 
-This structure is **not fully compliant with the design**, because CSS cannot read the value of the `<progress>` to cut the gap out of the track:
+To read the value of the `<progress>` and cut the gap out of the track, this structure relies on the typed `attr()` CSS function, supported by Chrome and Edge 133+, Firefox 155+ and Safari 27.3+. In these browsers, the gap is truly transparent, like with the `<div>` structure.
+
+In the other browsers, it is **not fully compliant with the design**, because CSS cannot read the value of the `<progress>`:
 
 - the gap is not transparent. It is painted with the `--bs-progress-gap-color` custom property, which defaults to the primary background color. Set it to the background color behind the progress indicator when it differs;
 - with rounded corners, the end of the gap is rounded;
 - it relies on the `:has()` selector, as the indeterminate type does.
+
+The gap of the [indeterminate](#indeterminate) type is always painted with `--bs-progress-gap-color`, whatever the structure and the browser are, as the indicators are moving.
+
+The painted gap, used by the indeterminate type and by the browsers without typed `attr()` support, can be adapted to the background:
 
 ```html buttonLabel="native progress element on a custom background"
 <div class="p-large bg-secondary">

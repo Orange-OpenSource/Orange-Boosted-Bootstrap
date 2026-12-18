@@ -8,7 +8,7 @@ A linear progress indicator is a non-interactive UI element that shows the progr
 
 - `.progress` is the container and defines the track.
 - `.progress-bar` is the indicator of the `<div>` structure: set its width with `style="width: …"`.
-- A native `<progress class="progress-bar">` inside `.progress` is also supported (`.progress` is always a `<div>`), but the gap between the indicator and the track is only simulated with `--bs-progress-gap-color`, as CSS cannot read the value.
+- A native `<progress class="progress-bar">` inside `.progress` is also supported (`.progress` is always a `<div>`), the gap between the indicator and the track is transparent in browsers supporting typed `attr()` (Chrome/Edge 133+, Firefox 155+, Safari 27.3+), and painted with `--bs-progress-gap-color` otherwise. The gap of the indeterminate type is always painted.
 
 ```html
 <div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
