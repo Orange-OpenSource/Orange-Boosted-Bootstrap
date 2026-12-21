@@ -1,7 +1,7 @@
 // Components custom properties applications
 // OUDS Core tokens version 1.12.0
 // Orange Core tokens version 1.2.0
-// Orange System tokens version 2.8.0
+// Orange System tokens version 2.9.0
 
 // scss-docs-start ouds-all-component-css-color
 // scss-docs-start ouds-component-css-color
@@ -62,8 +62,8 @@
   --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-black};
   --#{$prefix}contained-tabs-color-border-divider-enabled: #{$core-ouds-color-functional-gray-light-400};
   --#{$prefix}contained-tabs-color-border-divider-disabled: #{$core-ouds-color-functional-gray-light-400};
-  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-ouds-color-functional-sun-500};
-  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$core-ouds-color-functional-sun-750};
+  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-ouds-color-functional-sun-500}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
+  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$core-ouds-color-functional-sun-750}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
   --#{$prefix}list-item-color-badge-safety-area: #{$ouds-color-bg-primary-light}; // deprecated
   --#{$prefix}list-item-color-bg-current-enabled: #{$ouds-color-action-support-enabled-light};
   --#{$prefix}list-item-color-bg-hover: #{$ouds-color-action-support-hover-light}; // deprecated
@@ -134,8 +134,8 @@
   --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-white};
   --#{$prefix}contained-tabs-color-border-divider-enabled: #{$core-ouds-color-functional-gray-dark-480};
   --#{$prefix}contained-tabs-color-border-divider-disabled: #{$core-ouds-color-functional-gray-dark-480};
-  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-ouds-color-functional-sun-300};
-  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$ouds-color-opacity-transparent-dark};
+  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-ouds-color-functional-sun-300}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
+  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$ouds-color-opacity-transparent-dark}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
   --#{$prefix}list-item-color-badge-safety-area: #{$ouds-color-bg-primary-dark}; // deprecated
   --#{$prefix}list-item-color-bg-current-enabled: #{$ouds-color-action-support-hover-dark};
   --#{$prefix}list-item-color-bg-hover: #{$ouds-color-action-support-hover-dark}; // deprecated

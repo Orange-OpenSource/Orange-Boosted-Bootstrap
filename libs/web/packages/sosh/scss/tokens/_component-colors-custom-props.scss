@@ -1,7 +1,7 @@
 // Components custom properties applications
 // OUDS Core tokens version 1.12.0
 // Sosh Core tokens version 1.4.0
-// Sosh System tokens version 2.8.0
+// Sosh System tokens version 2.9.0
 
 // scss-docs-start ouds-all-component-css-color
 // scss-docs-start ouds-component-css-color
@@ -57,8 +57,8 @@
   --#{$prefix}link-mono-color-content-disabled: #{$core-sosh-color-opacity-black-280};
   --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-black};
   --#{$prefix}contained-tabs-color-border-divider-disabled: #{$core-sosh-color-functional-gray-light-400};
-  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-sosh-color-turbo-500};
-  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$core-sosh-color-turbo-750};
+  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-sosh-color-turbo-500}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
+  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$core-sosh-color-turbo-750}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
   --#{$prefix}button-color-bg-brand-enabled: #{$ouds-color-surface-brand-secondary-light};
   --#{$prefix}list-item-color-badge-safety-area: #{$ouds-color-bg-primary-light}; // deprecated
   --#{$prefix}list-item-color-bg-hover: #{$ouds-color-action-support-hover-light}; // deprecated
@@ -126,8 +126,8 @@
   --#{$prefix}link-mono-color-content-disabled: #{$core-sosh-color-opacity-white-440};
   --#{$prefix}link-mono-color-content-focus: #{$core-ouds-color-functional-white};
   --#{$prefix}contained-tabs-color-border-divider-disabled: #{$core-sosh-color-functional-gray-dark-480};
-  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-sosh-color-turbo-300};
-  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$ouds-color-opacity-transparent-dark};
+  --#{$prefix}icon-color-content-status-warning-external-shape: #{$core-sosh-color-turbo-300}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
+  --#{$prefix}icon-color-content-status-warning-internal-shape: #{$ouds-color-opacity-transparent-dark}; // Defines the icon asset of the component (Visual assets category), for the content area (additional qualifier
   --#{$prefix}button-color-bg-brand-enabled: #{$ouds-color-surface-brand-tertiary-dark};
   --#{$prefix}list-item-color-badge-safety-area: #{$ouds-color-bg-primary-dark}; // deprecated
   --#{$prefix}list-item-color-bg-hover: #{$ouds-color-action-support-hover-dark}; // deprecated
