@@ -476,7 +476,7 @@
   }
 
   &:active::before {
-    width: $ouds-switch-size-cursor-unselected-pressed;
+    width: $ouds-switch-size-width-cursor-unselected-pressed;
   }
 
   &:disabled,
@@ -525,8 +525,8 @@
     }
 
     &:active::before {
-      left: calc($ouds-switch-size-min-width - $ouds-switch-space-padding-inline-selected - $ouds-switch-size-cursor-selected-pressed);
-      width: $ouds-switch-size-cursor-selected-pressed;
+      left: calc($ouds-switch-size-min-width - $ouds-switch-space-padding-inline-selected - $ouds-switch-size-width-cursor-selected-pressed);
+      width: $ouds-switch-size-width-cursor-selected-pressed;
     }
 
     &:disabled {
