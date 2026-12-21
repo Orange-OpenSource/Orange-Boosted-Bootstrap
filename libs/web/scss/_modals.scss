@@ -28,7 +28,7 @@ $modal-transition-dimension: -3rem !default;
   max-height: var(--#{$prefix}modal-max-height);
   margin: var(--#{$prefix}modal-margin);
   overscroll-behavior: contain;
-  background-color: $ouds-color-overlay-modal-sheet;
+  background-color: $ouds-color-overlay-surface;
 
   &:is(:open, [open]) {
     display: flex;
@@ -227,7 +227,7 @@ $modal-transition-dimension: -3rem !default;
   flex-shrink: 0;
   flex-direction: column;
   padding: var(--#{$prefix}modal-padding-top) calc(var(--#{$prefix}space-scaled-3xlarge) + var(--#{$prefix}modal-padding-inline)) var(--#{$prefix}modal-body-padding-top) var(--#{$prefix}modal-padding-inline);
-  background-color: $ouds-color-overlay-modal-sheet;
+  background-color: $ouds-color-overlay-surface;
 
   .btn-close {
     position: absolute;
@@ -333,7 +333,7 @@ $modal-transition-dimension: -3rem !default;
   width: var(--#{$prefix}modal-footer-width, auto);
   padding-block: var(--#{$prefix}modal-footer-padding-top) var(--#{$prefix}modal-body-footer-padding-bottom);
   padding-inline: var(--#{$prefix}modal-padding-inline);
-  background-color: $ouds-color-overlay-modal-sheet;
+  background-color: $ouds-color-overlay-surface;
 
   > :only-child {
     margin-inline: auto;
