@@ -98,6 +98,7 @@
   --bs-color-overlay-dropdown: #fff;
   --bs-color-overlay-modal-sheet: #fff;
   --bs-color-overlay-sticky: #fff;
+  --bs-color-overlay-surface: #fff;
   --bs-color-overlay-tooltip: #272727;
   --bs-color-surface-brand-primary: #ff7900;
   --bs-color-surface-inverse-high: #272727;
@@ -205,10 +206,11 @@
   --bs-color-opacity-transparent: rgba(255, 255, 255, 0);
   --bs-color-overlay-backdrop: rgba(0, 0, 0, 0.68);
   --bs-color-overlay-drag: rgba(255, 255, 255, 0.08);
-  --bs-color-overlay-dropdown: #3b3b3b;
+  --bs-color-overlay-dropdown: #333;
   --bs-color-overlay-modal-sheet: #272727;
-  --bs-color-overlay-sticky: #3b3b3b;
-  --bs-color-overlay-tooltip: #3b3b3b;
+  --bs-color-overlay-sticky: #272727;
+  --bs-color-overlay-surface: #272727;
+  --bs-color-overlay-tooltip: #333;
   --bs-color-surface-brand-primary: #ff7900;
   --bs-color-surface-inverse-high: #eee;
   --bs-color-surface-inverse-low: rgba(255, 255, 255, 0.12);
@@ -301,6 +303,8 @@
   --bs-list-item-color-bg-loading: rgba(0, 0, 0, 0.12);
   --bs-list-item-color-bg-focus: rgba(0, 0, 0, 0.08);
   --bs-list-item-color-content-loader: #000;
+  --bs-card-color-bg-elevated-enabled: #fff;
+  --bs-card-color-bg-elevated-disabled: #fff;
   --bs-link-color-chevron-hover: #f15e00;
   --bs-link-color-chevron-pressed: #f15e00;
   --bs-link-color-chevron-focus: #f15e00;
@@ -375,6 +379,8 @@
   --bs-list-item-color-bg-loading: rgba(255, 255, 255, 0.12);
   --bs-list-item-color-bg-focus: rgba(255, 255, 255, 0.08);
   --bs-list-item-color-content-loader: #eee;
+  --bs-card-color-bg-elevated-enabled: rgba(255, 255, 255, 0.04);
+  --bs-card-color-bg-elevated-disabled: rgba(255, 255, 255, 0.04);
   --bs-link-color-chevron-hover: #ff7900;
   --bs-link-color-chevron-pressed: #ff7900;
   --bs-link-color-chevron-focus: #ff7900;
@@ -10583,7 +10589,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   max-height: var(--bs-modal-max-height);
   margin: var(--bs-modal-margin);
   overscroll-behavior: contain;
-  background-color: var(--bs-color-overlay-modal-sheet);
+  background-color: var(--bs-color-overlay-surface);
 }
 .modal-base:is(:open, [open]) {
   display: flex;
@@ -10785,7 +10791,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   flex-shrink: 0;
   flex-direction: column;
   padding: var(--bs-modal-padding-top) calc(var(--bs-space-scaled-3xlarge) + var(--bs-modal-padding-inline)) var(--bs-modal-body-padding-top) var(--bs-modal-padding-inline);
-  background-color: var(--bs-color-overlay-modal-sheet);
+  background-color: var(--bs-color-overlay-surface);
 }
 .modal-header .btn-close {
   position: absolute;
@@ -10888,7 +10894,7 @@ ol.bullet-list > li > ol > li > ol > li::before {
   width: var(--bs-modal-footer-width, auto);
   padding-block: var(--bs-modal-footer-padding-top) var(--bs-modal-body-footer-padding-bottom);
   padding-inline: var(--bs-modal-padding-inline);
-  background-color: var(--bs-color-overlay-modal-sheet);
+  background-color: var(--bs-color-overlay-surface);
 }
 .modal-footer > :only-child {
   margin-inline: auto;

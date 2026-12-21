@@ -1,7 +1,7 @@
 // Semantic custom properties applications
 // OUDS Core tokens version 1.12.0
 // Sosh Core tokens version 1.4.0
-// Sosh System tokens version 2.9.0
+// Sosh System tokens version 2.10.0
 
 // scss-docs-start ouds-all-semantic-css-color
 // scss-docs-start ouds-semantic-css-color
@@ -99,6 +99,7 @@
   --#{$prefix}color-overlay-dropdown: #{$ouds-color-overlay-dropdown-light};
   --#{$prefix}color-overlay-modal-sheet: #{$ouds-color-overlay-modal-sheet-light};
   --#{$prefix}color-overlay-sticky: #{$ouds-color-overlay-sticky-light};
+  --#{$prefix}color-overlay-surface: #{$ouds-color-overlay-surface-light};
   --#{$prefix}color-overlay-tooltip: #{$ouds-color-overlay-tooltip-light};
   --#{$prefix}color-surface-brand-primary: #{$ouds-color-surface-brand-primary-light};
   --#{$prefix}color-surface-brand-secondary: #{$ouds-color-surface-brand-secondary-light};
@@ -217,6 +218,7 @@
   --#{$prefix}color-overlay-dropdown: #{$ouds-color-overlay-dropdown-dark};
   --#{$prefix}color-overlay-modal-sheet: #{$ouds-color-overlay-modal-sheet-dark};
   --#{$prefix}color-overlay-sticky: #{$ouds-color-overlay-sticky-dark};
+  --#{$prefix}color-overlay-surface: #{$ouds-color-overlay-surface-dark};
   --#{$prefix}color-overlay-tooltip: #{$ouds-color-overlay-tooltip-dark};
   --#{$prefix}color-surface-brand-primary: #{$ouds-color-surface-brand-primary-dark};
   --#{$prefix}color-surface-brand-secondary: #{$ouds-color-surface-brand-secondary-dark};
@@ -337,6 +339,7 @@ $ouds-color-overlay-drag: var(--#{$prefix}color-overlay-drag) !default;
 $ouds-color-overlay-dropdown: var(--#{$prefix}color-overlay-dropdown) !default;
 $ouds-color-overlay-modal-sheet: var(--#{$prefix}color-overlay-modal-sheet) !default;
 $ouds-color-overlay-sticky: var(--#{$prefix}color-overlay-sticky) !default;
+$ouds-color-overlay-surface: var(--#{$prefix}color-overlay-surface) !default;
 $ouds-color-overlay-tooltip: var(--#{$prefix}color-overlay-tooltip) !default;
 $ouds-color-surface-brand-primary: var(--#{$prefix}color-surface-brand-primary) !default;
 $ouds-color-surface-brand-secondary: var(--#{$prefix}color-surface-brand-secondary) !default;

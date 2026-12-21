@@ -458,7 +458,7 @@
     top: 50%;
     left: $ouds-switch-space-padding-inline-unselected;
     display: block;
-    width: $ouds-switch-size-width-cursor-unselected;
+    width: $ouds-switch-size-cursor-unselected;
     height: $ouds-switch-size-height-cursor-unselected;
     content: "";
     background-color: $ouds-switch-color-cursor;
@@ -490,8 +490,8 @@
     --#{$prefix}switch-track-color: #{$ouds-switch-color-track-selected};
 
     &::before {
-      left: calc($ouds-switch-size-min-width - $ouds-switch-space-padding-inline-selected - $ouds-switch-size-width-cursor-selected);
-      width: $ouds-switch-size-width-cursor-selected;
+      left: calc($ouds-switch-size-min-width - $ouds-switch-space-padding-inline-selected - $ouds-switch-size-cursor-selected);
+      width: $ouds-switch-size-cursor-selected;
       height: $ouds-switch-size-height-cursor-selected;
     }
 
@@ -500,7 +500,7 @@
       top: 50%;
       right: $ouds-switch-space-padding-inline-selected;
       display: block;
-      width: $ouds-switch-size-width-cursor-selected;
+      width: $ouds-switch-size-cursor-selected;
       height: $ouds-switch-size-height-cursor-selected;
       content: "";
       background-color: $ouds-switch-color-check;
