@@ -31,7 +31,7 @@
 - name: 'breadcrumb'
   value: '1.2.0'
 - name: 'bullet-list'
-  value: '1.2.0'
+  value: '1.1.0'
 - name: 'button'
   value: '3.4.0'
 - name: 'card'
