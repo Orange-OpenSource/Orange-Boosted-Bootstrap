@@ -73,6 +73,10 @@
   <symbol id="message-talk" viewBox="0 0 24 24" fill="currentColor">
     <path d="M12 2.1c-5.63 0-10.2 3.63-10.2 8.1 0 3.47 2.74 6.43 6.6 7.58v4.12l3.6-3.6c5.63 0 10.2-3.63 10.2-8.1S17.63 2.1 12 2.1m-5.1 9.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5.1 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5.1 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>
   </symbol>
+  <!-- functional/actions/delete-cross-round v2.4 -->
+  <symbol id="delete-cross-round" viewBox="0 0 24 24" fill="currentColor">
+    <path fill-rule="evenodd" d="M19.632 16.24a1.2 1.2 0 0 1 0 1.696l-1.696 1.696a1.2 1.2 0 0 1-1.696 0L12 15.392l-4.24 4.24a1.2 1.2 0 0 1-1.696 0l-1.696-1.696a1.2 1.2 0 0 1 0-1.696L8.608 12l-4.24-4.24a1.2 1.2 0 0 1 0-1.696l1.696-1.696a1.2 1.2 0 0 1 1.696 0L12 8.608l4.24-4.24a1.2 1.2 0 0 1 1.696 0l1.696 1.696a1.2 1.2 0 0 1 0 1.696L15.392 12z" clip-rule="evenodd"/>
+  </symbol>
 
   <!-- *** EXAMPLE OF ICONS FOR ICON PAGE *** -->
   <!-- communication/technology/internet-world-connection v2.4 -->
