@@ -2,7 +2,7 @@
 // Depends on semantic applications
 // OUDS Core tokens version 1.12.0
 // Sosh Core tokens version 1.4.0
-// Sosh System tokens version 2.8.0
+// Sosh System tokens version 2.9.0
 
 // Accordion-faq
 
@@ -302,12 +302,14 @@ $ouds-chip-color-border-unselected-enabled: $ouds-color-border-emphasized !defau
 $ouds-chip-color-border-unselected-focus: $ouds-color-action-focus !default;
 $ouds-chip-color-border-unselected-hover: $ouds-color-action-hover !default;
 $ouds-chip-color-border-unselected-pressed: $ouds-color-action-pressed !default;
+$ouds-chip-color-content-selected-border-asset: $ouds-color-border-on-brand-primary !default;
 $ouds-chip-color-content-selected-disabled: $ouds-color-content-on-action-disabled !default;
 $ouds-chip-color-content-selected-enabled: $ouds-color-content-on-action-selected !default;
 $ouds-chip-color-content-selected-focus: $ouds-color-content-on-action-focus !default;
 $ouds-chip-color-content-selected-hover: $ouds-color-content-on-action-hover !default;
 $ouds-chip-color-content-selected-pressed: $ouds-color-content-on-action-pressed !default;
 $ouds-chip-color-content-selected-tick-enabled: $ouds-color-content-on-action-selected !default;
+$ouds-chip-color-content-unselected-border-asset: $ouds-color-border-muted !default;
 $ouds-chip-color-content-unselected-disabled: $ouds-color-action-disabled !default;
 $ouds-chip-color-content-unselected-enabled: $ouds-color-content-default !default;
 $ouds-chip-color-content-unselected-focus: $ouds-color-action-focus !default;
