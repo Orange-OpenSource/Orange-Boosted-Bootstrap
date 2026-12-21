@@ -2,7 +2,7 @@
 // Depends on raw primitive values
 // OUDS Core tokens version 1.12.0
 // Orange Core tokens version 1.2.0
-// Orange System tokens version 2.9.0
+// Orange System tokens version 2.10.0
 
 // Border
 
@@ -48,8 +48,8 @@ $ouds-color-modes-on-brand-tertiary-dark: ⛔️ !default;
 $ouds-color-modes-on-brand-tertiary-light: ⛔️ !default;
 $ouds-color-modes-on-overlay-dropdown-dark: dark !default;
 $ouds-color-modes-on-overlay-dropdown-light: light !default;
-$ouds-color-modes-on-overlay-modal-dark: dark !default;
-$ouds-color-modes-on-overlay-modal-light: light !default;
+$ouds-color-modes-on-overlay-surface-dark: dark !default;
+$ouds-color-modes-on-overlay-surface-light: light !default;
 $ouds-color-modes-on-overlay-tooltip-dark: dark !default;
 $ouds-color-modes-on-overlay-tooltip-light: dark !default;
 $ouds-color-modes-on-status-accent-emphasized-dark: mono-light !default;
@@ -242,13 +242,15 @@ $ouds-color-overlay-backdrop-dark: $core-ouds-color-opacity-black-680 !default; 
 $ouds-color-overlay-backdrop-light: $core-ouds-color-opacity-black-680 !default; // Semantic token used to define a background colour for the dimmed layer placed behind a modal or sheet to visually separate it from the rest of the interface. This token is used in the light mode.
 $ouds-color-overlay-drag-dark: $core-ouds-color-opacity-white-80 !default; // Semantic token used to define the background colour of selected items that are being moved to another location. This token is used in the dark mode.
 $ouds-color-overlay-drag-light: $core-ouds-color-opacity-black-40 !default; // Semantic token used to define the background colour of selected items that are being moved to another location. This token is used in the light mode.
-$ouds-color-overlay-dropdown-dark: $core-ouds-color-functional-gray-dark-560 !default; // Semantic token used to define the background colour for dropdown menus and contextual lists that float above the page content. This token is used in the dark mode.
+$ouds-color-overlay-dropdown-dark: $core-ouds-color-functional-gray-dark-640 !default; // Semantic token used to define the background colour for dropdown menus and contextual lists that float above the page content. This token is used in the dark mode.
 $ouds-color-overlay-dropdown-light: $core-ouds-color-functional-white !default; // Semantic token used to define the background colour for dropdown menus and contextual lists that float above the page content. This token is used in the light mode.
-$ouds-color-overlay-modal-sheet-dark: $core-ouds-color-functional-gray-dark-720 !default; // Semantic token used to define the background colour for modal dialogs and bottom sheets that demand the user's full attention. This token is used in the dark mode.
-$ouds-color-overlay-modal-sheet-light: $core-ouds-color-functional-white !default; // Semantic token used to define the background colour for modal dialogs and bottom sheets that demand the user's full attention. This token is used in the light mode.
-$ouds-color-overlay-sticky-dark: $core-ouds-color-functional-gray-dark-560 !default;
-$ouds-color-overlay-sticky-light: $core-ouds-color-functional-white !default;
-$ouds-color-overlay-tooltip-dark: $core-ouds-color-functional-gray-dark-560 !default; // Semantic token used to define the background colour for tooltip components that provide contextual hints on hover or focus. This token is used in the dark mode.
+$ouds-color-overlay-modal-sheet-dark: $core-ouds-color-functional-gray-dark-720 !default; // deprecated
+$ouds-color-overlay-modal-sheet-light: $core-ouds-color-functional-white !default; // deprecated
+$ouds-color-overlay-sticky-dark: $core-ouds-color-functional-gray-dark-720 !default; // deprecated
+$ouds-color-overlay-sticky-light: $core-ouds-color-functional-white !default; // deprecated
+$ouds-color-overlay-surface-dark: $core-ouds-color-functional-gray-dark-720 !default; // Semantic token used to define the default surface colour for overlays that demand the user's full attention. This token is used in the dark mode.
+$ouds-color-overlay-surface-light: $core-ouds-color-functional-white !default; // Semantic token used to define the default surface colour for overlays that demand the user's full attention. This token is used in the light mode.
+$ouds-color-overlay-tooltip-dark: $core-ouds-color-functional-gray-dark-640 !default; // Semantic token used to define the background colour for tooltip components that provide contextual hints on hover or focus. This token is used in the dark mode.
 $ouds-color-overlay-tooltip-light: $core-ouds-color-functional-gray-dark-720 !default; // Semantic token used to define the background colour for tooltip components that provide contextual hints on hover or focus. This token is used in the light mode.
 $ouds-color-surface-brand-primary-dark: $core-orange-color-orange-500 !default; // Semantic token used for a surface colour to add a robust and substantial brand presence, making the elements stand out using the brand colour. This token is used in the dark mode.
 $ouds-color-surface-brand-primary-light: $core-orange-color-orange-500 !default; // Semantic token used for a surface colour to add a robust and substantial brand presence, making the elements stand out using the brand colour. This token is used in the light mode.
