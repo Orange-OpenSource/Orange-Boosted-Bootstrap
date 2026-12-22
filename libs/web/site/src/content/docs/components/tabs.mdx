@@ -12,6 +12,7 @@ aliases:
 toc: true
 types:
   - Line tabs
+  - Contained tabs
 ---
 
 import { getVersionedDocsPath } from '@libs/path'
@@ -195,6 +196,21 @@ import { getVersionedDocsPath } from '@libs/path'
       <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#line-tabs">Line tabs</a> is UI a element with an underline style that let users switch between related views or sections within a page, product, or app.</div>
     </div>
   </li>
+  <li class="col">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary" inert>
+        <div class="d-flex align-items-center justify-content-center ratio-16x9">
+          <nav class="w-75 tabs tabs-contained">
+            <ul class="tabs-list">
+              <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+              <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#contained-tabs">Contained tabs</a> is UI a element with a contained style that let users switch between related views or sections within a defined container or content area.</div>
+    </div>
+  </li>
 </ul>
 
 
@@ -240,7 +256,28 @@ Here is the default rendering of the tabs.
 </nav>
 ```
 
-### Variants
+## [[comp]] Contained tabs
+
+Contained tabs is UI a element with a contained style that let users switch between related views or sections within a defined container or content area.
+
+The contained style visually groups the tabs within a shared container, creating clearer separation from the surrounding content.
+
+Here is the default rendering of the contained tabs.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-contained">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+## Common variants
 
 #### With icon
 
