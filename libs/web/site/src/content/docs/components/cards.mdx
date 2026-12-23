@@ -1,6 +1,6 @@
 ---
 title: Cards
-description: A card is a surface-like UI element that groups related information within a single non-interactive surface that can include independently interactive elements.
+description: A card is a surface-like UI element that groups related information within a single surface that can include independently interactive elements.
 aliases:
   - "/docs/components/card/"
 toc: true
@@ -9,7 +9,7 @@ types:
 ---
 
 <Callout type="info" title="Design guidelines">
-  For usage guidance, please refer to the [content card design guidelines](https://r.orange.fr/r/S-ouds-doc-content-card).
+  For usage guidance, please refer to the [content card design guidelines](https://r.orange.fr/r/S-ouds-doc-content-card) and the [action card design guidelines](https://r.orange.fr/r/S-ouds-doc-action-card/).
 </Callout>
 
 ## Overview
@@ -21,20 +21,57 @@ types:
     <div class="card position-relative h-100">
       <div class="card-top bg-secondary">
         <div class="card m-2 ratio-16x9 p-medium gap-medium justify-content-center" inert>
-          <span>Filled card example</span>
+          <span>Card example</span>
           <button type="button" class="btn btn-default">Default</button>
         </div>
       </div>
       <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#card">Card</a> is a surface-like UI element that groups related information within a single non-interactive surface that can include independently interactive elements.</div>
     </div>
   </li>
+  <li class="g-col-6">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary">
+        <div class="card card-action m-2 ratio-16x9 p-medium gap-medium justify-content-center" inert>
+          <span>Action card example</span>
+          <button type="button" class="btn btn-default">Default</button>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#action-card">Action Card</a> is a surface-like UI element that groups related information within an interactive surface and allows a user to perform a single primary action or navigate to a destination.</div>
+    </div>
+  </li>
 </ul>
+
+### Approach
+
+There are 2 categories inside the cards group of components :
+- [Cards](#card) are non-interactive components that can include independently interactive elements.
+- [Action cards](#action-card) are interactive components grouping related content around one primary action or navigation.
+
+You should choose components depending on where the interaction happens, not on its visual style or the number of nested elements. A single action can belong either to a card or an action card.
+
+The following table summarizes which component should be used depending on its content and the interaction type. For more details, please refer to the [content card design guidelines](https://r.orange.fr/r/S-ouds-doc-content-card/) and the [action card design guidelines](https://r.orange.fr/r/S-ouds-doc-action-card/).
+
+<BsTable>
+  | Interaction pattern     | Card                 |
+  | ----------------------- | -------------------- |
+  | *No interaction* | [Card](#card) |
+  | *One explicit interaction*   | [Card](#card)   |
+  | *Independent interactions*   | [Card](#card)   |
+  | *Whole card is one interaction*   | [Action Card](#action-card)   |
+  | *One primary interaction and at least another secondary one*   | [Action Card](#action-card)   |
+</BsTable>
 
 ## [[comp]] Card
 
 Card is a surface-like UI element that groups related information within a single non-interactive surface that can include independently interactive elements.
 
-Card comes in various variants and states to convey hierarchy or emphasis.
+All the available variants can be found in the [common variants section](#common-variants).
+
+```html buttonLabel="card example" class="bd-btn-example"
+<div class="card p-medium">
+  <span>Filled card example</span>
+</div>
+```
 
 ### Accessibility
 
@@ -42,21 +79,44 @@ The Card component is a non-interactive surface that can include multiple indepe
 
 Each interactive element must have its own semantic role according to the action it performs.
 
-### Variants
+## [[comp]] Action Card
 
-#### Filled
+Action card is a surface-like UI element that groups related information within an interactive surface and allows a user to perform a single primary action or navigate to a destination.
+
+Add `.card-action` to a `.card` element.
+
+All the available variants can be found in the [common variants section](#common-variants).
+
+```html buttonLabel="card example" class="bd-btn-example"
+<div class="card card-action p-medium">
+  <span>Action card example</span>
+</div>
+```
+
+## Common Variants
+
+### Filled
 
 This is the default card variant.
 
 ```html buttonLabel="filled variant" class="bd-btn-example"
-<div class="card p-medium">
-  <span>Filled card example</span>
-</div>
+<ul class="list-unstyled">
+  <li class="mb-2">
+    <div class="card p-medium">
+      <span>Filled card example</span>
+    </div>
+  </li>
+  <li>
+    <button class="card card-action p-medium">
+      <span>Filled action card example</span>
+    </button>
+  </li>
+</ul>
 ```
 
 Filled variant comes with several options specific to this variant.
 
-##### Divider
+### Divider
 
 Add `.card-divider` to `.card`.
 
@@ -75,7 +135,7 @@ Add `.card-divider` to `.card`.
 </ul>
 ```
 
-##### Background
+#### Background
 
 Add `.card-no-background` to `.card` to remove predefined background.
 
@@ -85,27 +145,45 @@ Add `.card-no-background` to `.card` to remove predefined background.
 </div>
 ```
 
-#### Outlined
+### Outlined
 
 Add `.card-outlined` for a minimalist card with a transparent background and a visible stroke outlining the content.
 
 ```html buttonLabel="outlined variant" class="bd-btn-example"
-<div class="card card-outlined p-medium">
-  <span>Outlined card example</span>
-</div>
+<ul class="list-unstyled">
+  <li class="mb-2">
+    <div class="card card-outlined p-medium">
+      <span>Outlined card example</span>
+    </div>
+  </li>
+  <li class="mb-1">
+    <button class="card card-action card-outlined p-medium">
+      <span>Outlined action card example</span>
+    </button>
+  </li>
+</ul>
 ```
 
-#### Elevated
+### Elevated
 
 Add `.card-elevated` to create a visual separation thanks to a predefined shadow, giving the card a raised appearance.
 
 ```html buttonLabel="elevated variant" class="bd-btn-example"
-<div class="card card-elevated p-medium">
-  <span>Elevated card example</span>
-</div>
+<ul class="list-unstyled">
+  <li class="mb-2">
+    <div class="card card-elevated p-medium">
+      <span>Elevated card example</span>
+    </div>
+  </li>
+  <li class="mb-1">
+    <button class="card card-action card-elevated p-medium">
+      <span>Elevated action card example</span>
+    </button>
+  </li>
+</ul>
 ```
 
-##### Alternative background
+#### Alternative background
 
 Add `.card-alternative` to `.card-elevated` to switch to an alternative background of the elevated variant.
 
@@ -115,11 +193,11 @@ Add `.card-alternative` to `.card-elevated` to switch to an alternative backgrou
 </div>
 ```
 
-#### Inverse background
+### Inverse background
 
 <CalloutSoon />
 
-#### Rounded corners
+### Rounded corners
 
 Rounded corners inputs is a project-wide option therefore all your inputs should either be rounded or not. Add `.use-rounded-corner-cards` on a top container (for example `<body>`) to use rounded corners.
 
@@ -132,16 +210,23 @@ Rounded corners inputs is a project-wide option therefore all your inputs should
 </Callout>
 
 ```html buttonLabel="rounded corners variant" class="bd-btn-example"
-<div class="use-rounded-corner-cards">
-  <div class="card p-medium">
-    <span>Rounded corner card example</span>
-  </div>
-</div>
+<ul class="list-unstyled use-rounded-corner-cards">
+  <li class="mb-2">
+    <div class="card p-medium">
+      <span>Rounded corner card example</span>
+    </div>
+  </li>
+  <li>
+    <div class="card card-action p-medium">
+      <span>Rounded corner action card example</span>
+    </div>
+  </li>
+</ul>
 ```
 
-### States
+## States
 
-#### Disabled
+### Disabled
 
 Cards can be disabled by using `[aria-disabled="true"]` or `.disabled` on the `.card` element or any ancestors.
 
@@ -178,22 +263,28 @@ When the card is disabled, its nested interactive components must also be disabl
 </ul>
 ```
 
-#### Skeleton
+### Skeleton
 
 <SkeletonRedirect component="card" />
 
 ```html buttonLabel="item skeleton"
-<div aria-busy="true" inert>
-  <div class="card p-medium">
-    <span>Skeleton card example</span>
-  </div>
-</div>
+<ul class="list-unstyled">
+  <li class="mb-2">
+    <div aria-busy="true" inert>
+      <div class="card p-medium">
+        <span>Skeleton card example</span>
+      </div>
+    </div>
+  </li>
+  <li>
+    <div aria-busy="true" inert>
+      <div class="card card-action p-medium">
+        <span>Skeleton action card example</span>
+      </div>
+    </div>
+  </li>
+</ul>
 ```
-
-## [[comp]] Action Card
-
-<CalloutSoon />
-
 
 ## Layout
 

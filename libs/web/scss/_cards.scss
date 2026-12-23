@@ -139,6 +139,60 @@
   }
 }
 
+.card-action {
+  &:not(.card-outlined) {
+    &:hover {
+      --#{$prefix}card-bg: #{$ouds-color-action-support-hover};
+    }
+
+    &:active {
+      --#{$prefix}card-bg: #{$ouds-color-action-support-pressed};
+    }
+
+    &:is(.loading-indeterminate, .loading-determinate) {
+      --#{$prefix}card-bg: #{$ouds-color-action-support-loading};
+    }
+  }
+
+  &:not(.card-outlined, .card-elevated) {
+    &:focus {
+      --#{$prefix}card-bg: #{$ouds-color-action-support-focus};
+    }
+
+    &:is([aria-disabled="true"], .disabled) {
+      --#{$prefix}card-bg: #{$ouds-color-action-support-disabled};
+    }
+  }
+
+  &.card-outlined {
+    &:hover {
+      --#{$prefix}card-border-color: #{$ouds-color-action-hover};
+    }
+
+    &:focus {
+      --#{$prefix}card-border-color: #{$ouds-color-action-focus};
+    }
+
+    &:active {
+      --#{$prefix}card-bg: inherit;
+      --#{$prefix}card-border-color: #{$ouds-color-action-pressed};
+    }
+
+    &:is(.loading-indeterminate, .loading-determinate) {
+      --#{$prefix}card-border-color: #{$ouds-color-action-loading};
+    }
+
+    &:is([aria-disabled="true"], .disabled) {
+      --#{$prefix}card-border-color: #{$ouds-color-action-disabled};
+    }
+  }
+
+  &.card-elevated {
+    // TODO box-shadow removed by button
+    &:active {}
+  }
+}
+
 //
 // Optional textual caps
 //

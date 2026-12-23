@@ -65,6 +65,13 @@ export const componentsDetails: ComponentCardData[] = [
       </div>`
   },
   {
+    name: 'Action card',
+    slug: 'action-card',
+    link: 'cards#action-card',
+    category: 'Content display',
+    snippet: `<div class="card card-action p-medium">Label</div>`
+  },
+  {
     name: 'Alert message',
     slug: 'alert-message',
     link: 'alerts#alert-message',
