@@ -332,18 +332,18 @@ $ouds-chip-space-padding-inline-icon: $ouds-space-padding-inline-small !default;
 // Contained-tabs
 
 // scss-docs-start ouds-component-contained-tabs
-// $ouds-contained-tabs-border-radius-bottom-tab: $ouds-border-radius-none !default;
-// $ouds-contained-tabs-border-radius-top-tab: $ouds-border-radius-none !default;
-// $ouds-contained-tabs-border-width-divider: $ouds-border-width-default !default;
-// $ouds-contained-tabs-border-width-selected-bottom-tab: $ouds-border-width-none !default;
-// $ouds-contained-tabs-border-width-selected-start-end-tab: $ouds-contained-tabs-border-width-divider !default;
-// $ouds-contained-tabs-border-width-selected-top-tab: $ouds-border-width-none !default;
-// $ouds-contained-tabs-border-width-unselected-bottom-tab-interaction: $ouds-border-width-none !default;
-// $ouds-contained-tabs-border-width-unselected-bottom-tab: $ouds-border-width-none !default;
-// $ouds-contained-tabs-border-width-unselected-start-end-interaction: $ouds-border-width-none !default;
-// $ouds-contained-tabs-border-width-unselected-start-end-tab: $ouds-border-width-none !default;
-// $ouds-contained-tabs-border-width-unselected-top-tab-interaction: $ouds-border-width-none !default;
-// $ouds-contained-tabs-border-width-unselected-top-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-radius-bottom-tab: $ouds-border-radius-none !default;
+$ouds-contained-tabs-border-radius-top-tab: $ouds-border-radius-none !default;
+$ouds-contained-tabs-border-width-divider: $ouds-border-width-default !default;
+$ouds-contained-tabs-border-width-selected-bottom-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-selected-start-end-tab: $ouds-contained-tabs-border-width-divider !default;
+$ouds-contained-tabs-border-width-selected-top-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-bottom-tab-interaction: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-bottom-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-start-end-interaction: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-start-end-tab: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-top-tab-interaction: $ouds-border-width-none !default;
+$ouds-contained-tabs-border-width-unselected-top-tab: $ouds-border-width-none !default;
 $ouds-contained-tabs-color-bg-selected-disabled: $ouds-color-opacity-transparent !default;
 $ouds-contained-tabs-color-bg-selected-enabled: $ouds-color-opacity-transparent !default;
 $ouds-contained-tabs-color-bg-selected-focus: $ouds-color-opacity-transparent !default;
@@ -354,53 +354,53 @@ $ouds-contained-tabs-color-bg-unselected-enabled: $ouds-color-action-support-ena
 $ouds-contained-tabs-color-bg-unselected-focus: $ouds-color-action-support-focus !default;
 $ouds-contained-tabs-color-bg-unselected-hover: $ouds-color-action-support-hover !default;
 $ouds-contained-tabs-color-bg-unselected-pressed: $ouds-color-action-support-pressed !default;
-// $ouds-contained-tabs-color-border-divider-disabled: var(--#{$prefix}contained-tabs-color-border-divider-disabled) !default;
-// $ouds-contained-tabs-color-border-divider-enabled: var(--#{$prefix}contained-tabs-color-border-divider-enabled) !default;
-// $ouds-contained-tabs-color-border-selected-disabled: $ouds-contained-tabs-color-border-divider-enabled !default;
-// $ouds-contained-tabs-color-border-selected-enabled: $ouds-contained-tabs-color-border-divider-enabled !default;
-// $ouds-contained-tabs-color-border-selected-focus: $ouds-contained-tabs-color-border-divider-enabled !default;
-// $ouds-contained-tabs-color-border-selected-hover: $ouds-contained-tabs-color-border-divider-enabled !default;
-// $ouds-contained-tabs-color-border-selected-pressed: $ouds-contained-tabs-color-border-divider-enabled !default;
-// $ouds-contained-tabs-color-border-unselected-disabled: $ouds-color-opacity-transparent !default;
-// $ouds-contained-tabs-color-border-unselected-enabled: $ouds-color-opacity-transparent !default;
-// $ouds-contained-tabs-color-border-unselected-focus: $ouds-color-opacity-transparent !default;
-// $ouds-contained-tabs-color-border-unselected-hover: $ouds-color-opacity-transparent !default;
-// $ouds-contained-tabs-color-border-unselected-pressed: $ouds-color-opacity-transparent !default;
-// $ouds-contained-tabs-color-content-selected-disabled: $ouds-color-action-disabled !default;
-// $ouds-contained-tabs-color-content-selected-enabled-description: $ouds-color-content-muted !default;
-// $ouds-contained-tabs-color-content-selected-enabled: $ouds-color-action-enabled !default;
-// $ouds-contained-tabs-color-content-selected-focus: $ouds-color-action-focus !default;
-// $ouds-contained-tabs-color-content-selected-hover: $ouds-color-action-hover !default;
-// $ouds-contained-tabs-color-content-selected-pressed: $ouds-color-action-pressed !default;
-// $ouds-contained-tabs-color-content-unselected-disabled: $ouds-color-action-disabled !default;
-// $ouds-contained-tabs-color-content-unselected-enabled-description: $ouds-color-content-muted !default;
-// $ouds-contained-tabs-color-content-unselected-enabled: $ouds-color-action-enabled !default;
-// $ouds-contained-tabs-color-content-unselected-focus: $ouds-color-action-focus !default;
-// $ouds-contained-tabs-color-content-unselected-hover: $ouds-color-action-hover !default;
-// $ouds-contained-tabs-color-content-unselected-pressed: $ouds-color-action-pressed !default;
-// $ouds-contained-tabs-divider: true !default;
-// $ouds-contained-tabs-elevation-blur: $ouds-elevation-blur-none !default;
-// $ouds-contained-tabs-elevation-x: $ouds-elevation-x-none !default;
-// $ouds-contained-tabs-elevation-y: $ouds-elevation-y-none !default;
-// $ouds-contained-tabs-opacity-current-indicator-selected: $ouds-opacity-opaque !default;
-// $ouds-contained-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default;
+$ouds-contained-tabs-color-border-divider-disabled: var(--#{$prefix}contained-tabs-color-border-divider-disabled) !default;
+$ouds-contained-tabs-color-border-divider-enabled: var(--#{$prefix}contained-tabs-color-border-divider-enabled) !default;
+$ouds-contained-tabs-color-border-selected-disabled: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-enabled: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-focus: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-hover: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-selected-pressed: $ouds-contained-tabs-color-border-divider-enabled !default;
+$ouds-contained-tabs-color-border-unselected-disabled: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-enabled: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-focus: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-hover: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-border-unselected-pressed: $ouds-color-opacity-transparent !default;
+$ouds-contained-tabs-color-content-selected-disabled: $ouds-color-action-disabled !default;
+$ouds-contained-tabs-color-content-selected-enabled-description: $ouds-color-content-muted !default;
+$ouds-contained-tabs-color-content-selected-enabled: $ouds-color-action-enabled !default;
+$ouds-contained-tabs-color-content-selected-focus: $ouds-color-action-focus !default;
+$ouds-contained-tabs-color-content-selected-hover: $ouds-color-action-hover !default;
+$ouds-contained-tabs-color-content-selected-pressed: $ouds-color-action-pressed !default;
+$ouds-contained-tabs-color-content-unselected-disabled: $ouds-color-action-disabled !default;
+$ouds-contained-tabs-color-content-unselected-enabled-description: $ouds-color-content-muted !default;
+$ouds-contained-tabs-color-content-unselected-enabled: $ouds-color-action-enabled !default;
+$ouds-contained-tabs-color-content-unselected-focus: $ouds-color-action-focus !default;
+$ouds-contained-tabs-color-content-unselected-hover: $ouds-color-action-hover !default;
+$ouds-contained-tabs-color-content-unselected-pressed: $ouds-color-action-pressed !default;
+$ouds-contained-tabs-divider: true !default; // Not used
+$ouds-contained-tabs-elevation-blur: $ouds-elevation-blur-none !default; // Question asked
+$ouds-contained-tabs-elevation-x: $ouds-elevation-x-none !default; // Question asked
+$ouds-contained-tabs-elevation-y: $ouds-elevation-y-none !default; // Question asked
+$ouds-contained-tabs-opacity-current-indicator-selected: $ouds-opacity-opaque !default; // Not used
+$ouds-contained-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default; // Not used
 $ouds-contained-tabs-size-height-current-indicator: $ouds-dimension-10xsmall !default;
 $ouds-contained-tabs-space-column-gap-tabs-container-desktop: $ouds-dimension-12xsmall !default;
 $ouds-contained-tabs-space-column-gap-tabs-container-mobile: $ouds-dimension-12xsmall !default;
 $ouds-contained-tabs-space-column-gap-tabs-container-tablet: $ouds-dimension-12xsmall !default;
-// $ouds-contained-tabs-space-padding-block-bottom-sticky-container: $ouds-space-padding-block-none !default;
+$ouds-contained-tabs-space-padding-block-bottom-sticky-container: $ouds-space-padding-block-none !default;
 $ouds-contained-tabs-space-padding-block-tab: $ouds-space-padding-block-large !default;
-// $ouds-contained-tabs-space-padding-block-top-sticky-container: $ouds-space-padding-block-large !default;
+$ouds-contained-tabs-space-padding-block-top-sticky-container: $ouds-space-padding-block-large !default;
 $ouds-contained-tabs-space-padding-inline-tab-desktop: $ouds-space-padding-inline-4xlarge !default;
 $ouds-contained-tabs-space-padding-inline-tab-icon-start-desktop: $ouds-space-padding-inline-2xlarge !default;
 $ouds-contained-tabs-space-padding-inline-tab-icon-start-mobile: $ouds-space-padding-inline-large !default;
 $ouds-contained-tabs-space-padding-inline-tab-icon-start-tablet: $ouds-space-padding-inline-xlarge !default;
-// $ouds-contained-tabs-space-padding-inline-tab-indicator-end-desktop: $ouds-space-padding-inline-3xlarge !default;
-// $ouds-contained-tabs-space-padding-inline-tab-indicator-end-mobile: $ouds-space-padding-inline-xlarge !default;
-// $ouds-contained-tabs-space-padding-inline-tab-indicator-end-tablet: $ouds-space-padding-inline-2xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-desktop: $ouds-space-padding-inline-3xlarge !default; // Not used yet
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-mobile: $ouds-space-padding-inline-xlarge !default; // Not used yet
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-tablet: $ouds-space-padding-inline-2xlarge !default; // Not used yet
 $ouds-contained-tabs-space-padding-inline-tab-mobile: $ouds-space-padding-inline-2xlarge !default;
 $ouds-contained-tabs-space-padding-inline-tab-tablet: $ouds-space-padding-inline-3xlarge !default;
-// $ouds-contained-tabs-space-row-gap-current-indicator: $core-ouds-dimension-n50 !default;
+$ouds-contained-tabs-space-row-gap-current-indicator: $core-ouds-dimension-n50 !default;
 // scss-docs-end ouds-component-contained-tabs
 
 // Divider
@@ -725,16 +725,16 @@ $ouds-switch-space-padding-inline-unselected: $ouds-space-padding-inline-xsmall 
 // Tabs
 
 // scss-docs-start ouds-component-tabs
-// $ouds-tabs-border-radius-media-rounded: $ouds-border-radius-small !default;
-// $ouds-tabs-border-radius-media: $ouds-border-radius-none !default;
-// $ouds-tabs-space-column-gap-icon-chevron: $ouds-space-column-gap-3xsmall !default;
+$ouds-tabs-border-radius-media-rounded: $ouds-border-radius-small !default;
+$ouds-tabs-border-radius-media: $ouds-border-radius-none !default;
+$ouds-tabs-space-column-gap-icon-chevron: $ouds-space-column-gap-3xsmall !default; // Not used yet
 $ouds-tabs-space-column-gap-icon: $ouds-space-column-gap-small !default;
-// $ouds-tabs-space-column-gap-label-container-desktop: $ouds-space-column-gap-xsmall !default;
-// $ouds-tabs-space-column-gap-label-container-mobile: $ouds-space-column-gap-2xsmall !default;
-// $ouds-tabs-space-column-gap-label-container-tablet: $ouds-space-column-gap-2xsmall !default;
-// $ouds-tabs-space-padding-inline-start-indicators: $ouds-space-padding-inline-3xsmall !default;
+$ouds-tabs-space-column-gap-label-container-desktop: $ouds-space-column-gap-xsmall !default;
+$ouds-tabs-space-column-gap-label-container-mobile: $ouds-space-column-gap-2xsmall !default;
+$ouds-tabs-space-column-gap-label-container-tablet: $ouds-space-column-gap-2xsmall !default;
+$ouds-tabs-space-padding-inline-start-indicators: $ouds-space-padding-inline-3xsmall !default;
 $ouds-tabs-space-row-gap-icon: $ouds-space-row-gap-3xsmall !default;
-// $ouds-tabs-space-row-gap-label-description: $ouds-space-row-gap-none !default;
+$ouds-tabs-space-row-gap-label-description: $ouds-space-row-gap-none !default;
 // scss-docs-end ouds-component-tabs
 
 // Tag

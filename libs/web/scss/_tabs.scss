@@ -1,4 +1,36 @@
+// Common CSS
+.tabs-label {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: $ouds-tabs-space-column-gap-label-container-mobile;
+
+  @include media-breakpoint-up(md) {
+    gap: $ouds-tabs-space-column-gap-label-container-tablet;
+  }
+
+  @include media-breakpoint-up(xl) {
+    gap: $ouds-tabs-space-column-gap-label-container-desktop;
+  }
+
+  :is(.badge, .tag) {
+    margin-inline-start: $ouds-tabs-space-padding-inline-start-indicators;
+  }
+}
+
+.tabs-description {
+  @include get-font-size("body-medium");
+  font-weight: $ouds-font-weight-web-body-default;
+  color: var(--#{$prefix}tabs-interactive-color-content-interaction, var(--#{$prefix}tabs-interactive-description-color));
+}
+
+.tabs-text-container {
+  display: flex;
+  flex-direction: column;
+  row-gap: $ouds-tabs-space-row-gap-label-description;
+}
+
 .tabs-interactive {
+  @include get-font-size("body-large");
   display: inline-flex;
   gap: $ouds-tabs-space-row-gap-icon $ouds-tabs-space-column-gap-icon;
   align-items: center;
@@ -7,14 +39,16 @@
   min-width: $ouds-size-min-interactive-area-default;
   height: 100%;
   min-height: $ouds-size-min-interactive-area-default;
-  padding: var(--#{$prefix}tabs-interactive-padding-block) var(--#{$prefix}tabs-interactive-padding-inline);
-  font-weight: 700;
-  color: var(--#{$prefix}tabs-color-content, $ouds-line-tabs-color-content-unselected-enabled);
+  padding: calc(var(--#{$prefix}tabs-interactive-padding-block) - var(--#{$prefix}tabs-interactive-border-width-top, 0px)) calc(var(--#{$prefix}tabs-interactive-padding-inline) - var(--#{$prefix}tabs-interactive-border-width-x, 0px)) calc(var(--#{$prefix}tabs-interactive-padding-block) - var(--#{$prefix}tabs-interactive-border-width-bottom, 0px));
+  font-weight: $ouds-font-weight-web-body-strong;
+  color: var(--#{$prefix}tabs-interactive-color-content-interaction, var(--#{$prefix}tabs-interactive-color-content, $ouds-line-tabs-color-content-unselected-enabled));
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   background-color: var(--#{$prefix}tabs-bg);
-  border: 0;
+  border-color: var(--#{$prefix}tabs-interactive-border-color, $ouds-color-border-default);
+  border-style: solid;
+  border-width: var(--#{$prefix}tabs-interactive-border-width-top, 0) var(--#{$prefix}tabs-interactive-border-width-x, 0) var(--#{$prefix}tabs-interactive-border-width-bottom, 0);
   @include border-radius(var(--#{$prefix}tabs-interactive-border-radius-top) var(--#{$prefix}tabs-interactive-border-radius-top) var(--#{$prefix}tabs-interactive-border-radius-bottom) var(--#{$prefix}tabs-interactive-border-radius-bottom));
 
   &:is(:hover, :focus-visible, :active, .active) {
@@ -59,7 +93,7 @@
   }
 
   &:has(svg, img, .icon, video) {
-    padding-inline-start: var(--#{$prefix}tabs-interactive-padding-inline-icon);
+    padding-inline-start: calc(var(--#{$prefix}tabs-interactive-padding-inline-icon) - var(--#{$prefix}tabs-interactive-border-width-x, 0px));
   }
 
   &.active {
@@ -69,13 +103,37 @@
   :is(svg, img, .icon, .item-icon, video) {
     width: var(--#{$prefix}icon-medium-with-body-large);
     height: var(--#{$prefix}icon-medium-with-body-large);
+    @include border-radius($ouds-tabs-border-radius-media);
+  }
+
+  .tabs-media-rounded {
+    @include border-radius($ouds-tabs-border-radius-media-rounded);
   }
 }
 
+.tabs-item {
+  position: relative;
+  flex-grow: 1;
+  flex-shrink: 0;
+  flex-basis: 1%;
+  margin: 0 0 var(--#{$prefix}tabs-indicator-spacing);
+}
+
+.tabs-list {
+  @include list-unstyled();
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--#{$prefix}tabs-list-gap);
+}
+
 .tabs {
+  --#{$prefix}tabs-color-border: initial;
+  --#{$prefix}tabs-sticky-padding-top: initial;
+  --#{$prefix}tabs-sticky-padding-bottom: initial;
+
   position: relative;
   display: block;
-  border-bottom: $ouds-divider-border-width solid $ouds-color-border-default;
+  border-bottom: var(--#{$prefix}tabs-border-width, $ouds-divider-border-width) solid var(--#{$prefix}tabs-color-border, $ouds-color-border-default);
 
   > :last-child {
     margin-bottom: calc(-1 * $ouds-divider-border-width);
@@ -86,7 +144,7 @@
   position: sticky;
   top: 0;
   z-index: $zindex-sticky;
-  padding-top: $ouds-line-tabs-space-padding-block-top-sticky-container;
+  padding: var(--#{$prefix}tabs-sticky-padding-top) 0 var(--#{$prefix}tabs-sticky-padding-bottom);
   background-color: $ouds-color-overlay-surface;
   box-shadow: $ouds-elevation-sticky;
 }
@@ -103,38 +161,12 @@
   }
 }
 
-.tabs-list {
-  @include list-unstyled();
-  display: flex;
-  flex-wrap: nowrap;
-  gap: var(--#{$prefix}tabs-list-gap);
-  // overflow-x: auto;
-}
-
 .tabs-vertical {
   :is(.tabs-interactive, .tabs-text-container) {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
   }
-}
-
-.tabs-text-container {
-  display: flex;
-  flex-direction: column;
-}
-
-.tabs-item {
-  position: relative;
-  flex-grow: 1;
-  flex-shrink: 0;
-  flex-basis: 1%;
-  margin: 0 0 var(--#{$prefix}tabs-indicator-spacing);
-}
-
-.tabs-description {
-  font-weight: 400;
-  color: var(--#{$prefix}tabs-color-content, $ouds-line-tabs-color-content-unselected-enabled-description);
 }
 
 .tabs-no-divider {
@@ -147,6 +179,8 @@
 
 // Tabs line variant
 .tabs-line {
+  --#{$prefix}tabs-sticky-padding-top: #{\$ouds-line-tabs-space-padding-block-top-sticky-container};
+
   > .tabs-list,
   > :not(.tabs-content) > .tabs-list { // TODO: check if needed
     --#{$prefix}tabs-list-gap: #{$ouds-line-tabs-space-column-gap-tabs-container-justified};
@@ -199,55 +233,52 @@
 
     .tabs-interactive {
       --#{$prefix}tabs-bg: transparent;
+      --#{$prefix}tabs-interactive-description-color: #{$ouds-line-tabs-color-content-unselected-enabled-description};
 
       &:hover {
         --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-unselected-hover};
-        --#{$prefix}tabs-color-content: #{$ouds-line-tabs-color-content-unselected-hover};
+        --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-line-tabs-color-content-unselected-hover};
         --#{$prefix}tabs-color-indicator: #{$ouds-color-action-hover};
       }
 
-      &:focus {
+      &:focus-visible {
         --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-unselected-focus};
-        --#{$prefix}tabs-color-content: #{$ouds-line-tabs-color-content-unselected-focus};
+        --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-line-tabs-color-content-unselected-focus};
         --#{$prefix}tabs-color-indicator: #{$ouds-color-action-hover};
       }
 
       &:active {
         --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-unselected-pressed};
-        --#{$prefix}tabs-color-content: #{$ouds-line-tabs-color-content-unselected-pressed};
+        --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-line-tabs-color-content-unselected-pressed};
         --#{$prefix}tabs-color-indicator: #{$ouds-color-action-pressed};
       }
 
       &:disabled {
-        --#{$prefix}tabs-color-content: #{$ouds-color-action-disabled};
+        --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-color-action-disabled};
       }
 
       &.active {
         --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-selected-enabled};
-
-        color: var(--#{$prefix}tabs-color-content, $ouds-line-tabs-color-content-selected-enabled);
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-line-tabs-color-content-selected-enabled};
+        --#{$prefix}tabs-interactive-description-color: #{$ouds-line-tabs-color-content-selected-enabled-description};
 
         &:hover {
           --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-selected-hover};
-          --#{$prefix}tabs-color-content: #{$ouds-line-tabs-color-content-selected-hover};
+          --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-line-tabs-color-content-selected-hover};
         }
 
-        &:focus {
+        &:focus-visible {
           --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-selected-focus};
-          --#{$prefix}tabs-color-content: #{$ouds-line-tabs-color-content-selected-focus};
+          --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-line-tabs-color-content-selected-focus};
         }
 
         &:active {
           --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-selected-pressed};
-          --#{$prefix}tabs-color-content: #{$ouds-line-tabs-color-content-selected-pressed};
+          --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-line-tabs-color-content-selected-pressed};
         }
 
         &:disabled {
           --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-selected-disabled};
-        }
-
-        .tabs-description {
-          color: var(--#{$prefix}tabs-color-content, $ouds-line-tabs-color-content-selected-enabled-description);
         }
       }
     }
@@ -256,12 +287,29 @@
 
 // Contained tabs variant
 .tabs-contained {
-  > :is(.tabs-list, :not(.tabs-content) > .tabs-list) {
+  --#{$prefix}tabs-color-border: #{$ouds-contained-tabs-color-border-divider-enabled};
+  --#{$prefix}tabs-sticky-padding-top: #{$ouds-contained-tabs-space-padding-block-top-sticky-container};
+  --#{$prefix}tabs-sticky-padding-bottom: #{$ouds-contained-tabs-space-padding-block-bottom-sticky-container};
+
+  &:disabled {
+    --#{$prefix}tabs-color-border: #{$ouds-contained-tabs-color-border-divider-disabled};
+  }
+
+  > .tabs-list,
+  > :not(.tabs-content) > .tabs-list {
     --#{$prefix}tabs-list-gap: #{$ouds-contained-tabs-space-column-gap-tabs-container-mobile};
+    --#{$prefix}tabs-border-width: #{$ouds-contained-tabs-border-width-divider};
     --#{$prefix}tabs-interactive-padding-block: #{$ouds-contained-tabs-space-padding-block-tab};
     --#{$prefix}tabs-interactive-padding-inline: #{$ouds-contained-tabs-space-padding-inline-tab-mobile};
     --#{$prefix}tabs-interactive-padding-inline-icon: #{$ouds-contained-tabs-space-padding-inline-tab-icon-start-mobile};
+    --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-enabled};
+    --#{$prefix}tabs-interactive-border-width-top: #{$ouds-contained-tabs-border-width-unselected-top-tab};
+    --#{$prefix}tabs-interactive-border-width-x: #{$ouds-contained-tabs-border-width-unselected-start-end-tab};
+    --#{$prefix}tabs-interactive-border-width-bottom: #{$ouds-contained-tabs-border-width-unselected-bottom-tab};
+    --#{$prefix}tabs-interactive-border-radius-top: #{$ouds-contained-tabs-border-radius-top-tab};
+    --#{$prefix}tabs-interactive-border-radius-bottom: #{$ouds-contained-tabs-border-radius-bottom-tab};
     --#{$prefix}tabs-indicator-height: #{$ouds-contained-tabs-size-height-current-indicator};
+    --#{$prefix}tabs-indicator-spacing: calc(#{$ouds-contained-tabs-space-row-gap-current-indicator} + var(--#{$prefix}tabs-indicator-height));
 
     @include media-breakpoint-up(md) {
       --#{$prefix}tabs-list-gap: #{$ouds-contained-tabs-space-column-gap-tabs-container-tablet};
@@ -278,43 +326,37 @@
 
   .tabs-interactive {
     --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-enabled};
+    --#{$prefix}tabs-interactive-description-color: #{$ouds-contained-tabs-color-content-unselected-enabled-description};
+    --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-enabled};
+
+    &:is(:hover, :focus-visible, :active) {
+      --#{$prefix}tabs-interactive-border-width-top: #{$ouds-contained-tabs-border-width-unselected-top-tab-interaction};
+      --#{$prefix}tabs-interactive-border-width-x: #{$ouds-contained-tabs-border-width-unselected-start-end-interaction};
+      --#{$prefix}tabs-interactive-border-width-bottom: #{$ouds-contained-tabs-border-width-unselected-bottom-tab-interaction};
+    }
 
     &:hover {
       --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-hover};
+      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-hover};
+      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-hover};
     }
 
-    &:focus {
+    &:focus-visible {
       --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-focus};
+      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-focus};
+      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-focus};
     }
 
     &:active {
       --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-pressed};
+      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-pressed};
+      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-pressed};
     }
 
     &:disabled {
       --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-disabled};
-    }
-
-    &.active {
-      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-enabled};
-      background: $ouds-color-bg-primary linear-gradient(var(--#{$prefix}tabs-bg));// TODO: We're missing $ouds-bg-color-control instead of $ouds-color-bg-primary
-      border-inline: 1px solid #ccc;
-
-      &:hover {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-hover};
-      }
-
-      &:focus {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-focus};
-      }
-
-      &:active {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-pressed};
-      }
-
-      &:disabled {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-disabled};
-      }
+      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-disabled};
+      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-disabled};
     }
 
     &::before {
@@ -323,6 +365,42 @@
 
     &::after {
       top: calc(-1 * var(--#{$prefix}tabs-indicator-spacing));
+    }
+
+    &.active {
+      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-enabled};
+      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-enabled};
+      --#{$prefix}tabs-interactive-description-color: #{$ouds-contained-tabs-color-content-selected-enabled-description};
+      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-enabled};
+      --#{$prefix}tabs-interactive-border-width-top: #{$ouds-contained-tabs-border-width-selected-top-tab};
+      --#{$prefix}tabs-interactive-border-width-x: #{$ouds-contained-tabs-border-width-selected-start-end-tab};
+      --#{$prefix}tabs-interactive-border-width-bottom: #{$ouds-contained-tabs-border-width-selected-bottom-tab};
+
+      background: $ouds-color-bg-primary linear-gradient(var(--#{$prefix}tabs-bg)); // TODO: We're missing $ouds-bg-color-control instead of $ouds-color-bg-primary
+
+      &:hover {
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-hover};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-hover};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-hover};
+      }
+
+      &:focus-visible {
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-focus};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-focus};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-focus};
+      }
+
+      &:active {
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-pressed};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-pressed};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-pressed};
+      }
+
+      &:disabled {
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-disabled};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-disabled};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-disabled};
+      }
     }
   }
 }
