@@ -1,0 +1,348 @@
+---
+title: Tabs
+description: Tabs is a UI element, that let users switch between related views or sections.
+aliases:
+  - "/docs/components/navs/"
+  - "/docs/components/nav/"
+  - "/docs/components/navs-tabs/"
+  - "/docs/components/nav-tab/"
+  - "/docs/[[config:docs_version]]/components/navs-tabs/"
+  - "/docs/[[config:docs_version]]/components/nav-tab/"
+  - "/docs/components/tabs/"
+toc: true
+types:
+  - Line tabs
+  - Contained tabs
+---
+
+import { getVersionedDocsPath } from '@libs/path'
+
+```html class="" buttonLabel=""
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs tabs-line tabs-sticky">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+
+<nav class="tabs tabs-line">
+  <div class="container-fluid container-max-width optional">
+    <ul class="tabs-list" role="tablist">
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive active" role="tab">Tab 1 link ou button</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 2</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 3</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 4</button></li>
+    </ul>
+  </div>
+</nav>
+<div class="tabs-content" id="myTabContent">
+  <div class="tabs-pane show active" id="home-tab-pane" role="tabpanel" aria-labelledby="home-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Home tab’s</strong> associated content.</p>
+  </div>
+  <div class="tabs-pane" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Profile tab’s</strong> associated content.</p>
+  </div>
+  <div class="tabs-pane" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Contact tab’s</strong> associated content.</p>
+  </div>
+  <div class="tabs-pane" id="disabled-tab-pane" role="tabpanel" aria-labelledby="disabled-tab" tabindex="0">
+    <p>This is some placeholder content the <strong>Disabled tab’s</strong> associated content.</p>
+  </div>
+</div>
+
+<div class="container-fluid container-max-width d-flex optional">
+  <nav class="tabs tabs-line mx-ngridmargin px-gridmargin flex-grow-1">
+    <ul class="tabs-list" role="tablist">
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive active" role="tab">Tab 1 link ou button</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 2</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 3</button></li>
+      <li class="tabs-item" role="presentation"><button class="tabs-interactive" role="tab">Tab 4</button></li>
+    </ul>
+  </nav>
+</div>
+
+<nav class="tabs tabs-line">
+  <div class="container-fluid container-max-width optional">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs tabs-line">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs tabs-line">
+    <ul class="tabs-list tabs-start-aligned">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs tabs-line tabs-no-divider">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Tab 1</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 2</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs tabs-line">
+    <ul class="tabs-list tabs-vertical">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span class="tabs-label">Tab 1</span>
+          <span class="tabs-description">Description</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 2</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 3</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 4</span>
+        </span>
+      </a></li>
+    </ul>
+  </nav>
+</div>
+
+<div class="container-fluid container-max-width optional">
+  <nav class="tabs tabs-line">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span class="tabs-label">Tab 1<span class="tag tag-muted tag-small">Label</span></span>
+          <span class="tabs-description">Description</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">
+        <svg aria-hidden="true">
+          <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+        </svg>
+        <span class="tabs-text-container">
+          <span>Tab 2</span>
+        </span>
+      </a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 3</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Tab 4</a></li>
+    </ul>
+  </nav>
+</div>
+```
+
+## Overview
+
+### Component types
+
+<ul class="list-unstyled row row-cols-1 sm:row-cols-2 mb-medium">
+  <li class="col">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary" inert>
+        <div class="d-flex align-items-center justify-content-center ratio-16x9">
+          <nav class="w-75 tabs tabs-line">
+            <ul class="tabs-list">
+              <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+              <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#line-tabs">Line tabs</a> is UI a element with an underline style that let users switch between related views or sections within a page, product, or app.</div>
+    </div>
+  </li>
+  <li class="col">
+    <div class="card position-relative h-100">
+      <div class="card-top bg-secondary" inert>
+        <div class="d-flex align-items-center justify-content-center ratio-16x9">
+          <nav class="w-75 tabs tabs-contained">
+            <ul class="tabs-list">
+              <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+              <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <div class="card-body border-default border-thin border-top"><a class="stretched-link" href="#contained-tabs">Contained tabs</a> is UI a element with a contained style that let users switch between related views or sections within a defined container or content area.</div>
+    </div>
+  </li>
+</ul>
+
+
+### Approach
+
+For the different types of tabs, OUDS Web has a common structure and styling approach that ensures consistency and accessibility across the interface.
+
+- `.tabs` is the main container for the tab component, providing the necessary structure and styling for the tabs and their interactive elements.
+- `.tabs-list` is the container for the individual tab items.
+- `.tabs-item` represents each tab within the list.
+- `.tabs-interactive` is applied to the interactive element within each tab, typically an anchor (`<a>`) element or a button (`<button>`) element.
+
+### Accessibility
+
+TODO
+
+#### Semantics
+
+Using Links or button, nav or tab.
+
+#### Keyboard navigation
+
+Depending on the context
+
+## [[comp]] Line tabs
+
+Line tabs is UI a element with an underline style that let users switch between related views or sections within a page, product, or app.
+
+Line tabs can also be used within a page or a defined content area. Their underlined style integrates the tabs into the page or content structure more subtly, without enclosing them in a container.
+
+Here is the default rendering of the tabs.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+## [[comp]] Contained tabs
+
+Contained tabs is UI a element with a contained style that let users switch between related views or sections within a defined container or content area.
+
+The contained style visually groups the tabs within a shared container, creating clearer separation from the surrounding content.
+
+Here is the default rendering of the contained tabs.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-contained">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+## Common variants
+
+#### With icon
+
+To have an icon inside a tab, add an icon using `<svg>`, or `.icon` as the direct child of the `.tabs-interactive` element, before the `.tabs-text-container`.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+      </svg>
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+##### Without label
+
+#### With description
+
+#### With tag
+
+#### With badge
+
+#### Without divider
+
+#### With background
+
+#### Rich text
+
+### States
+
+#### Disabled
+
+```html markupOnly
+```
+
+#### Skeleton
+
+```html markupOnly
+```
+
+### Layout
+
+#### Distribution
+
+#### Top asset
+
+```html markupOnly
+```
+
+#### Grid margin
+
+```html markupOnly
+```
+
+#### Overflowing
+
+#### Sticky
+
+### Interactivity
+
+{/* TODO: Add examples for real tabs, and for navigation, explain associated JS */}

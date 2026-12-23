@@ -378,12 +378,12 @@ $ouds-contained-tabs-color-content-unselected-enabled: $ouds-color-action-enable
 $ouds-contained-tabs-color-content-unselected-focus: $ouds-color-action-focus !default;
 $ouds-contained-tabs-color-content-unselected-hover: $ouds-color-action-hover !default;
 $ouds-contained-tabs-color-content-unselected-pressed: $ouds-color-action-pressed !default;
-$ouds-contained-tabs-divider: true !default;
-$ouds-contained-tabs-elevation-blur: $ouds-elevation-blur-none !default;
-$ouds-contained-tabs-elevation-x: $ouds-elevation-x-none !default;
-$ouds-contained-tabs-elevation-y: $ouds-elevation-y-none !default;
-$ouds-contained-tabs-opacity-current-indicator-selected: $ouds-opacity-opaque !default;
-$ouds-contained-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default;
+$ouds-contained-tabs-divider: true !default; // Not used
+$ouds-contained-tabs-elevation-blur: $ouds-elevation-blur-none !default; // Question asked
+$ouds-contained-tabs-elevation-x: $ouds-elevation-x-none !default; // Question asked
+$ouds-contained-tabs-elevation-y: $ouds-elevation-y-none !default; // Question asked
+$ouds-contained-tabs-opacity-current-indicator-selected: $ouds-opacity-opaque !default; // Not used
+$ouds-contained-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default; // Not used
 $ouds-contained-tabs-size-height-current-indicator: $ouds-dimension-10xsmall !default;
 $ouds-contained-tabs-space-column-gap-tabs-container-desktop: $ouds-dimension-12xsmall !default;
 $ouds-contained-tabs-space-column-gap-tabs-container-mobile: $ouds-dimension-12xsmall !default;
@@ -395,9 +395,9 @@ $ouds-contained-tabs-space-padding-inline-tab-desktop: $ouds-space-padding-inlin
 $ouds-contained-tabs-space-padding-inline-tab-icon-start-desktop: $ouds-space-padding-inline-2xlarge !default;
 $ouds-contained-tabs-space-padding-inline-tab-icon-start-mobile: $ouds-space-padding-inline-large !default;
 $ouds-contained-tabs-space-padding-inline-tab-icon-start-tablet: $ouds-space-padding-inline-xlarge !default;
-$ouds-contained-tabs-space-padding-inline-tab-indicator-end-desktop: $ouds-space-padding-inline-3xlarge !default;
-$ouds-contained-tabs-space-padding-inline-tab-indicator-end-mobile: $ouds-space-padding-inline-xlarge !default;
-$ouds-contained-tabs-space-padding-inline-tab-indicator-end-tablet: $ouds-space-padding-inline-2xlarge !default;
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-desktop: $ouds-space-padding-inline-3xlarge !default; // Not used yet
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-mobile: $ouds-space-padding-inline-xlarge !default; // Not used yet
+$ouds-contained-tabs-space-padding-inline-tab-indicator-end-tablet: $ouds-space-padding-inline-2xlarge !default; // Not used yet
 $ouds-contained-tabs-space-padding-inline-tab-mobile: $ouds-space-padding-inline-2xlarge !default;
 $ouds-contained-tabs-space-padding-inline-tab-tablet: $ouds-space-padding-inline-3xlarge !default;
 $ouds-contained-tabs-space-row-gap-current-indicator: $core-ouds-dimension-n50 !default;
@@ -461,7 +461,7 @@ $ouds-line-tabs-color-content-unselected-enabled: $ouds-color-action-enabled !de
 $ouds-line-tabs-color-content-unselected-focus: $ouds-color-action-focus !default;
 $ouds-line-tabs-color-content-unselected-hover: $ouds-color-action-hover !default;
 $ouds-line-tabs-color-content-unselected-pressed: $ouds-color-action-pressed !default;
-$ouds-line-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default;
+$ouds-line-tabs-opacity-current-indicator-unselected: $ouds-opacity-opaque !default; // Not used
 $ouds-line-tabs-size-height-current-indicator: $ouds-dimension-10xsmall !default;
 $ouds-line-tabs-space-column-gap-tabs-container-justified: $ouds-dimension-12xsmall !default;
 $ouds-line-tabs-space-column-gap-tabs-container-left-aligned-desktop: $ouds-space-scaled-large-desktop !default;
@@ -473,9 +473,9 @@ $ouds-line-tabs-space-padding-inline-tab-horizontal-desktop: $ouds-space-padding
 $ouds-line-tabs-space-padding-inline-tab-horizontal-icon-start-desktop: $ouds-space-padding-inline-none !default;
 $ouds-line-tabs-space-padding-inline-tab-horizontal-icon-start-mobile: $ouds-space-padding-inline-none !default;
 $ouds-line-tabs-space-padding-inline-tab-horizontal-icon-start-tablet: $ouds-space-padding-inline-none !default;
-$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-desktop: $ouds-space-padding-inline-none !default;
-$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-mobile: $ouds-space-padding-inline-none !default;
-$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-tablet: $ouds-space-padding-inline-none !default;
+$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-desktop: $ouds-space-padding-inline-none !default; // Not used yet
+$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-mobile: $ouds-space-padding-inline-none !default; // Not used yet
+$ouds-line-tabs-space-padding-inline-tab-horizontal-indicator-end-tablet: $ouds-space-padding-inline-none !default; // Not used yet
 $ouds-line-tabs-space-padding-inline-tab-horizontal-mobile: $ouds-space-padding-inline-none !default;
 $ouds-line-tabs-space-padding-inline-tab-horizontal-tablet: $ouds-space-padding-inline-none !default;
 $ouds-line-tabs-space-padding-inline-tab-vertical-desktop: $ouds-space-padding-inline-medium !default;
@@ -727,7 +727,7 @@ $ouds-switch-space-padding-inline-unselected: $ouds-space-padding-inline-xsmall 
 // scss-docs-start ouds-component-tabs
 $ouds-tabs-border-radius-media-rounded: $ouds-border-radius-small !default;
 $ouds-tabs-border-radius-media: $ouds-border-radius-none !default;
-$ouds-tabs-space-column-gap-icon-chevron: $ouds-space-column-gap-3xsmall !default;
+$ouds-tabs-space-column-gap-icon-chevron: $ouds-space-column-gap-3xsmall !default; // Not used yet
 $ouds-tabs-space-column-gap-icon: $ouds-space-column-gap-small !default;
 $ouds-tabs-space-column-gap-label-container-desktop: $ouds-space-column-gap-xsmall !default;
 $ouds-tabs-space-column-gap-label-container-mobile: $ouds-space-column-gap-2xsmall !default;

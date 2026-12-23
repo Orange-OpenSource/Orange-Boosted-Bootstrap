@@ -18,8 +18,8 @@
     margin-top: 2rem;
   }
 
-  > ul li,
-  > ol li {
+  > ul > li,
+  > ol > li {
     margin-bottom: .25rem;
 
     // stylelint-disable selector-max-type, selector-max-compound-selectors
