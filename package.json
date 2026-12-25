@@ -145,7 +145,7 @@
     "@nx/vue": "^23.2.1",
     "@ouds/storybook-theme": "1.0.0",
     "@storybook/addon-docs": "10.6.9",
-    "@storybook/angular": "10.6.9",
+    "@storybook/angular": "11.0.4",
     "@storybook/react-vite": "10.6.9",
     "@storybook/vue3": "10.6.9",
     "@storybook/vue3-vite": "10.6.9",
