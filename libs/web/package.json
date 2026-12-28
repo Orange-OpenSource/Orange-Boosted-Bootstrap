@@ -178,7 +178,7 @@
     "terser": "^5.51.3",
     "unist-util-visit": "^5.2.0",
     "vitest": "^5.0.4",
-    "vnu-jar": "26.11.28",
+    "vnu-jar": "26.12.22",
     "zod": "^4.6.5"
   },
   "files": [
