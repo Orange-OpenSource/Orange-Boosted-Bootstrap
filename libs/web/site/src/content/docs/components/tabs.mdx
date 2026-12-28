@@ -279,6 +279,8 @@ Here is the default rendering of the contained tabs.
 
 ## Common variants
 
+### With asset
+
 #### With icon
 
 To have an icon inside a tab, add an icon using `<svg>`, or `.icon` as the direct child of the `.tabs-interactive` element, before the `.tabs-text-container`.
@@ -301,47 +303,247 @@ To have an icon inside a tab, add an icon using `<svg>`, or `.icon` as the direc
 
 ##### Without label
 
+You may remove the label if the icon is explicit enough. Don't forget to add alternative text.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+      </svg>
+      <span class="visually-hidden">Favorites</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
 #### With description
 
-#### With tag
+A description can be added to a tab by including a `.tabs-description` element inside the `.tabs-interactive` element, inside the `.tabs-text-container`.
 
-#### With badge
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <span class="tabs-text-container">
+        <span class="tabs-label">Label</span>
+        <span class="tabs-description">Description</span>
+      </span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+#### With indicator
+
+An indicator can be added to the label by including it inside the `.tabs-label` element.
+
+Add a [tag]([[docsref:/components/tags#tag]]), a [badge]([[docsref:/components/badges#badge]]) or a [badge - count]([[docsref:/components/badges#badge---count]]) to the `.tabs-label` element.
+
+<Callout type="warning">
+  This variant shouldn't be used with the [top asset](#top-asset) layout.
+</Callout>
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <span class="tabs-text-container">
+        <span class="tabs-label">Label <span class="tag tag-muted tag-small">Tag</span></span>
+      </span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">
+      <span class="tabs-text-container">
+        <span class="tabs-label">Label <span class="badge badge-count">+99</span></span>
+      </span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
 
 #### Without divider
 
-#### With background
+The divider is there by default and can be removed by adding the `.tabs-no-divider` class to the `.tabs` element.
 
-#### Rich text
+<Callout type="warning">
+  This option is not valid for the [contained tabs](#contained-tabs) variant.
+</Callout>
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line tabs-no-divider">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
+{/* #### With background */}
+
+{/* #### Rich text
+
+TODO: You may want to add rich text content inside the tabs, such as paragraphs, links, or other inline elements, to provide more context or information for each tab. not only color. */}
 
 ### States
 
 #### Disabled
 
-```html markupOnly
+To disable the tabs, add the `inert` attribute and `aria-disabled="true"` to the `.tabs` element.
+
+To disable individual tabs, add the `aria-disabled="true"` and the role attribute `role="link"` to the corresponding `.tabs-interactive` element. For buttons, use the `disabled` attribute instead.
+
+```html class="d-flex flex-column gap-medium" buttonLabel=""
+<nav class="tabs tabs-line" inert aria-disabled="true">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a role="link" aria-disabled="true" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a role="link" aria-disabled="true" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
 ```
 
 #### Skeleton
 
-```html markupOnly
+<SkeletonRedirect component="tabs" />
+
+```html buttonLabel="tabs skeleton"
+<div inert aria-busy="true">
+  <nav class="tabs tabs-line">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    </ul>
+  </nav>
+</div>
 ```
 
 ### Layout
 
 #### Distribution
 
+The tabs can be distributed evenly across the available space or aligned to the start depending on the layout requirements. Just add `.tabs-start-aligned` on the `.tabs-list` element.
+
+<Callout type="warning">
+  This variant is not available for the [contained tabs](#contained-tabs).
+</Callout>
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list tabs-start-aligned">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive"><span class="tabs-text-container">Label</span></a></li>
+  </ul>
+</nav>
+```
+
 #### Top asset
 
-```html markupOnly
+The asset can be placed on top of the label by adding `.tabs-vertical` on the `.tabs-list` element.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list tabs-vertical">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+      </svg>
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+      </svg><span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+      </svg>
+      <span class="tabs-text-container">Label</span>
+    </a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">
+      <svg aria-hidden="true">
+        <use xlink:href="${getVersionedDocsPath('/assets/img/ouds-web-sprite.svg#heart-empty')}"/>
+      </svg><span class="tabs-text-container">Label</span>
+    </a></li>
+  </ul>
+</nav>
 ```
 
 #### Grid margin
 
-```html markupOnly
+If the tabs are placed within the main content of the page, you may need to have the divider continued across the container size.
+
+```html class="" buttonLabel=""
+<div class="container-fluid container-max-width d-flex flex-column">
+  <nav class="tabs tabs-line mx-ngridmargin px-gridmargin">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Label</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Label</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Label</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Label</a></li>
+    </ul>
+  </nav>
+</div>
 ```
 
 #### Overflowing
 
+By default, if the tabs exceed the width of their container, they will overflow horizontally and can be scrolled.
+
+```html class="" buttonLabel=""
+<nav class="tabs tabs-line">
+  <ul class="tabs-list">
+    <li class="tabs-item"><a href="#" class="tabs-interactive active">Label</a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">A very long label that overflows</a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">A very long label that overflows</a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">A very long label that overflows</a></li>
+    <li class="tabs-item"><a href="#" class="tabs-interactive">A very long label that overflows</a></li>
+  </ul>
+</nav>
+```
+
 #### Sticky
+
+A tabs can be sticky inside a scrollable container. Add the `tabs-sticky` class to the `tabs` element.
+
+```html class="" buttonLabel=""
+<div class="container-fluid container-max-width overflow-y-auto bg-surface-secondary d-flex flex-column" style="max-height: 250px;">
+  <nav class="tabs tabs-line tabs-sticky mx-ngridmargin px-gridmargin">
+    <ul class="tabs-list">
+      <li class="tabs-item"><a href="#" class="tabs-interactive active">Label</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Label</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Label</a></li>
+      <li class="tabs-item"><a href="#" class="tabs-interactive">Label</a></li>
+    </ul>
+  </nav>
+  <div><p>Start</p><br><br><br><br><br><br><br><p>Middle</p><br><br><br><br><br><br><p>End</p></div>
+</div>
+```
 
 ### Interactivity
 

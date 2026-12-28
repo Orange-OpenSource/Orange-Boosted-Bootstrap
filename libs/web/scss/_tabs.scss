@@ -3,6 +3,7 @@
   display: inline-flex;
   flex-wrap: nowrap;
   gap: $ouds-tabs-space-column-gap-label-container-mobile;
+  align-items: center;
 
   @include media-breakpoint-up(md) {
     gap: $ouds-tabs-space-column-gap-label-container-tablet;
@@ -12,7 +13,7 @@
     gap: $ouds-tabs-space-column-gap-label-container-desktop;
   }
 
-  :is(.badge, .tag) {
+  > :is(.badge, .tag) {
     margin-inline-start: $ouds-tabs-space-padding-inline-start-indicators;
   }
 }
@@ -27,6 +28,11 @@
   display: flex;
   flex-direction: column;
   row-gap: $ouds-tabs-space-row-gap-label-description;
+  align-items: center;
+}
+
+:is(svg, img, .icon, video) + .tabs-text-container {
+  align-items: flex-start;
 }
 
 .tabs-interactive {
@@ -88,10 +94,6 @@
     --#{$prefix}tabs-color-indicator: #{$ouds-color-action-pressed};
   }
 
-  &:disabled {
-    --#{$prefix}tabs-color-indicator: #{$ouds-color-action-disabled};
-  }
-
   &:has(svg, img, .icon, video) {
     padding-inline-start: calc(var(--#{$prefix}tabs-interactive-padding-inline-icon) - var(--#{$prefix}tabs-interactive-border-width-x, 0px));
   }
@@ -111,6 +113,14 @@
   }
 }
 
+[aria-disabled="true"] .tabs-interactive,
+.tabs-interactive[aria-disabled="true"],
+.tabs-interactive:disabled {
+  --#{$prefix}tabs-color-indicator: #{$ouds-color-action-disabled};
+
+  pointer-events: none;
+}
+
 .tabs-item {
   position: relative;
   flex-grow: 1;
@@ -124,6 +134,9 @@
   display: flex;
   flex-wrap: nowrap;
   gap: var(--#{$prefix}tabs-list-gap);
+  padding: calc($focus-visible-inner-width + $focus-visible-outer-width);
+  margin: calc(-1 * ($focus-visible-inner-width + $focus-visible-outer-width)) calc(-1 * ($focus-visible-inner-width + $focus-visible-outer-width)) calc(-1 * ($focus-visible-inner-width + $focus-visible-outer-width + $ouds-divider-border-width));
+  overflow-x: auto;
 }
 
 .tabs {
@@ -133,11 +146,8 @@
 
   position: relative;
   display: block;
+  flex-grow: 1;
   border-bottom: var(--#{$prefix}tabs-border-width, $ouds-divider-border-width) solid var(--#{$prefix}tabs-color-border, $ouds-color-border-default);
-
-  > :last-child {
-    margin-bottom: calc(-1 * $ouds-divider-border-width);
-  }
 }
 
 .tabs-sticky {
@@ -253,7 +263,8 @@
         --#{$prefix}tabs-color-indicator: #{$ouds-color-action-pressed};
       }
 
-      &:disabled {
+      &:disabled,
+      &[aria-disabled="true"] {
         --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-color-action-disabled};
       }
 
@@ -277,10 +288,22 @@
           --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-line-tabs-color-content-selected-pressed};
         }
 
-        &:disabled {
+        &:disabled,
+        &[aria-disabled="true"] {
           --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-selected-disabled};
         }
       }
+    }
+  }
+}
+
+[aria-disabled="true"] .tabs-line,
+.tabs-line[aria-disabled="true"] {
+  .tabs-interactive {
+    --#{$prefix}tabs-interactive-color-content-interaction: #{$ouds-color-action-disabled};
+
+    &.active {
+      --#{$prefix}tabs-bg: #{$ouds-line-tabs-color-bg-selected-disabled};
     }
   }
 }
@@ -290,10 +313,6 @@
   --#{$prefix}tabs-color-border: #{$ouds-contained-tabs-color-border-divider-enabled};
   --#{$prefix}tabs-sticky-padding-top: #{$ouds-contained-tabs-space-padding-block-top-sticky-container};
   --#{$prefix}tabs-sticky-padding-bottom: #{$ouds-contained-tabs-space-padding-block-bottom-sticky-container};
-
-  &:disabled {
-    --#{$prefix}tabs-color-border: #{$ouds-contained-tabs-color-border-divider-disabled};
-  }
 
   > .tabs-list,
   > :not(.tabs-content) > .tabs-list {
@@ -322,85 +341,108 @@
       --#{$prefix}tabs-interactive-padding-inline: #{$ouds-contained-tabs-space-padding-inline-tab-desktop};
       --#{$prefix}tabs-interactive-padding-inline-icon: #{$ouds-contained-tabs-space-padding-inline-tab-icon-start-desktop};
     }
-  }
 
-  .tabs-interactive {
-    --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-enabled};
-    --#{$prefix}tabs-interactive-description-color: #{$ouds-contained-tabs-color-content-unselected-enabled-description};
-    --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-enabled};
-
-    &:is(:hover, :focus-visible, :active) {
-      --#{$prefix}tabs-interactive-border-width-top: #{$ouds-contained-tabs-border-width-unselected-top-tab-interaction};
-      --#{$prefix}tabs-interactive-border-width-x: #{$ouds-contained-tabs-border-width-unselected-start-end-interaction};
-      --#{$prefix}tabs-interactive-border-width-bottom: #{$ouds-contained-tabs-border-width-unselected-bottom-tab-interaction};
+    .tabs-item {
+      flex-grow: 0;
     }
 
-    &:hover {
-      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-hover};
-      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-hover};
-      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-hover};
-    }
+    .tabs-interactive {
+      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-enabled};
+      --#{$prefix}tabs-interactive-description-color: #{$ouds-contained-tabs-color-content-unselected-enabled-description};
+      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-enabled};
 
-    &:focus-visible {
-      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-focus};
-      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-focus};
-      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-focus};
-    }
-
-    &:active {
-      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-pressed};
-      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-pressed};
-      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-pressed};
-    }
-
-    &:disabled {
-      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-disabled};
-      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-disabled};
-      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-disabled};
-    }
-
-    &::before {
-      content: unset;
-    }
-
-    &::after {
-      top: calc(-1 * var(--#{$prefix}tabs-indicator-spacing));
-    }
-
-    &.active {
-      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-enabled};
-      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-enabled};
-      --#{$prefix}tabs-interactive-description-color: #{$ouds-contained-tabs-color-content-selected-enabled-description};
-      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-enabled};
-      --#{$prefix}tabs-interactive-border-width-top: #{$ouds-contained-tabs-border-width-selected-top-tab};
-      --#{$prefix}tabs-interactive-border-width-x: #{$ouds-contained-tabs-border-width-selected-start-end-tab};
-      --#{$prefix}tabs-interactive-border-width-bottom: #{$ouds-contained-tabs-border-width-selected-bottom-tab};
-
-      background: $ouds-color-bg-primary linear-gradient(var(--#{$prefix}tabs-bg)); // TODO: We're missing $ouds-bg-color-control instead of $ouds-color-bg-primary
+      &:is(:hover, :focus-visible, :active) {
+        --#{$prefix}tabs-interactive-border-width-top: #{$ouds-contained-tabs-border-width-unselected-top-tab-interaction};
+        --#{$prefix}tabs-interactive-border-width-x: #{$ouds-contained-tabs-border-width-unselected-start-end-interaction};
+        --#{$prefix}tabs-interactive-border-width-bottom: #{$ouds-contained-tabs-border-width-unselected-bottom-tab-interaction};
+      }
 
       &:hover {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-hover};
-        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-hover};
-        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-hover};
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-hover};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-hover};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-hover};
       }
 
       &:focus-visible {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-focus};
-        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-focus};
-        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-focus};
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-focus};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-focus};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-focus};
       }
 
       &:active {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-pressed};
-        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-pressed};
-        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-pressed};
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-pressed};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-pressed};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-pressed};
       }
 
-      &:disabled {
-        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-disabled};
-        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-disabled};
-        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-disabled};
+      &:disabled,
+      &[aria-disabled="true"] {
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-disabled};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-disabled};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-disabled};
       }
+
+      &::before {
+        content: unset;
+      }
+
+      &::after {
+        top: calc(-1 * var(--#{$prefix}tabs-indicator-spacing));
+      }
+
+      &.active {
+        --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-enabled};
+        --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-enabled};
+        --#{$prefix}tabs-interactive-description-color: #{$ouds-contained-tabs-color-content-selected-enabled-description};
+        --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-enabled};
+        --#{$prefix}tabs-interactive-border-width-top: #{$ouds-contained-tabs-border-width-selected-top-tab};
+        --#{$prefix}tabs-interactive-border-width-x: #{$ouds-contained-tabs-border-width-selected-start-end-tab};
+        --#{$prefix}tabs-interactive-border-width-bottom: #{$ouds-contained-tabs-border-width-selected-bottom-tab};
+
+        background: $ouds-color-bg-primary linear-gradient(var(--#{$prefix}tabs-bg)); // TODO: We're missing $ouds-bg-color-control instead of $ouds-color-bg-primary
+
+        &:hover {
+          --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-hover};
+          --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-hover};
+          --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-hover};
+        }
+
+        &:focus-visible {
+          --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-focus};
+          --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-focus};
+          --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-focus};
+        }
+
+        &:active {
+          --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-pressed};
+          --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-pressed};
+          --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-pressed};
+        }
+
+        &:disabled,
+        &[aria-disabled="true"] {
+          --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-disabled};
+          --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-disabled};
+          --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-disabled};
+        }
+      }
+    }
+  }
+}
+
+[aria-disabled="true"] .tabs-contained,
+.tabs-contained[aria-disabled="true"] {
+  --#{$prefix}tabs-color-border: #{$ouds-contained-tabs-color-border-divider-disabled};
+
+  .tabs-interactive {
+    --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-unselected-disabled};
+    --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-unselected-disabled};
+    --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-unselected-disabled};
+
+    &.active {
+      --#{$prefix}tabs-bg: #{$ouds-contained-tabs-color-bg-selected-disabled};
+      --#{$prefix}tabs-interactive-color-content: #{$ouds-contained-tabs-color-content-selected-disabled};
+      --#{$prefix}tabs-interactive-border-color: #{$ouds-contained-tabs-color-border-selected-disabled};
     }
   }
 }
